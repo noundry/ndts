@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features - Noundry.org Full-Stack TypeScript Framework</title>
+  <meta name="description" content="Comprehensive features of Noundry.ts - Full-stack TypeScript framework with Bun, Hono, and modern web technologies">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            secondary: '#8b5cf6',
+            accent: '#06b6d4',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    code, pre {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+      letter-spacing: -0.01em;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.05) 100%);
+    }
+
+    .feature-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid transparent;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    .code-block {
+      background: #1e293b;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .code-block pre,
+    .code-block code,
+    .code-block pre *,
+    .code-block code * {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace !important;
+    }
+
+    .code-header {
+      background: #0f172a;
+      padding: 0.875rem 1.25rem;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-shadow {
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 nav-shadow backdrop-blur-sm bg-white/95" x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-18">
+        <div class="flex items-center">
+          <a href="/" class="flex items-center gap-0.5 py-3">
+            <img src="/assets/blk-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="/features.html" class="text-blue-600 font-medium transition px-4 py-2 rounded-lg bg-blue-50">Features</a>
+          <a href="/getting-started.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Get Started</a>
+          <a href="/architecture.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Architecture</a>
+          <a href="/docs.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Docs</a>
+          <a href="https://github.com/noundry/ndts" target="_blank" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50 flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden flex items-center">
+          <button @click="mobileOpen = !mobileOpen" class="text-gray-700">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path x-show="!mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path x-show="mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
+        <a href="/features.html" class="block py-2 text-blue-600 font-medium">Features</a>
+        <a href="/getting-started.html" class="block py-2 text-gray-700 hover:text-blue-600">Get Started</a>
+        <a href="/architecture.html" class="block py-2 text-gray-700 hover:text-blue-600">Architecture</a>
+        <a href="/docs.html" class="block py-2 text-gray-700 hover:text-blue-600">Docs</a>
+        <a href="https://github.com/noundry/ndts" target="_blank" class="block py-2 text-gray-700 hover:text-blue-600">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="gradient-bg text-white py-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight" style="letter-spacing: -0.03em;">
+        Comprehensive Features
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto font-medium leading-relaxed">
+        Everything you need to build production-ready full-stack applications with TypeScript
+      </p>
+    </div>
+  </section>
+
+  <!-- Core Features -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">Core Features</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Built-in capabilities that make development fast and enjoyable</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-5xl mb-4">🚀</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Bun Runtime</h3>
+          <p class="text-gray-700 mb-4">Ultra-fast JavaScript runtime that's 3x faster than Node.js. Built-in TypeScript, bundler, and package manager.</p>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• 3x faster than Node.js</li>
+            <li>• Native TypeScript support</li>
+            <li>• Built-in bundler & transpiler</li>
+            <li>• Hot module replacement</li>
+          </ul>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-5xl mb-4">⚡</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Hono.js API Framework</h3>
+          <p class="text-gray-700 mb-4">Lightweight, ultra-fast HTTP framework optimized for modern runtimes. 60x faster than Express.</p>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• Router with pattern matching</li>
+            <li>• Type-safe middleware</li>
+            <li>• Built-in validation</li>
+            <li>• Edge runtime ready</li>
+          </ul>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-5xl mb-4">🗃️</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Drizzle ORM</h3>
+          <p class="text-gray-700 mb-4">Type-safe SQL ORM with first-class TypeScript support. Works with SQLite, PostgreSQL, and MySQL.</p>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• Fully type-safe queries</li>
+            <li>• SQL-like syntax</li>
+            <li>• Migration system included</li>
+            <li>• Drizzle Studio GUI</li>
+          </ul>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-5xl mb-4">🎨</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Pure HTML + Vite</h3>
+          <p class="text-gray-700 mb-4">NO JSX, NO React - just clean HTML with vanilla TypeScript. Simple, fast, and easy to understand.</p>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• No framework lock-in</li>
+            <li>• Fast build times</li>
+            <li>• Hot module replacement</li>
+            <li>• Minimal bundle sizes</li>
+          </ul>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-5xl mb-4">💅</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Basecoat UI</h3>
+          <p class="text-gray-700 mb-4">Beautiful, lightweight CSS framework inspired by @shadcn/ui. Pre-built components with custom utilities.</p>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• Cards, buttons, forms</li>
+            <li>• Custom utility classes</li>
+            <li>• NO Tailwind bloat</li>
+            <li>• Fully responsive</li>
+          </ul>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-5xl mb-4">🔐</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Built-in Authentication</h3>
+          <p class="text-gray-700 mb-4">JWT authentication with bcrypt password hashing, or integrate popular auth providers.</p>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• Custom JWT + bcrypt</li>
+            <li>• Better Auth integration</li>
+            <li>• Auth.js support</li>
+            <li>• Auth0 integration</li>
+          </ul>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-5xl mb-4">🎭</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Smart Layout System</h3>
+          <p class="text-gray-700 mb-4">Automatic page template injection via Vite plugin. Write clean HTML fragments, layouts applied automatically.</p>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• Shared layout templates</li>
+            <li>• Auto title injection</li>
+            <li>• Clean page fragments</li>
+            <li>• No boilerplate</li>
+          </ul>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-5xl mb-4">🔧</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Page Generator</h3>
+          <p class="text-gray-700 mb-4">Scaffold new pages instantly with <code class="px-2 py-1 bg-gray-100 rounded">ndts page</code> command. 5 pre-built templates included.</p>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• Blank Page template</li>
+            <li>• Form Page with validation</li>
+            <li>• Data Table with CRUD</li>
+            <li>• Grid Layout responsive</li>
+            <li>• Detail View template</li>
+          </ul>
+        </div>
+
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-5xl mb-4">📦</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Monorepo Structure</h3>
+          <p class="text-gray-700 mb-4">Organized workspace with separate server and client packages for clean code organization.</p>
+          <ul class="text-sm text-gray-600 space-y-2">
+            <li>• Separate packages</li>
+            <li>• Shared type definitions</li>
+            <li>• Independent deployments</li>
+            <li>• Easy to scale</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Architecture Patterns -->
+  <section class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">API Architecture Patterns</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choose the pattern that fits your project needs</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <!-- DAPI Pattern -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-blue-200">
+          <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-6 text-white">
+            <h3 class="text-3xl font-black mb-2">DAPI</h3>
+            <p class="text-blue-100">Direct API - Own Your Stack</p>
+          </div>
+          <div class="p-8">
+            <div class="code-block text-sm mb-6">
+              <pre class="p-4"><code class="text-gray-300">Frontend → DAPI Routes → Database</code></pre>
+            </div>
+
+            <p class="text-gray-700 mb-6">Perfect for new applications where you control the entire stack. Direct database access via Drizzle ORM with all business logic in your TypeScript API.</p>
+
+            <h4 class="font-bold text-gray-900 mb-3">✅ Best For:</h4>
+            <ul class="text-sm text-gray-600 space-y-2 mb-6">
+              <li>• New application development</li>
+              <li>• Full-stack TypeScript projects</li>
+              <li>• MVPs and prototypes</li>
+              <li>• Small to medium applications</li>
+              <li>• When you own frontend & backend</li>
+            </ul>
+
+            <h4 class="font-bold text-gray-900 mb-3">Includes:</h4>
+            <ul class="text-sm text-gray-600 space-y-2">
+              <li>• Direct database queries</li>
+              <li>• Built-in caching (Redis)</li>
+              <li>• Background queues (BullMQ)</li>
+              <li>• Email integration</li>
+              <li>• Blob storage (S3)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- BEFE Pattern -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-purple-200">
+          <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-6 text-white">
+            <h3 class="text-3xl font-black mb-2">BEFE</h3>
+            <p class="text-purple-100">Back-End for Front-End</p>
+          </div>
+          <div class="p-8">
+            <div class="code-block text-sm mb-6">
+              <pre class="p-4"><code class="text-gray-300">Frontend → BEFE → Services → Backend API</code></pre>
+            </div>
+
+            <p class="text-gray-700 mb-6">Integrate with existing backends (C#, Java, Python, etc.). Service layer wraps HTTP calls to your real backend with bearer token forwarding.</p>
+
+            <h4 class="font-bold text-gray-900 mb-3">✅ Best For:</h4>
+            <ul class="text-sm text-gray-600 space-y-2 mb-6">
+              <li>• Existing backend integration</li>
+              <li>• Enterprise applications</li>
+              <li>• Microservices architecture</li>
+              <li>• Separate frontend/backend teams</li>
+              <li>• Multi-client backends</li>
+            </ul>
+
+            <h4 class="font-bold text-gray-900 mb-3">Features:</h4>
+            <ul class="text-sm text-gray-600 space-y-2">
+              <li>• Bearer token forwarding</li>
+              <li>• Data transformation for UI</li>
+              <li>• Multiple backend aggregation</li>
+              <li>• Response caching</li>
+              <li>• Error translation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/docs.html#api-patterns" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+          Learn More About API Patterns
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Integrations -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">Service Integrations</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choose the services you need - Docker containers auto-start with <code class="px-2 py-1 bg-gray-100 rounded">bun run dev</code></p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl border border-red-200">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">⚡</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-xl mb-2">Redis Caching</h3>
+              <p class="text-gray-700 text-sm mb-3">In-memory caching with Redis or fallback to memory cache. Auto-starts on port 6379.</p>
+              <div class="text-xs bg-white rounded p-2 font-mono">redis://localhost:6379</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl border border-orange-200">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">📬</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-xl mb-2">BullMQ Queues</h3>
+              <p class="text-gray-700 text-sm mb-3">Background job processing for async tasks. Requires Redis. Perfect for emails and long-running tasks.</p>
+              <div class="text-xs bg-white rounded p-2">Auto-configured with Redis</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl border border-yellow-200">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">🗂️</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-xl mb-2">S3 Blob Storage</h3>
+              <p class="text-gray-700 text-sm mb-3">S3-compatible storage via MinIO. Auto-starts on ports 9000 (API) and 9001 (UI).</p>
+              <div class="text-xs bg-white rounded p-2 font-mono">localhost:9000</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl border border-green-200">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">📝</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-xl mb-2">Pino Logging</h3>
+              <p class="text-gray-700 text-sm mb-3">Structured JSON logging for production apps. High-performance async logger with log levels.</p>
+              <div class="text-xs bg-white rounded p-2">info, warn, error, debug</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-xl border border-cyan-200">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">📊</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-xl mb-2">OpenTelemetry</h3>
+              <p class="text-gray-700 text-sm mb-3">Distributed tracing and metrics via Jaeger. Auto-starts UI on port 16686.</p>
+              <div class="text-xs bg-white rounded p-2 font-mono">localhost:16686</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl border border-blue-200">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">📧</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-xl mb-2">Email (SMTP)</h3>
+              <p class="text-gray-700 text-sm mb-3">MailHog for development SMTP testing. Resend, SendGrid, or custom SMTP for production.</p>
+              <div class="text-xs bg-white rounded p-2 font-mono">localhost:8025 (UI)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl border border-purple-200">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">🗄️</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-xl mb-2">PostgreSQL</h3>
+              <p class="text-gray-700 text-sm mb-3">Production-ready relational database. Auto-starts on port 5432 with docker-compose.</p>
+              <div class="text-xs bg-white rounded p-2 font-mono">localhost:5432</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-xl border border-pink-200">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">🐬</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-xl mb-2">MySQL</h3>
+              <p class="text-gray-700 text-sm mb-3">Alternative production database. Auto-starts on port 3306 with docker-compose.</p>
+              <div class="text-xs bg-white rounded p-2 font-mono">localhost:3306</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-xl border border-indigo-200">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">💾</div>
+            <div class="flex-1">
+              <h3 class="font-bold text-xl mb-2">SQLite</h3>
+              <p class="text-gray-700 text-sm mb-3">File-based database perfect for development. No Docker needed - works out of the box.</p>
+              <div class="text-xs bg-white rounded p-2">file:local.db</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl p-8 text-white">
+        <h3 class="text-2xl font-bold mb-4">🐳 Automatic Docker Management</h3>
+        <p class="text-lg mb-4">When you run <code class="bg-white/20 px-3 py-1 rounded">bun run dev</code>, Docker containers for your selected services automatically start:</p>
+        <ul class="space-y-2 text-blue-100">
+          <li>• Checks if Docker is running</li>
+          <li>• Starts only required services (based on your config)</li>
+          <li>• Waits for services to be ready</li>
+          <li>• Displays connection URLs and credentials</li>
+          <li>• Starts your application</li>
+          <li>• Gracefully handles Docker not being available</li>
+        </ul>
+        <p class="mt-4 text-sm text-blue-100">No manual Docker commands needed - everything just works! 🚀</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authentication Options -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">Authentication Options</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Multiple authentication strategies to choose from</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-4xl mb-4">🔑</div>
+          <h3 class="text-xl font-bold mb-2">Custom JWT</h3>
+          <p class="text-gray-600 text-sm mb-4">Built-in JWT with bcrypt. Full control over auth logic.</p>
+          <ul class="text-xs text-gray-500 space-y-1">
+            <li>• JWT token generation</li>
+            <li>• bcrypt password hashing</li>
+            <li>• Token validation middleware</li>
+            <li>• 7-day expiration default</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-4xl mb-4">⚡</div>
+          <h3 class="text-xl font-bold mb-2">Better Auth</h3>
+          <p class="text-gray-600 text-sm mb-4">Modern auth library with OAuth providers.</p>
+          <ul class="text-xs text-gray-500 space-y-1">
+            <li>• OAuth 2.0 support</li>
+            <li>• Social logins</li>
+            <li>• Session management</li>
+            <li>• Type-safe</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-4xl mb-4">🔐</div>
+          <h3 class="text-xl font-bold mb-2">Auth.js</h3>
+          <p class="text-gray-600 text-sm mb-4">NextAuth.js compatible authentication.</p>
+          <ul class="text-xs text-gray-500 space-y-1">
+            <li>• 50+ OAuth providers</li>
+            <li>• Email/passwordless</li>
+            <li>• Database sessions</li>
+            <li>• Middleware support</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+          <div class="text-4xl mb-4">🛡️</div>
+          <h3 class="text-xl font-bold mb-2">Auth0</h3>
+          <p class="text-gray-600 text-sm mb-4">Enterprise authentication service.</p>
+          <ul class="text-xs text-gray-500 space-y-1">
+            <li>• Universal login</li>
+            <li>• Social connections</li>
+            <li>• MFA support</li>
+            <li>• Enterprise SSO</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Database Support -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">Database Support</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Type-safe queries with Drizzle ORM for all major databases</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl">
+          <div class="text-5xl mb-4">💾</div>
+          <h3 class="text-2xl font-bold mb-3">SQLite</h3>
+          <p class="text-gray-700 mb-4">Perfect for development and small projects. File-based, no server needed.</p>
+          <div class="code-block text-sm">
+            <pre class="p-3"><code class="text-gray-300">DB_URL=file:local.db</code></pre>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl">
+          <div class="text-5xl mb-4">🐘</div>
+          <h3 class="text-2xl font-bold mb-3">PostgreSQL</h3>
+          <p class="text-gray-700 mb-4">Production-ready relational database with advanced features.</p>
+          <div class="code-block text-sm">
+            <pre class="p-3"><code class="text-gray-300">DB_URL=postgresql://user:pass@host/db</code></pre>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl">
+          <div class="text-5xl mb-4">🐬</div>
+          <h3 class="text-2xl font-bold mb-3">MySQL</h3>
+          <p class="text-gray-700 mb-4">Popular alternative production database. Wide hosting support.</p>
+          <div class="code-block text-sm">
+            <pre class="p-3"><code class="text-gray-300">DB_URL=mysql://user:pass@host/db</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 bg-gray-900 rounded-2xl p-8 text-white">
+        <h3 class="text-2xl font-bold mb-4">✨ Drizzle ORM Features</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-bold mb-2 text-blue-300">Type Safety</h4>
+            <p class="text-gray-300 text-sm">Fully type-safe queries with TypeScript inference. Catch errors at compile time.</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2 text-purple-300">SQL-Like Syntax</h4>
+            <p class="text-gray-300 text-sm">Familiar SQL syntax with the power of TypeScript. Easy to learn.</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2 text-green-300">Migrations</h4>
+            <p class="text-gray-300 text-sm">Automatic migration generation and execution. Track schema changes.</p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-2 text-orange-300">Drizzle Studio</h4>
+            <p class="text-gray-300 text-sm">Visual database browser and editor. Explore data with ease.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deployment -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">Deploy Anywhere</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Production-ready deployment configurations included</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">🚁</div>
+          <h3 class="font-bold">Fly.io</h3>
+          <p class="text-xs text-gray-500 mt-2">fly.toml included</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">🚂</div>
+          <h3 class="font-bold">Railway</h3>
+          <p class="text-xs text-gray-500 mt-2">railway.json included</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">▲</div>
+          <h3 class="font-bold">Vercel</h3>
+          <p class="text-xs text-gray-500 mt-2">vercel.json included</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">🎨</div>
+          <h3 class="font-bold">Render</h3>
+          <p class="text-xs text-gray-500 mt-2">render.yaml included</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">🐳</div>
+          <h3 class="font-bold">Docker</h3>
+          <p class="text-xs text-gray-500 mt-2">Dockerfile included</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">☁️</div>
+          <h3 class="font-bold">Cloudflare</h3>
+          <p class="text-xs text-gray-500 mt-2">Pages ready</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">🌐</div>
+          <h3 class="font-bold">Netlify</h3>
+          <p class="text-xs text-gray-500 mt-2">Static hosting</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">☁️</div>
+          <h3 class="font-bold">AWS</h3>
+          <p class="text-xs text-gray-500 mt-2">S3 + Lambda</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">🌊</div>
+          <h3 class="font-bold">DigitalOcean</h3>
+          <p class="text-xs text-gray-500 mt-2">App Platform</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+          <div class="text-4xl mb-2">🏠</div>
+          <h3 class="font-bold">Self-Hosted</h3>
+          <p class="text-xs text-gray-500 mt-2">docker-compose</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="gradient-bg text-white py-20 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h2 class="text-4xl md:text-5xl font-black mb-6">Start Building Today</h2>
+      <p class="text-xl mb-10 text-blue-100">All these features are just one command away</p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="/getting-started.html" class="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition inline-flex items-center gap-2">
+          Get Started
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </a>
+        <a href="/docs.html" class="bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-blue-600 transition">
+          Read the Docs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-1 mb-4">
+            <img src="https://noundry.com/assets/nd-logo-sm.png" alt="Noundry Logo" class="h-8">
+            <span class="text-lg font-bold text-gray-300">.org</span>
+          </div>
+          <p class="text-sm leading-relaxed">Open-source full-stack TypeScript framework for modern web applications</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Pages</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/" class="hover:text-white transition">Home</a></li>
+            <li><a href="/features.html" class="hover:text-white transition">Features</a></li>
+            <li><a href="/getting-started.html" class="hover:text-white transition">Get Started</a></li>
+            <li><a href="/docs.html" class="hover:text-white transition">Documentation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Community</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/@noundryfx/ndts-cli" target="_blank" class="hover:text-white transition">NPM</a></li>
+            <li><a href="#" class="hover:text-white transition">Discord</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Resources</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://bun.sh" target="_blank" class="hover:text-white transition">Bun</a></li>
+            <li><a href="https://hono.dev" target="_blank" class="hover:text-white transition">Hono.js</a></li>
+            <li><a href="https://orm.drizzle.team" target="_blank" class="hover:text-white transition">Drizzle ORM</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+        <p>&copy; 2025 Noundry FX. Open source under MIT License.</p>
+        <div class="flex items-center gap-6">
+          <a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.npmjs.com/package/@noundryfx/ndts-cli" target="_blank" class="hover:text-white transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M0 0v24h24V0H0zm21.4 21.4H2.6V2.6h18.8v18.8z"/><path d="M5.1 5.1v13.8h4.6v-2.3h2.3V5.1H5.1zm4.6 9.2H7.4V7.4h2.3v6.9z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
