@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philosophy - Noundry.org: Web Standards First</title>
+  <meta name="description" content="Noundry.ts philosophy: Embrace web standards over framework complexity. Build with semantic HTML and platform APIs that last.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            secondary: '#8b5cf6',
+            accent: '#06b6d4',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    code, pre {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+      letter-spacing: -0.01em;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.05) 100%);
+    }
+
+    .code-block {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    .code-block pre,
+    .code-block code,
+    .code-block pre *,
+    .code-block code * {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace !important;
+    }
+
+    .code-header {
+      background: #f9fafb;
+      padding: 0.875rem 1.25rem;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-shadow {
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    .tenet-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px solid transparent;
+    }
+
+    .tenet-card:hover {
+      border-color: rgba(59, 130, 246, 0.3);
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .comparison-table td {
+      padding: 0.75rem 1rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 nav-shadow backdrop-blur-sm bg-white/95" x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-18">
+        <div class="flex items-center">
+          <a href="/" class="flex items-center gap-0.5 py-3">
+            <img src="/assets/blk-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="/features.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Features</a>
+          <a href="/getting-started.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Get Started</a>
+          <a href="/ui-components.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">UI Components</a>
+          <a href="/philosophy.html" class="text-blue-600 font-medium transition px-4 py-2 rounded-lg bg-blue-50">Philosophy</a>
+          <a href="/architecture.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Architecture</a>
+          <a href="/docs.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Docs</a>
+          <a href="https://github.com/noundry/ndts" target="_blank" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50 flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden flex items-center">
+          <button @click="mobileOpen = !mobileOpen" class="text-gray-700">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path x-show="!mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path x-show="mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
+        <a href="/features.html" class="block py-2 text-gray-700 hover:text-blue-600">Features</a>
+        <a href="/getting-started.html" class="block py-2 text-gray-700 hover:text-blue-600">Get Started</a>
+        <a href="/ui-components.html" class="block py-2 text-gray-700 hover:text-blue-600">UI Components</a>
+        <a href="/philosophy.html" class="block py-2 text-blue-600 font-medium">Philosophy</a>
+        <a href="/architecture.html" class="block py-2 text-gray-700 hover:text-blue-600">Architecture</a>
+        <a href="/docs.html" class="block py-2 text-gray-700 hover:text-blue-600">Docs</a>
+        <a href="https://github.com/noundry/ndts" target="_blank" class="block py-2 text-gray-700 hover:text-blue-600">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="gradient-bg text-white py-20 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-4 py-2 mb-6">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+        </svg>
+        <span class="font-semibold">The noundry.ts Manifesto</span>
+      </div>
+
+      <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
+        Noundry.ts Philosophy
+      </h1>
+
+      <p class="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto mb-8 leading-relaxed">
+        Choose simplicity over complexity. Build with <strong>pure semantic HTML</strong> and <strong>web standards</strong> instead of heavyweight framework abstractions
+      </p>
+
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="#core-principle" class="px-8 py-4 bg-white text-blue-600 rounded-xl font-bold hover:bg-blue-50 transition shadow-lg">
+          Read Our Philosophy
+        </a>
+        <a href="/getting-started.html" class="px-8 py-4 bg-white/20 backdrop-blur-sm border-2 border-white/40 text-white rounded-xl font-bold hover:bg-white hover:text-blue-600 transition">
+          Get Started
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Principle -->
+  <section id="core-principle" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Core Principle: Web Standards First</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto mb-6"></div>
+      </div>
+
+      <div class="bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-blue-200 rounded-2xl p-8 md:p-12">
+        <p class="text-lg md:text-xl text-gray-800 leading-relaxed mb-6">
+          Noundry.ts embraces <strong>web standards over framework abstractions</strong>. We believe the web platform has matured
+          to the point where, for most applications, framework-specific conventions are <strong>unnecessary overhead</strong>.
+        </p>
+        <p class="text-base md:text-lg text-gray-700 leading-relaxed">
+          This doesn't mean frameworks are bad—they excel for highly interactive, complex UIs. But for the majority of web applications
+          (dashboards, CRUD apps, content sites), simpler approaches using standard platform APIs are faster, more maintainable, and longer-lasting.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Makes Noundry Unique -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">What Makes Noundry.ts Unique</h2>
+        <p class="text-lg text-gray-600">The complete full-stack TypeScript solution built for speed and simplicity</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <!-- Differentiator 1: Bun -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-orange-100 text-orange-600 rounded-lg p-3 flex-shrink-0">
+              <div class="text-3xl">⚡</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Bun Runtime</h3>
+              <p class="text-gray-700">3x faster than Node.js with built-in bundling, testing, and package management. One tool to rule them all.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Differentiator 2: HonoX -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-blue-100 text-blue-600 rounded-lg p-3 flex-shrink-0">
+              <div class="text-3xl">🔥</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">HonoX Framework</h3>
+              <p class="text-gray-700">File-based routing, server-side rendering with Hono JSX, and edge-ready architecture. Full-stack with zero config.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Differentiator 3: Drizzle ORM -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-green-100 text-green-600 rounded-lg p-3 flex-shrink-0">
+              <div class="text-3xl">🗃️</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Drizzle ORM</h3>
+              <p class="text-gray-700">Type-safe database queries with automatic TypeScript inference. Supports SQLite, PostgreSQL, MySQL, and more.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Differentiator 4: End-to-End TypeScript -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-purple-100 text-purple-600 rounded-lg p-3 flex-shrink-0">
+              <div class="text-3xl">🎯</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Type Safety Everywhere</h3>
+              <p class="text-gray-700">From database schema to API routes to UI components—full type safety with TypeScript from backend to frontend.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Differentiator 5: Built-in Auth -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-red-100 text-red-600 rounded-lg p-3 flex-shrink-0">
+              <div class="text-3xl">🔐</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Authentication Ready</h3>
+              <p class="text-gray-700">JWT authentication with bcrypt out of the box. Or integrate Better Auth, Auth.js, Clerk, or Auth0 in minutes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Differentiator 6: Monorepo Structure -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-indigo-100 text-indigo-600 rounded-lg p-3 flex-shrink-0">
+              <div class="text-3xl">📦</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Production Monorepo</h3>
+              <p class="text-gray-700">Organized workspace with separate server and client packages. Not a starter template—a production architecture.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Differentiator 7: CLI Tooling -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-cyan-100 text-cyan-600 rounded-lg p-3 flex-shrink-0">
+              <div class="text-3xl">🛠️</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Powerful CLI</h3>
+              <p class="text-gray-700">Scaffold projects, add UI components, generate database migrations, and more with the ndts-cli command line tool.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Differentiator 8: Modern CSS -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-pink-100 text-pink-600 rounded-lg p-3 flex-shrink-0">
+              <div class="text-3xl">💅</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Tailwind + BasecoatUI</h3>
+              <p class="text-gray-700">Tailwind CSS v4 with beautiful shadcn/ui-inspired components. Modern styling with zero configuration.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Differentiator 9: Deploy Anywhere -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-teal-100 text-teal-600 rounded-lg p-3 flex-shrink-0">
+              <div class="text-3xl">🚀</div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Deploy Anywhere</h3>
+              <p class="text-gray-700">Edge-ready, Docker-ready. Deploy to Fly.io, Railway, Vercel, AWS, or self-host. Your choice, your infrastructure.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Web Standards Philosophy -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Web Standards Over Framework Abstractions</h2>
+        <p class="text-lg text-gray-600">Why we use standard HTML, DOM, and JavaScript instead of framework-specific conventions</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Tenet 1 -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-blue-100 text-blue-600 rounded-lg p-3 flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">1. Use <code class="text-blue-600 bg-blue-50 px-2 py-1 rounded">class</code>, not <code class="text-red-600 bg-red-50 px-2 py-1 rounded line-through">className</code></h3>
+              <p class="text-gray-700 mb-4">HTML has always used <code>class</code>. React invented <code>className</code> to work around JSX limitations. We don't use JSX, so we don't need this artificial distinction.</p>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="text-gray-600 text-sm font-mono">TypeScript</span>
+            </div>
+            <pre class="p-4 text-sm overflow-x-auto"><code><span class="text-gray-500">// ❌ React Way</span>
+<span class="text-orange-600">&lt;div</span> <span class="text-blue-600">className</span>=<span class="text-green-600">"container"</span><span class="text-orange-600">&gt;</span>
+
+<span class="text-gray-500">// ✅ Noundry Way (Hono JSX)</span>
+<span class="text-orange-600">&lt;div</span> <span class="text-blue-600">class</span>=<span class="text-green-600">"container"</span><span class="text-orange-600">&gt;</span>
+
+<span class="text-gray-500">// ✅ Noundry Way (TypeScript DOM)</span>
+<span class="text-purple-600">createElement</span>(<span class="text-green-600">'div'</span>, { <span class="text-blue-600">class</span>: <span class="text-green-600">'container'</span> })</code></pre>
+          </div>
+        </div>
+
+        <!-- Tenet 2 -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-purple-100 text-purple-600 rounded-lg p-3 flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">2. Use <code class="text-blue-600 bg-blue-50 px-2 py-1 rounded">for</code>, not <code class="text-red-600 bg-red-50 px-2 py-1 rounded line-through">htmlFor</code></h3>
+              <p class="text-gray-700 mb-4">Labels have always used the <code>for</code> attribute. React renamed it to <code>htmlFor</code>. We use the real attribute name.</p>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="text-gray-600 text-sm font-mono">TypeScript</span>
+            </div>
+            <pre class="p-4 text-sm overflow-x-auto"><code><span class="text-gray-500">// ❌ React Way</span>
+<span class="text-orange-600">&lt;label</span> <span class="text-blue-600">htmlFor</span>=<span class="text-green-600">"email"</span><span class="text-orange-600">&gt;</span>
+
+<span class="text-gray-500">// ✅ Noundry Way</span>
+<span class="text-orange-600">&lt;label</span> <span class="text-blue-600">for</span>=<span class="text-green-600">"email"</span><span class="text-orange-600">&gt;</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Tenet 3 -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-green-100 text-green-600 rounded-lg p-3 flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">3. Use Standard Event Listeners</h3>
+              <p class="text-gray-700 mb-4">React popularized <code>onClick</code>, <code>onChange</code>, etc. The web platform has <code>addEventListener</code>. When we need inline events, we use lowercase <code>onclick</code> (the actual HTML attribute).</p>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="text-gray-600 text-sm font-mono">TypeScript</span>
+            </div>
+            <pre class="p-4 text-sm overflow-x-auto"><code><span class="text-gray-500">// ❌ React Way</span>
+<span class="text-orange-600">&lt;button</span> <span class="text-blue-600">onClick</span>={handleClick}<span class="text-orange-600">&gt;</span>
+
+<span class="text-gray-500">// ✅ Noundry Way (Hono JSX)</span>
+<span class="text-orange-600">&lt;button</span> <span class="text-blue-600">onclick</span>=<span class="text-green-600">"handleClick()"</span><span class="text-orange-600">&gt;</span>
+
+<span class="text-gray-500">// ✅ Noundry Way (TypeScript DOM - preferred)</span>
+<span class="text-blue-600">const</span> button = <span class="text-purple-600">createElement</span>(<span class="text-green-600">'button'</span>);
+<span class="text-purple-600">on</span>(button, <span class="text-green-600">'click'</span>, handleClick);</code></pre>
+          </div>
+        </div>
+
+        <!-- Tenet 4 -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-yellow-100 text-yellow-600 rounded-lg p-3 flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">4. Full-Stack TypeScript Architecture</h3>
+              <p class="text-gray-700 mb-4">HonoX handles file-based routing, API endpoints, and JSX templating. The client uses vanilla TypeScript for interactivity—no massive framework bundles required.</p>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="text-gray-600 text-sm font-mono">TypeScript</span>
+            </div>
+            <pre class="p-4 text-sm overflow-x-auto"><code><span class="text-gray-500">// ✅ Server API (Hono):</span>
+app.<span class="text-purple-600">get</span>(<span class="text-green-600">'/api/users'</span>, <span class="text-blue-600">async</span> (c) <span class="text-blue-600">=&gt;</span> {
+  <span class="text-blue-600">const</span> users = <span class="text-blue-600">await</span> db.users.<span class="text-purple-600">findMany</span>();
+  <span class="text-blue-600">return</span> c.<span class="text-purple-600">json</span>(users);
+});
+
+<span class="text-gray-500">// ✅ Client (TypeScript):</span>
+<span class="text-blue-600">const</span> users = <span class="text-blue-600">await</span> <span class="text-purple-600">fetch</span>(<span class="text-green-600">'/api/users'</span>).<span class="text-purple-600">then</span>(r <span class="text-blue-600">=&gt;</span> r.<span class="text-purple-600">json</span>());</code></pre>
+          </div>
+        </div>
+
+        <!-- Tenet 5 -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-red-100 text-red-600 rounded-lg p-3 flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">5. Vanilla TypeScript Components</h3>
+              <p class="text-gray-700 mb-4">Our UI components are pure TypeScript classes that manipulate the DOM directly. No virtual DOM. No reconciliation. No hooks.</p>
+            </div>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="text-gray-600 text-sm font-mono">TypeScript</span>
+            </div>
+            <pre class="p-4 text-sm overflow-x-auto"><code><span class="text-gray-500">// ✅ Noundry Way</span>
+<span class="text-blue-600">const</span> input = Input.<span class="text-purple-600">create</span>({
+  <span class="text-blue-600">name</span>: <span class="text-green-600">'email'</span>,
+  <span class="text-blue-600">type</span>: <span class="text-green-600">'email'</span>,
+  <span class="text-blue-600">placeholder</span>: <span class="text-green-600">'Enter email'</span>,
+  <span class="text-blue-600">class</span>: <span class="text-green-600">'w-full'</span>,
+  <span class="text-blue-600">onChange</span>: (value) <span class="text-blue-600">=&gt;</span> console.<span class="text-purple-600">log</span>(value)
+});</code></pre>
+          </div>
+        </div>
+
+        <!-- Tenet 6 -->
+        <div class="tenet-card bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="bg-indigo-100 text-indigo-600 rounded-lg p-3 flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">6. Embrace Web Standards</h3>
+              <p class="text-gray-700 mb-4">Use the web platform APIs directly without framework abstractions.</p>
+            </div>
+          </div>
+          <div class="bg-gray-100 rounded-lg p-4">
+            <ul class="space-y-2 text-gray-700">
+              <li class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span>Use <code class="bg-white px-2 py-0.5 rounded">FormData</code> for forms, not state management</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span>Use <code class="bg-white px-2 py-0.5 rounded">URL</code> for state management, not complex stores</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span>Use <code class="bg-white px-2 py-0.5 rounded">fetch</code> for HTTP, not custom wrappers</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span>Use CSS classes, not CSS-in-JS</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span>Use standard DOM events, not synthetic events</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why This Matters -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Why This Matters</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-blue-600 text-white rounded-lg p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Performance</h3>
+          </div>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>No virtual DOM overhead</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>No runtime reconciliation</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>No massive JavaScript bundles</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>Smaller payload = faster sites</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-purple-50 border-2 border-purple-200 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-purple-600 text-white rounded-lg p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Maintainability</h3>
+          </div>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-start gap-2">
+              <span class="text-purple-600 font-bold">•</span>
+              <span>Code that looks like HTML/JavaScript</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-purple-600 font-bold">•</span>
+              <span>No build toolchain requirements</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-purple-600 font-bold">•</span>
+              <span>Easier to debug (no synthetic events)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-purple-600 font-bold">•</span>
+              <span>New developers don't unlearn web standards</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-green-50 border-2 border-green-200 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-green-600 text-white rounded-lg p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Longevity</h3>
+          </div>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold">•</span>
+              <span>Framework APIs evolve, requiring migration effort</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold">•</span>
+              <span>Web standards last decades with backwards compatibility</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold">•</span>
+              <span>Your Noundry code will work in 10+ years</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-yellow-600 text-white rounded-lg p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Developer Experience</h3>
+          </div>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-start gap-2">
+              <span class="text-yellow-600 font-bold">•</span>
+              <span>TypeScript all the way down</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-yellow-600 font-bold">•</span>
+              <span>No prop drilling, no context hell</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-yellow-600 font-bold">•</span>
+              <span>No useEffect dependency arrays</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-yellow-600 font-bold">•</span>
+              <span>Just think in JavaScript</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- When to Use What -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">When Should You Use Noundry?</h2>
+        <p class="text-lg text-gray-600">The right tool for the right job</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-12">
+        <!-- Use Noundry -->
+        <div class="bg-green-50 border-2 border-green-200 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-green-600 text-white rounded-lg p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Great for Noundry.ts</h3>
+          </div>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold">✓</span>
+              <span>Content-driven websites and blogs</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold">✓</span>
+              <span>Admin dashboards and CRUD applications</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold">✓</span>
+              <span>E-commerce sites and marketing pages</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold">✓</span>
+              <span>Forms, authentication, and data entry</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold">✓</span>
+              <span>Server-rendered applications with progressive enhancement</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-600 font-bold">✓</span>
+              <span>Projects where simplicity and longevity matter</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Use React/Complex Frameworks -->
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-blue-600 text-white rounded-lg p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Consider React/Vue/etc.</h3>
+          </div>
+          <ul class="space-y-2 text-gray-700">
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>Highly interactive design tools (Figma, Canva)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>Real-time collaborative applications (Google Docs, Notion)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>Complex data visualizations and animations</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>Applications with thousands of interactive components</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>When you have a large existing React codebase</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">•</span>
+              <span>Teams already expert in a specific framework</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-gray-100 border-2 border-gray-300 rounded-xl p-6 text-center">
+        <p class="text-lg text-gray-800">
+          <strong>The Key Question:</strong> Does your application require frequent, complex UI state changes across many components?
+          If not, Noundry's simplicity will serve you better than framework complexity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Migration Guide -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Translating from React to Noundry</h2>
+        <p class="text-lg text-gray-600">Coming from React? Here's how patterns translate</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full comparison-table">
+            <thead class="bg-gray-900 text-white">
+              <tr>
+                <th class="text-left p-4 font-bold">React Pattern</th>
+                <th class="text-left p-4 font-bold">Noundry Pattern</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr class="hover:bg-gray-50">
+                <td class="p-4"><code class="bg-red-50 text-red-600 px-2 py-1 rounded">className="foo"</code></td>
+                <td class="p-4"><code class="bg-green-50 text-green-600 px-2 py-1 rounded">class="foo"</code></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-4"><code class="bg-red-50 text-red-600 px-2 py-1 rounded">htmlFor="bar"</code></td>
+                <td class="p-4"><code class="bg-green-50 text-green-600 px-2 py-1 rounded">for="bar"</code></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-4"><code class="bg-red-50 text-red-600 px-2 py-1 rounded">onClick={fn}</code></td>
+                <td class="p-4"><code class="bg-green-50 text-green-600 px-2 py-1 rounded">on(el, 'click', fn)</code></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-4"><code class="bg-red-50 text-red-600 px-2 py-1 rounded">useState</code></td>
+                <td class="p-4"><code class="bg-green-50 text-green-600 px-2 py-1 rounded">let variable = value</code> <span class="text-gray-600 text-sm">(it's just JavaScript)</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-4"><code class="bg-red-50 text-red-600 px-2 py-1 rounded">useEffect</code></td>
+                <td class="p-4"><code class="bg-green-50 text-green-600 px-2 py-1 rounded">addEventListener('DOMContentLoaded', fn)</code></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-4"><code class="bg-red-50 text-red-600 px-2 py-1 rounded">useContext</code></td>
+                <td class="p-4"><code class="bg-green-50 text-green-600 px-2 py-1 rounded">Function parameters or module scope</code></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-4"><code class="bg-red-50 text-red-600 px-2 py-1 rounded">&lt;Component /&gt;</code></td>
+                <td class="p-4"><code class="bg-green-50 text-green-600 px-2 py-1 rounded">Component.create()</code></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-4"><code class="bg-red-50 text-red-600 px-2 py-1 rounded">Virtual DOM</code></td>
+                <td class="p-4"><code class="bg-green-50 text-green-600 px-2 py-1 rounded">Actual DOM</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conclusion -->
+  <section class="py-20 gradient-bg text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-5xl font-black mb-6">The Web Platform Has Matured</h2>
+      <p class="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed">
+        Noundry.ts is not "React without React." It's a return to first principles: <strong>semantic HTML</strong>, <strong>standard JavaScript</strong>, and <strong>web platform APIs</strong>.
+      </p>
+      <p class="text-lg md:text-xl text-white/80 mb-10">
+        For most applications, the web platform provides everything you need—without the complexity. We're not fighting frameworks—we're choosing simplicity when it's the better tool for the job.
+      </p>
+
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="/getting-started.html" class="px-8 py-4 bg-white text-blue-600 rounded-xl font-bold hover:bg-blue-50 transition shadow-lg">
+          Get Started with Noundry
+        </a>
+        <a href="/features.html" class="px-8 py-4 bg-white/20 backdrop-blur-sm border-2 border-white/40 text-white rounded-xl font-bold hover:bg-white hover:text-blue-600 transition">
+          Explore Features
+        </a>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/20">
+        <p class="text-white/80 italic text-lg">
+          Noundry.ts: Web standards. No compromises. No React.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h4 class="text-white font-bold mb-4">Resources</h4>
+          <ul class="space-y-2">
+            <li><a href="/docs.html" class="hover:text-white transition">Documentation</a></li>
+            <li><a href="/getting-started.html" class="hover:text-white transition">Getting Started</a></li>
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Framework</h4>
+          <ul class="space-y-2">
+            <li><a href="/features.html" class="hover:text-white transition">Features</a></li>
+            <li><a href="/architecture.html" class="hover:text-white transition">Architecture</a></li>
+            <li><a href="/philosophy.html" class="hover:text-white transition">Philosophy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Components</h4>
+          <ul class="space-y-2">
+            <li><a href="/ui-components.html" class="hover:text-white transition">UI Components</a></li>
+            <li><a href="/styling-guide.html" class="hover:text-white transition">Styling Guide</a></li>
+            <li><a href="/ui-kitchen-sink.html" class="hover:text-white transition">Kitchen Sink</a></li>
+            <li><a href="/primitives.html" class="hover:text-white transition">Primitives</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Community</h4>
+          <ul class="space-y-2">
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a></li>
+            <li><a href="https://bun.com" target="_blank" class="hover:text-white transition">Bun</a></li>
+            <li><a href="https://hono.dev" target="_blank" class="hover:text-white transition">Hono</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 text-center">
+        <p>&copy; 2025 Noundry.org. Open source under MIT License.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

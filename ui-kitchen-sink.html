@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Components Kitchen Sink - Noundry.org</title>
+  <meta name="description" content="Interactive demo of all Noundry.ts UI components">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Component Styles */
+    .card {
+      background: white;
+      border-radius: 0.5rem;
+      border: 1px solid #e5e7eb;
+      padding: 1.5rem;
+    }
+
+    .card-header {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #1f2937;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    .btn-secondary {
+      background: #6b7280;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #4b5563;
+    }
+
+    .input {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.375rem;
+      font-size: 0.875rem;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .badge-primary {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Modal & SlideOver */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 0.5rem;
+      max-width: 32rem;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .slideover {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 24rem;
+      max-width: 90%;
+      background: white;
+      box-shadow: -10px 0 25px rgba(0, 0, 0, 0.1);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 50;
+    }
+
+    .slideover.open {
+      transform: translateX(0);
+    }
+
+    /* DataTable Styles */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th {
+      background: #f9fafb;
+      padding: 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #374151;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .data-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.875rem;
+    }
+
+    .data-table tr:hover {
+      background: #f9fafb;
+    }
+
+    /* MultiSelect */
+    .multiselect {
+      position: relative;
+    }
+
+    .multiselect-button {
+      width: 100%;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.375rem;
+      text-align: left;
+      background: white;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .multiselect-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 0.25rem;
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 0.375rem;
+      max-height: 16rem;
+      overflow-y: auto;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    .multiselect-option {
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+
+    .multiselect-option:hover {
+      background: #f3f4f6;
+    }
+
+    .multiselect-option.selected {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .multiselect-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.125rem 0.5rem;
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      margin: 0.125rem;
+    }
+
+    .multiselect-tag button {
+      margin-left: 0.25rem;
+      cursor: pointer;
+      color: #3b82f6;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      width: 100%;
+      height: 0.5rem;
+      background: #e5e7eb;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      transition: width 0.3s ease;
+    }
+
+    .nav-shadow {
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .demo-section {
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .demo-section:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 nav-shadow backdrop-blur-sm bg-white/95" x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-18">
+        <div class="flex items-center">
+          <a href="/" class="flex items-center gap-0.5 py-3">
+            <img src="/assets/blk-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="/features.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Features</a>
+          <a href="/getting-started.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Get Started</a>
+          <a href="/ui-components.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">UI Components</a>
+          <a href="/philosophy.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Philosophy</a>
+          <a href="/architecture.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Architecture</a>
+          <a href="/docs.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Docs</a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden flex items-center">
+          <button @click="mobileOpen = !mobileOpen" class="text-gray-700">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path x-show="!mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path x-show="mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
+        <a href="/features.html" class="block py-2 text-gray-700 hover:text-blue-600">Features</a>
+        <a href="/getting-started.html" class="block py-2 text-gray-700 hover:text-blue-600">Get Started</a>
+        <a href="/ui-components.html" class="block py-2 text-gray-700 hover:text-blue-600">UI Components</a>
+        <a href="/philosophy.html" class="block py-2 text-gray-700 hover:text-blue-600">Philosophy</a>
+        <a href="/architecture.html" class="block py-2 text-gray-700 hover:text-blue-600">Architecture</a>
+        <a href="/docs.html" class="block py-2 text-gray-700 hover:text-blue-600">Docs</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">UI Components Kitchen Sink</h1>
+      <p class="text-xl text-blue-100">Live, interactive demo of all Noundry.ts components with real data from JSONPlaceholder API</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Input Component -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">Input Component</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card">
+          <div class="card-header">Basic Input</div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+              <input type="email" class="input" placeholder="Enter your email" id="demo-email">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+              <input type="password" class="input" placeholder="Enter password" id="demo-password">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Search</label>
+              <input type="search" class="input" placeholder="Search..." id="demo-search">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">Input with Icons (Simulated)</div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Email with Icon</label>
+              <div class="relative">
+                <input type="email" class="input pl-10" placeholder="email@example.com">
+                <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+              <div class="relative">
+                <input type="tel" class="input pl-10" placeholder="(555) 123-4567">
+                <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Select Component -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">Select Component</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card" x-data="selectStaticDemo()">
+          <div class="card-header">Static Options Select</div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Select Status</label>
+              <div class="multiselect">
+                <button @click="open = !open" class="multiselect-button" type="button">
+                  <span x-text="selected ? selected.label : placeholder" :class="{ 'text-gray-500': !selected }"></span>
+                  <svg class="w-5 h-5 text-gray-400 absolute right-2 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+
+                <div x-show="open" @click.away="open = false" class="multiselect-dropdown">
+                  <template x-for="option in options" :key="option.value">
+                    <div
+                      @click.stop="selectOption(option)"
+                      class="multiselect-option"
+                      :class="{ 'selected': selected && selected.value === option.value }">
+                      <span x-text="option.label"></span>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-gray-50 p-4 rounded">
+              <p class="text-sm font-semibold text-gray-700 mb-2">Selected Value:</p>
+              <p class="text-gray-900" x-text="selected ? `${selected.label} (${selected.value})` : 'None'"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" x-data="selectCategoriesDemo()">
+          <div class="card-header">Categories Select</div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Select Category</label>
+              <div class="multiselect">
+                <button @click="open = !open" class="multiselect-button" type="button">
+                  <span x-text="selected ? selected.label : placeholder" :class="{ 'text-gray-500': !selected }"></span>
+                  <svg class="w-5 h-5 text-gray-400 absolute right-2 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+
+                <div x-show="open" @click.away="open = false" class="multiselect-dropdown">
+                  <template x-for="option in options" :key="option.value">
+                    <div
+                      @click.stop="selectOption(option)"
+                      class="multiselect-option"
+                      :class="{ 'selected': selected && selected.value === option.value }">
+                      <div class="flex items-center gap-2">
+                        <span x-text="option.icon"></span>
+                        <span x-text="option.label"></span>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 p-4 rounded">
+              <div x-show="selected">
+                <p class="text-sm font-semibold text-blue-900 mb-2" x-text="selected ? selected.label : ''"></p>
+                <p class="text-xs text-blue-700" x-text="selected ? selected.description : ''"></p>
+              </div>
+              <p x-show="!selected" class="text-sm text-blue-700">Select a category to see details</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Date Component -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">Date & DateRange Components</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Date Picker -->
+        <div class="card" x-data="datePicker()">
+          <div class="card-header">Date Picker</div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Select Date</label>
+              <input
+                type="date"
+                x-model="selectedDate"
+                class="input"
+                placeholder="Select date"
+              >
+            </div>
+            <div class="bg-blue-50 border border-blue-200 p-4 rounded">
+              <p class="text-sm font-semibold text-blue-900 mb-2">Selected Date:</p>
+              <p class="text-blue-800" x-text="selectedDate || 'No date selected'"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date Range Picker -->
+        <div class="card" x-data="dateRangePicker()">
+          <div class="card-header">DateRange Picker</div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Select Date Range</label>
+              <div class="relative w-full" @click.away="isOpen = false">
+                <input
+                  x-ref="datePickerInput"
+                  type="text"
+                  @click="toggleDatePicker()"
+                  x-model="displayValue"
+                  x-on:keydown.escape="isOpen = false"
+                  class="input"
+                  placeholder="Select date range"
+                  readonly
+                />
+
+                <input type="hidden" name="start_date" x-model="startDate" />
+                <input type="hidden" name="end_date" x-model="endDate" />
+
+                <div
+                  @click="toggleDatePicker(); if(isOpen){ $refs.datePickerInput.focus() }"
+                  class="absolute top-0 right-0 px-3 py-2 cursor-pointer text-gray-400 hover:text-gray-600"
+                >
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+
+                <div
+                  x-show="isOpen"
+                  x-transition
+                  class="absolute top-0 left-0 max-w-lg p-4 mt-12 antialiased bg-white border rounded-lg shadow-lg w-80 border-gray-200 z-50"
+                >
+                  <!-- Quick select buttons -->
+                  <div class="flex flex-wrap gap-1 mb-3">
+                    <button @click="quickSelect('today')" class="px-2 py-1 text-xs bg-gray-100 rounded hover:bg-gray-200" type="button">Today</button>
+                    <button @click="quickSelect('yesterday')" class="px-2 py-1 text-xs bg-gray-100 rounded hover:bg-gray-200" type="button">Yesterday</button>
+                    <button @click="quickSelect('last7')" class="px-2 py-1 text-xs bg-gray-100 rounded hover:bg-gray-200" type="button">Last 7</button>
+                    <button @click="quickSelect('last30')" class="px-2 py-1 text-xs bg-gray-100 rounded hover:bg-gray-200" type="button">Last 30</button>
+                    <button @click="quickSelect('last90')" class="px-2 py-1 text-xs bg-gray-100 rounded hover:bg-gray-200" type="button">Last 90</button>
+                  </div>
+
+                  <!-- Calendar header -->
+                  <div class="flex items-center justify-between mb-2">
+                    <div>
+                      <span x-text="monthNames[month]" class="text-lg font-bold text-gray-800"></span>
+                      <span x-text="year" class="ml-1 text-lg font-normal text-gray-600"></span>
+                    </div>
+                    <div>
+                      <button @click="previousMonth()" type="button" class="inline-flex p-1 transition duration-100 ease-in-out rounded-full cursor-pointer hover:bg-gray-100">
+                        <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                      </button>
+                      <button @click="nextMonth()" type="button" class="inline-flex p-1 transition duration-100 ease-in-out rounded-full cursor-pointer hover:bg-gray-100">
+                        <svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Day names -->
+                  <div class="grid grid-cols-7 mb-3">
+                    <template x-for="(day, index) in days" :key="index">
+                      <div class="px-0.5">
+                        <div x-text="day" class="text-xs font-medium text-center text-gray-800"></div>
+                      </div>
+                    </template>
+                  </div>
+
+                  <!-- Calendar days -->
+                  <div class="grid grid-cols-7">
+                    <template x-for="blankDay in blankDays">
+                      <div class="p-1 text-sm text-center border border-transparent"></div>
+                    </template>
+                    <template x-for="(day, dayIndex) in daysInMonth" :key="dayIndex">
+                      <div class="px-0.5 mb-1 aspect-square">
+                        <div
+                          x-text="day"
+                          @click="dayClicked(day)"
+                          :class="{
+                            'bg-gray-200': isToday(day) && !isInSelectedRange(day),
+                            'text-gray-600 hover:bg-gray-200': !isToday(day) && !isInSelectedRange(day),
+                            'bg-gray-800 text-white hover:bg-opacity-75': isStartDate(day) || isEndDate(day),
+                            'bg-gray-200/70': isInSelectedRange(day) && !isStartDate(day) && !isEndDate(day)
+                          }"
+                          class="flex items-center justify-center text-sm leading-none text-center rounded-full cursor-pointer h-7 w-7"
+                        ></div>
+                      </div>
+                    </template>
+                  </div>
+
+                  <!-- Range selection info -->
+                  <div class="flex justify-between mt-2 items-center">
+                    <div class="text-sm text-gray-600" x-show="startDateValue && !endDateValue">Select end date</div>
+                    <div class="text-sm text-gray-600" x-show="!startDateValue">Select start date</div>
+                    <div x-show="startDateValue && endDateValue">
+                      <button @click="clearSelection()" class="px-2 py-1 text-xs text-white bg-gray-700 rounded hover:bg-gray-600" type="button">
+                        Clear Selection
+                      </button>
+                    </div>
+                    <div class="text-xs text-gray-500" x-show="startDateValue && endDateValue">
+                      <span x-text="getDaysBetween() + ' days'"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-purple-50 border border-purple-200 p-4 rounded">
+              <p class="text-sm font-semibold text-purple-900 mb-2">Selected Range:</p>
+              <div class="text-purple-800 text-sm space-y-1">
+                <p><strong>Start:</strong> <span x-text="formatDate(startDateValue) || 'Not selected'"></span></p>
+                <p><strong>End:</strong> <span x-text="formatDate(endDateValue) || 'Not selected'"></span></p>
+                <p x-show="startDateValue && endDateValue" class="pt-2 border-t border-purple-300 mt-2">
+                  <strong>Duration:</strong> <span x-text="getDaysBetween() + ' days'"></span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SearchSelect Component -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">SearchSelect Component (Premium)</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card" x-data="searchSelectUsersDemo()">
+          <div class="card-header">Search & Select User</div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Find User</label>
+              <div class="multiselect" @click.away="open = false">
+                <div class="relative">
+                  <input
+                    x-model="searchTerm"
+                    @input="filterOptions()"
+                    @focus="open = true"
+                    @click="open = true"
+                    type="text"
+                    class="input pr-8"
+                    :placeholder="selected ? selected.name : 'Search users...'"
+                  >
+                  <svg class="w-5 h-5 text-gray-400 absolute right-2 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                  </svg>
+                </div>
+
+                <div x-show="open" class="multiselect-dropdown">
+                  <div x-show="loading" class="p-4 text-center text-gray-500">Loading users...</div>
+                  <div x-show="!loading && filteredOptions.length === 0" class="p-4 text-center text-gray-500">No users found</div>
+                  <template x-for="user in filteredOptions" :key="user.id">
+                    <div
+                      @click.stop="selectOption(user)"
+                      class="multiselect-option"
+                      :class="{ 'selected': selected && selected.id === user.id }">
+                      <div>
+                        <div class="font-semibold" x-text="user.name"></div>
+                        <div class="text-xs text-gray-500" x-text="user.email"></div>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <div x-show="selected" class="bg-green-50 border border-green-200 p-4 rounded">
+              <p class="text-sm font-semibold text-green-900 mb-2">Selected User:</p>
+              <div class="text-sm text-green-800">
+                <p class="font-semibold" x-text="selected ? selected.name : ''"></p>
+                <p x-text="selected ? selected.email : ''"></p>
+                <p class="text-xs mt-1" x-text="selected ? `Company: ${selected.company.name}` : ''"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" x-data="searchSelectPostsDemo()">
+          <div class="card-header">Search & Select Post</div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Find Post by Title</label>
+              <div class="multiselect" @click.away="open = false">
+                <div class="relative">
+                  <input
+                    x-model="searchTerm"
+                    @input="filterOptions()"
+                    @focus="open = true"
+                    @click="open = true"
+                    type="text"
+                    class="input pr-8"
+                    :placeholder="selected ? selected.title.substring(0, 30) + '...' : 'Search posts...'"
+                  >
+                  <svg class="w-5 h-5 text-gray-400 absolute right-2 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                  </svg>
+                </div>
+
+                <div x-show="open" class="multiselect-dropdown">
+                  <div x-show="loading" class="p-4 text-center text-gray-500">Loading posts...</div>
+                  <div x-show="!loading && filteredOptions.length === 0" class="p-4 text-center text-gray-500">No posts found</div>
+                  <template x-for="post in filteredOptions" :key="post.id">
+                    <div
+                      @click.stop="selectOption(post)"
+                      class="multiselect-option"
+                      :class="{ 'selected': selected && selected.id === post.id }">
+                      <div>
+                        <div class="font-semibold text-sm" x-text="post.title"></div>
+                        <div class="text-xs text-gray-500 mt-1" x-text="post.body.substring(0, 60) + '...'"></div>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <div x-show="selected" class="bg-purple-50 border border-purple-200 p-4 rounded">
+              <p class="text-sm font-semibold text-purple-900 mb-2" x-text="selected ? selected.title : ''"></p>
+              <p class="text-xs text-purple-700" x-text="selected ? selected.body : ''"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MultiSelect Component -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">MultiSelect Component</h2>
+      <div class="grid md:grid-cols-2 gap-6" x-data="multiSelectUsers()">
+        <div class="card">
+          <div class="card-header">Select Users</div>
+          <div class="multiselect">
+            <button @click="open = !open" class="multiselect-button" type="button">
+              <div class="flex flex-wrap gap-1" x-show="selected.length > 0">
+                <template x-for="user in selected" :key="user.id">
+                  <span class="multiselect-tag">
+                    <span x-text="user.name"></span>
+                    <button @click.stop="removeUser(user.id)" type="button">&times;</button>
+                  </span>
+                </template>
+              </div>
+              <span x-show="selected.length === 0" class="text-gray-500">Select users...</span>
+              <svg class="w-5 h-5 text-gray-400 absolute right-2 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+
+            <div x-show="open" @click.away="open = false" class="multiselect-dropdown">
+              <div x-show="loading" class="p-4 text-center text-gray-500">Loading users...</div>
+              <template x-for="user in users" :key="user.id">
+                <div
+                  @click="toggleUser(user)"
+                  class="multiselect-option"
+                  :class="{ 'selected': isSelected(user.id) }">
+                  <span x-text="user.name"></span>
+                  <span class="text-gray-500 text-xs ml-2" x-text="user.email"></span>
+                </div>
+              </template>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-gray-600">
+            Selected: <span x-text="selected.length"></span> users
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">Selected Users</div>
+          <div class="space-y-2">
+            <template x-for="user in selected" :key="user.id">
+              <div class="p-3 bg-blue-50 rounded border border-blue-200">
+                <div class="font-semibold" x-text="user.name"></div>
+                <div class="text-sm text-gray-600" x-text="user.email"></div>
+              </div>
+            </template>
+            <div x-show="selected.length === 0" class="text-gray-500 text-center py-4">
+              No users selected
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DataTable Component -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">DataTable Component</h2>
+
+      <div x-data="dataTablePosts()" class="bg-white rounded-lg shadow-sm border border-gray-200">
+        <!-- Table Header with Search -->
+        <div class="p-4 border-b border-gray-200">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <h3 class="text-lg font-semibold text-gray-800">Posts</h3>
+            <div class="relative">
+              <input
+                type="text"
+                x-model="searchTerm"
+                @input="filterData()"
+                placeholder="Search..."
+                class="w-full md:w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+              <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-3 top-2.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th
+                  @click="sortBy('id')"
+                  :class="{ 'bg-gray-100': sortColumn === 'id' }"
+                  class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100">
+                  <div class="flex items-center space-x-1">
+                    <span>ID</span>
+                    <span class="inline-flex flex-col">
+                      <svg :class="{ 'text-blue-600': sortColumn === 'id' && sortDirection === 'asc' }" class="w-3 h-3 text-gray-400" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M7 14l5-5 5 5z"/>
+                      </svg>
+                      <svg :class="{ 'text-blue-600': sortColumn === 'id' && sortDirection === 'desc' }" class="w-3 h-3 text-gray-400" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+                      </svg>
+                    </span>
+                  </div>
+                </th>
+                <th
+                  @click="sortBy('title')"
+                  :class="{ 'bg-gray-100': sortColumn === 'title' }"
+                  class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100">
+                  <div class="flex items-center space-x-1">
+                    <span>Title</span>
+                    <span class="inline-flex flex-col">
+                      <svg :class="{ 'text-blue-600': sortColumn === 'title' && sortDirection === 'asc' }" class="w-3 h-3 text-gray-400" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M7 14l5-5 5 5z"/>
+                      </svg>
+                      <svg :class="{ 'text-blue-600': sortColumn === 'title' && sortDirection === 'desc' }" class="w-3 h-3 text-gray-400" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+                      </svg>
+                    </span>
+                  </div>
+                </th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Body</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User ID</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <template x-if="loading">
+                <tr>
+                  <td colspan="4" class="px-6 py-12 text-center">
+                    <div class="flex justify-center">
+                      <svg class="animate-spin h-8 w-8 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+              <template x-if="!loading && paginatedData.length === 0">
+                <tr>
+                  <td colspan="4" class="px-6 py-8 text-center text-gray-500">No results found</td>
+                </tr>
+              </template>
+              <template x-for="post in paginatedData" :key="post.id">
+                <tr class="hover:bg-gray-50">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800" x-text="post.id"></td>
+                  <td class="px-6 py-4 text-sm text-gray-800 font-medium" x-text="post.title"></td>
+                  <td class="px-6 py-4 text-sm text-gray-600" x-text="post.body.substring(0, 50) + '...'"></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm"><span class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium" x-text="'User ' + post.userId"></span></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="px-4 py-3 border-t border-gray-200 sm:px-6">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+            <div class="flex items-center text-sm text-gray-500">
+              <span>
+                Showing <span class="font-medium" x-text="startIndex + 1"></span> to
+                <span class="font-medium" x-text="endIndex"></span> of
+                <span class="font-medium" x-text="filteredData.length"></span> results
+              </span>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center justify-between">
+              <div class="flex items-center">
+                <label for="perPage" class="mr-2 text-sm text-gray-500">Per page:</label>
+                <select
+                  id="perPage"
+                  x-model.number="pageSize"
+                  @change="currentPage = 1; updatePagination()"
+                  class="border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+              </div>
+              <div class="ml-4 flex items-center space-x-1">
+                <button
+                  @click="firstPage()"
+                  :disabled="currentPage === 1"
+                  :class="{ 'opacity-50 cursor-not-allowed': currentPage === 1 }"
+                  class="px-2 py-1 text-sm rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  @click="previousPage()"
+                  :disabled="currentPage === 1"
+                  :class="{ 'opacity-50 cursor-not-allowed': currentPage === 1 }"
+                  class="px-2 py-1 text-sm rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+
+                <template x-for="page in pageNumbers" :key="page">
+                  <button
+                    @click="typeof page === 'number' ? (currentPage = page, updatePagination()) : null"
+                    :class="{ 'bg-blue-500 text-white border-blue-500': currentPage === page }"
+                    :disabled="typeof page !== 'number'"
+                    class="px-3 py-1 text-sm rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                    :style="typeof page !== 'number' ? 'cursor: default; background: white; border: none;' : ''"
+                  >
+                    <span x-text="page"></span>
+                  </button>
+                </template>
+
+                <button
+                  @click="nextPage()"
+                  :disabled="currentPage === totalPages"
+                  :class="{ 'opacity-50 cursor-not-allowed': currentPage === totalPages }"
+                  class="px-2 py-1 text-sm rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+                <button
+                  @click="lastPage()"
+                  :disabled="currentPage === totalPages"
+                  :class="{ 'opacity-50 cursor-not-allowed': currentPage === totalPages }"
+                  class="px-2 py-1 text-sm rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Component -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">Modal Component</h2>
+      <div class="card">
+        <div class="card-header">Full-Screen Modal</div>
+        <div x-data="{ modalOpen: false }">
+          <button @click="modalOpen = true" class="btn btn-primary">Open Modal</button>
+
+          <div x-show="modalOpen" class="modal-overlay" x-transition>
+            <div class="modal-content" @click.away="modalOpen = false">
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="text-2xl font-bold">Modal Title</h3>
+                  <button @click="modalOpen = false" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="text-gray-700 mb-6">
+                  <p class="mb-4">This is a full-screen modal overlay. Click outside the modal or press the X button to close.</p>
+                  <p class="mb-4">Modals are great for:</p>
+                  <ul class="list-disc list-inside space-y-2">
+                    <li>Confirming actions</li>
+                    <li>Displaying forms</li>
+                    <li>Showing detailed information</li>
+                    <li>Collecting user input</li>
+                  </ul>
+                </div>
+                <div class="flex gap-2 justify-end">
+                  <button @click="modalOpen = false" class="btn btn-secondary">Cancel</button>
+                  <button @click="modalOpen = false" class="btn btn-primary">Confirm</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SlideOver Component -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">SlideOver Component</h2>
+      <div class="card">
+        <div class="card-header">Slide-Over Panel</div>
+        <div x-data="{ slideOverOpen: false }">
+          <button @click="slideOverOpen = true" class="btn btn-primary">Open SlideOver</button>
+
+          <div x-show="slideOverOpen">
+            <div @click="slideOverOpen = false" x-show="slideOverOpen" class="fixed inset-0 bg-black bg-opacity-50 z-40" x-transition></div>
+            <div class="slideover" :class="{ 'open': slideOverOpen }">
+              <div class="h-full flex flex-col">
+                <div class="flex items-center justify-between p-6 border-b">
+                  <h3 class="text-xl font-bold">SlideOver Panel</h3>
+                  <button @click="slideOverOpen = false" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="flex-1 overflow-y-auto p-6">
+                  <p class="text-gray-700 mb-4">This is a slide-over panel that appears from the right side of the screen.</p>
+                  <p class="text-gray-700 mb-4">Perfect for:</p>
+                  <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Shopping carts</li>
+                    <li>Filters and settings</li>
+                    <li>Detail views</li>
+                    <li>Navigation menus</li>
+                  </ul>
+                  <div class="mt-6 space-y-4">
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                      <input type="text" class="input" placeholder="Enter name">
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                      <input type="email" class="input" placeholder="Enter email">
+                    </div>
+                  </div>
+                </div>
+                <div class="p-6 border-t flex gap-2 justify-end">
+                  <button @click="slideOverOpen = false" class="btn btn-secondary">Cancel</button>
+                  <button @click="slideOverOpen = false" class="btn btn-primary">Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pacer Component (Top Loading Bar) -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">Pacer (Top Loading Bar)</h2>
+      <div class="card">
+        <div class="card-header">Page Loading Indicator</div>
+        <div class="space-y-4">
+          <p class="text-gray-700">
+            Pacer is a <strong>top-of-page loading bar</strong> (like YouTube or NProgress) that appears at the very top of the browser window during fetch/AJAX calls.
+          </p>
+
+          <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r">
+            <h4 class="font-bold text-blue-900 mb-2">Usage with Fetch/AJAX</h4>
+            <div class="text-sm text-blue-800 space-y-2">
+              <p>The Pacer creates a fixed canvas element at the top of the page that animates during loading:</p>
+              <ul class="list-disc list-inside space-y-1 ml-2">
+                <li><code class="bg-blue-100 px-2 py-0.5 rounded">Pacer.show()</code> - Show loading bar when fetch starts</li>
+                <li><code class="bg-blue-100 px-2 py-0.5 rounded">Pacer.progress(0.5)</code> - Update progress (0-1)</li>
+                <li><code class="bg-blue-100 px-2 py-0.5 rounded">Pacer.hide()</code> - Hide when fetch completes</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 border-2 border-blue-500 p-4 rounded-lg mb-4">
+            <div class="flex items-start gap-3">
+              <div class="text-4xl flex-shrink-0">👇</div>
+              <div>
+                <p class="font-bold text-blue-900 mb-1 text-lg">Look DIRECTLY BELOW the navigation bar!</p>
+                <p class="text-sm text-blue-800 mb-2">The blue-purple progress bar appears just under the nav when you click a button.</p>
+                <p class="text-xs text-blue-700">💡 Open your browser console (F12) to see confirmation messages when the bar shows/hides.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2 flex-wrap">
+            <button onclick="window.showPacer()" class="btn btn-primary">Show Pacer (Top of Page)</button>
+            <button onclick="window.simulateApiCall()" class="btn bg-green-600 text-white hover:bg-green-700">Simulate API Call</button>
+            <button onclick="window.simulateLongLoad()" class="btn bg-purple-600 text-white hover:bg-purple-700">Simulate Long Load (5s)</button>
+          </div>
+
+          <div class="bg-gray-100 p-4 rounded">
+            <h4 class="font-semibold mb-2">Example Code:</h4>
+            <pre class="text-xs bg-gray-900 text-gray-100 p-3 rounded overflow-x-auto"><code>// Import Pacer
+import { Pacer } from './components/ui/Pacer';
+
+// Configure (optional)
+Pacer.config({
+  barThickness: 3,
+  barColors: {
+    0: '#3b82f6',    // Blue
+    1: '#8b5cf6'     // Purple
+  }
+});
+
+// Use with fetch
+async function loadData() {
+  Pacer.show();  // Show top loading bar
+
+  try {
+    const response = await fetch('/api/data');
+    const data = await response.json();
+
+    Pacer.hide();  // Hide when done
+    return data;
+  } catch (error) {
+    Pacer.hide();  // Hide on error too
+    throw error;
+  }
+}</code></pre>
+          </div>
+
+          <div class="mt-4">
+            <h4 class="font-semibold mb-2">Other Progress Indicators:</h4>
+            <p class="text-gray-700 mb-3">For inline progress bars (uploads, downloads, etc.), use standard HTML progress elements:</p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-medium text-gray-700">File Upload Progress</span>
+                  <span class="text-sm text-gray-600">75%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-bar-fill" style="width: 75%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-medium text-gray-700">Download Progress</span>
+                  <span class="text-sm text-gray-600">45%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-bar-fill bg-gradient-to-r from-green-500 to-emerald-500" style="width: 45%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badges & Tags -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">Badges & Tags</h2>
+      <div class="card">
+        <div class="card-header">Status Badges</div>
+        <div class="flex flex-wrap gap-3">
+          <span class="badge badge-primary">Primary</span>
+          <span class="badge badge-success">Success</span>
+          <span class="badge badge-warning">Warning</span>
+          <span class="badge bg-red-100 text-red-800">Error</span>
+          <span class="badge bg-gray-100 text-gray-800">Default</span>
+          <span class="badge bg-purple-100 text-purple-800">Purple</span>
+          <span class="badge bg-pink-100 text-pink-800">Pink</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">Buttons</h2>
+      <div class="card">
+        <div class="card-header">Button Variants</div>
+        <div class="flex flex-wrap gap-3">
+          <button class="btn btn-primary">Primary Button</button>
+          <button class="btn btn-secondary">Secondary Button</button>
+          <button class="btn bg-green-600 text-white hover:bg-green-700">Success Button</button>
+          <button class="btn bg-red-600 text-white hover:bg-red-700">Danger Button</button>
+          <button class="btn bg-white border border-gray-300 text-gray-700 hover:bg-gray-50">Outline Button</button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comments Section (Using JSONPlaceholder) -->
+    <section class="demo-section">
+      <h2 class="text-3xl font-bold mb-6">Comments Feed</h2>
+      <div class="card">
+        <div class="card-header">Recent Comments (JSONPlaceholder API)</div>
+        <div x-data="commentsDemo()">
+          <div class="space-y-4">
+            <template x-for="comment in comments" :key="comment.id">
+              <div class="border-b border-gray-200 pb-4 last:border-0">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold">
+                    <span x-text="comment.email.charAt(0).toUpperCase()"></span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="font-semibold text-gray-900" x-text="comment.name"></span>
+                      <span class="text-sm text-gray-500" x-text="comment.email"></span>
+                    </div>
+                    <p class="text-gray-700 text-sm" x-text="comment.body"></p>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <div x-show="loading" class="text-center py-8 text-gray-500">
+              Loading comments...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h4 class="text-white font-bold mb-4">Resources</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/docs.html" class="hover:text-white transition">Documentation</a></li>
+            <li><a href="/getting-started.html" class="hover:text-white transition">Getting Started</a></li>
+            <li><a href="/ui-components.html" class="hover:text-white transition">UI Components</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Demos</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/ui-basecoat-demo.html" class="hover:text-white transition">BasecoatUI Demo</a></li>
+            <li><a href="/styling-guide.html" class="hover:text-white transition">Styling Guide</a></li>
+            <li><a href="/ui-kitchen-sink.html" class="hover:text-white transition">Kitchen Sink</a></li>
+            <li><a href="/primitives.html" class="hover:text-white transition">Primitives</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Framework</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/features.html" class="hover:text-white transition">Features</a></li>
+            <li><a href="/architecture.html" class="hover:text-white transition">Architecture</a></li>
+            <li><a href="/philosophy.html" class="hover:text-white transition">Philosophy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Community</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="text-center pt-8 border-t border-gray-800">
+        <p class="mb-4">All components use data from <a href="https://jsonplaceholder.typicode.com" target="_blank" class="text-blue-400 hover:text-blue-300">JSONPlaceholder API</a></p>
+        <p>&copy; 2025 Noundry.org. Open source under MIT License.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // MultiSelect Component
+    function multiSelectUsers() {
+      return {
+        open: false,
+        loading: true,
+        users: [],
+        selected: [],
+
+        async init() {
+          try {
+            const response = await fetch('https://jsonplaceholder.typicode.com/users');
+            this.users = await response.json();
+            this.loading = false;
+          } catch (error) {
+            console.error('Error loading users:', error);
+            this.loading = false;
+          }
+        },
+
+        toggleUser(user) {
+          if (this.isSelected(user.id)) {
+            this.selected = this.selected.filter(u => u.id !== user.id);
+          } else {
+            this.selected.push(user);
+          }
+        },
+
+        removeUser(userId) {
+          this.selected = this.selected.filter(u => u.id !== userId);
+        },
+
+        isSelected(userId) {
+          return this.selected.some(u => u.id === userId);
+        }
+      }
+    }
+
+    // DataTable Component
+    function dataTablePosts() {
+      return {
+        loading: true,
+        posts: [],
+        filteredData: [],
+        paginatedData: [],
+        searchTerm: '',
+        sortColumn: '',
+        sortDirection: 'asc',
+        currentPage: 1,
+        pageSize: 10,
+        totalPages: 0,
+        startIndex: 0,
+        endIndex: 0,
+
+        get pageNumbers() {
+          const pages = [];
+          const maxVisiblePages = 5;
+
+          if (this.totalPages <= maxVisiblePages) {
+            for (let i = 1; i <= this.totalPages; i++) {
+              pages.push(i);
+            }
+          } else {
+            // Always show first page
+            pages.push(1);
+
+            // Calculate start and end of visible pages
+            let start = Math.max(2, this.currentPage - 1);
+            let end = Math.min(this.totalPages - 1, this.currentPage + 1);
+
+            // Adjust if we're at the beginning or end
+            if (this.currentPage <= 2) {
+              end = 4;
+            } else if (this.currentPage >= this.totalPages - 1) {
+              start = this.totalPages - 3;
+            }
+
+            // Add ellipsis if needed
+            if (start > 2) {
+              pages.push('...');
+            }
+
+            // Add visible pages
+            for (let i = start; i <= end; i++) {
+              pages.push(i);
+            }
+
+            // Add ellipsis if needed
+            if (end < this.totalPages - 1) {
+              pages.push('...');
+            }
+
+            // Always show last page
+            pages.push(this.totalPages);
+          }
+
+          return pages;
+        },
+
+        async init() {
+          try {
+            const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+            this.posts = await response.json();
+            this.filteredData = [...this.posts];
+            this.loading = false;
+            this.updatePagination();
+          } catch (error) {
+            console.error('Error loading posts:', error);
+            this.loading = false;
+          }
+        },
+
+        filterData() {
+          if (this.searchTerm) {
+            this.filteredData = this.posts.filter(post =>
+              post.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+              post.body.toLowerCase().includes(this.searchTerm.toLowerCase())
+            );
+          } else {
+            this.filteredData = [...this.posts];
+          }
+          this.currentPage = 1;
+          this.updatePagination();
+        },
+
+        sortBy(column) {
+          if (this.sortColumn === column) {
+            this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+          } else {
+            this.sortColumn = column;
+            this.sortDirection = 'asc';
+          }
+
+          this.filteredData.sort((a, b) => {
+            let aVal = a[column];
+            let bVal = b[column];
+
+            if (typeof aVal === 'string') {
+              aVal = aVal.toLowerCase();
+              bVal = bVal.toLowerCase();
+            }
+
+            if (this.sortDirection === 'asc') {
+              return aVal > bVal ? 1 : -1;
+            } else {
+              return aVal < bVal ? 1 : -1;
+            }
+          });
+
+          this.updatePagination();
+        },
+
+        updatePagination() {
+          this.totalPages = Math.ceil(this.filteredData.length / this.pageSize);
+          this.startIndex = (this.currentPage - 1) * this.pageSize;
+          this.endIndex = Math.min(this.startIndex + this.pageSize, this.filteredData.length);
+          this.paginatedData = this.filteredData.slice(this.startIndex, this.endIndex);
+        },
+
+        firstPage() {
+          this.currentPage = 1;
+          this.updatePagination();
+        },
+
+        lastPage() {
+          this.currentPage = this.totalPages;
+          this.updatePagination();
+        },
+
+        nextPage() {
+          if (this.currentPage < this.totalPages) {
+            this.currentPage++;
+            this.updatePagination();
+          }
+        },
+
+        previousPage() {
+          if (this.currentPage > 1) {
+            this.currentPage--;
+            this.updatePagination();
+          }
+        }
+      }
+    }
+
+    // Pacer Component (Simulated - Top Loading Bar)
+    // This simulates the actual Pacer component behavior
+    const Pacer = {
+      canvas: null,
+      progress: 0,
+      showing: false,
+      animationId: null,
+
+      init() {
+        if (!this.canvas) {
+          this.canvas = document.createElement('div');
+          this.canvas.style.cssText = `
+            position: fixed;
+            top: 72px;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            z-index: 100001;
+            transition: width 0.3s ease, opacity 0.3s ease;
+            box-shadow: 0 3px 20px rgba(59, 130, 246, 1), 0 0 40px rgba(139, 92, 246, 0.6);
+            border-radius: 0 0 4px 4px;
+          `;
+          document.body.appendChild(this.canvas);
+          console.log('✅ Pacer initialized at top: 72px, height: 3px');
+        }
+      },
+
+      show() {
+        this.init();
+        this.showing = true;
+        this.progress = 0;
+        this.canvas.style.opacity = '1';
+        this.canvas.style.width = '0%';
+        this.canvas.style.display = 'block';
+        console.log('▶️ Pacer.show() called - Look below the navigation bar!');
+        this.autoProgress();
+      },
+
+      hide() {
+        this.showing = false;
+        if (this.animationId) {
+          cancelAnimationFrame(this.animationId);
+        }
+        this.canvas.style.width = '100%';
+        console.log('⏹️ Pacer.hide() called - fading out...');
+        setTimeout(() => {
+          this.canvas.style.opacity = '0';
+          setTimeout(() => {
+            this.canvas.style.width = '0%';
+            this.canvas.style.display = 'none';
+            this.progress = 0;
+            console.log('✅ Pacer hidden');
+          }, 300);
+        }, 200);
+      },
+
+      setProgress(value) {
+        this.progress = Math.min(100, Math.max(0, value));
+        this.canvas.style.width = this.progress + '%';
+      },
+
+      autoProgress() {
+        if (!this.showing) return;
+
+        // Simulate automatic progress with deceleration
+        const increment = (100 - this.progress) * 0.05;
+        this.progress = Math.min(95, this.progress + increment);
+        this.canvas.style.width = this.progress + '%';
+
+        this.animationId = requestAnimationFrame(() => this.autoProgress());
+      }
+    };
+
+    // Functions for Pacer demo buttons
+    window.showPacer = function() {
+      Pacer.show();
+      setTimeout(() => {
+        Pacer.hide();
+      }, 3500); // Increased from 2000ms to 3500ms for better visibility
+    };
+
+    window.simulateApiCall = function() {
+      Pacer.show();
+
+      // Simulate a quick API call
+      fetch('https://jsonplaceholder.typicode.com/posts/1')
+        .then(response => response.json())
+        .then(data => {
+          console.log('API call complete:', data);
+          Pacer.hide();
+        })
+        .catch(error => {
+          console.error('API error:', error);
+          Pacer.hide();
+        });
+    };
+
+    window.simulateLongLoad = function() {
+      Pacer.show();
+
+      // Manually update progress
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 20;
+        Pacer.setProgress(progress);
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          Pacer.hide();
+        }
+      }, 1000);
+    };
+
+    // Comments Component
+    function commentsDemo() {
+      return {
+        loading: true,
+        comments: [],
+
+        async init() {
+          try {
+            const response = await fetch('https://jsonplaceholder.typicode.com/comments?_limit=5');
+            this.comments = await response.json();
+            this.loading = false;
+          } catch (error) {
+            console.error('Error loading comments:', error);
+            this.loading = false;
+          }
+        }
+      }
+    }
+
+    // Select Component - Static Options
+    function selectStaticDemo() {
+      return {
+        open: false,
+        selected: null,
+        placeholder: 'Select status...',
+        options: [
+          { value: 'active', label: 'Active' },
+          { value: 'inactive', label: 'Inactive' },
+          { value: 'pending', label: 'Pending' },
+          { value: 'archived', label: 'Archived' }
+        ],
+
+        selectOption(option) {
+          this.selected = option;
+          this.open = false;
+        }
+      }
+    }
+
+    // Select Component - Categories
+    function selectCategoriesDemo() {
+      return {
+        open: false,
+        selected: null,
+        placeholder: 'Select category...',
+        options: [
+          {
+            value: 'electronics',
+            label: 'Electronics',
+            icon: '📱',
+            description: 'Phones, laptops, tablets, and accessories'
+          },
+          {
+            value: 'clothing',
+            label: 'Clothing',
+            icon: '👕',
+            description: 'Apparel, shoes, and fashion accessories'
+          },
+          {
+            value: 'food',
+            label: 'Food & Beverage',
+            icon: '🍕',
+            description: 'Groceries, snacks, and drinks'
+          },
+          {
+            value: 'books',
+            label: 'Books',
+            icon: '📚',
+            description: 'Physical and digital books, magazines'
+          },
+          {
+            value: 'sports',
+            label: 'Sports & Outdoors',
+            icon: '⚽',
+            description: 'Fitness equipment, outdoor gear'
+          }
+        ],
+
+        selectOption(option) {
+          this.selected = option;
+          this.open = false;
+        }
+      }
+    }
+
+    // SearchSelect Component - Users
+    function searchSelectUsersDemo() {
+      return {
+        open: false,
+        loading: true,
+        selected: null,
+        searchTerm: '',
+        allOptions: [],
+        filteredOptions: [],
+
+        async init() {
+          try {
+            const response = await fetch('https://jsonplaceholder.typicode.com/users');
+            this.allOptions = await response.json();
+            this.filteredOptions = this.allOptions;
+            this.loading = false;
+          } catch (error) {
+            console.error('Error loading users:', error);
+            this.loading = false;
+          }
+        },
+
+        filterOptions() {
+          const term = this.searchTerm.toLowerCase();
+          if (!term) {
+            this.filteredOptions = this.allOptions;
+          } else {
+            this.filteredOptions = this.allOptions.filter(user =>
+              user.name.toLowerCase().includes(term) ||
+              user.email.toLowerCase().includes(term) ||
+              user.company.name.toLowerCase().includes(term)
+            );
+          }
+        },
+
+        selectOption(user) {
+          this.selected = user;
+          this.searchTerm = '';
+          this.open = false;
+          this.filteredOptions = this.allOptions;
+        }
+      }
+    }
+
+    // SearchSelect Component - Posts
+    function searchSelectPostsDemo() {
+      return {
+        open: false,
+        loading: true,
+        selected: null,
+        searchTerm: '',
+        allOptions: [],
+        filteredOptions: [],
+
+        async init() {
+          try {
+            const response = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=30');
+            this.allOptions = await response.json();
+            this.filteredOptions = this.allOptions;
+            this.loading = false;
+          } catch (error) {
+            console.error('Error loading posts:', error);
+            this.loading = false;
+          }
+        },
+
+        filterOptions() {
+          const term = this.searchTerm.toLowerCase();
+          if (!term) {
+            this.filteredOptions = this.allOptions;
+          } else {
+            this.filteredOptions = this.allOptions.filter(post =>
+              post.title.toLowerCase().includes(term) ||
+              post.body.toLowerCase().includes(term)
+            );
+          }
+        },
+
+        selectOption(post) {
+          this.selected = post;
+          this.searchTerm = '';
+          this.open = false;
+          this.filteredOptions = this.allOptions;
+        }
+      }
+    }
+
+    // Date Picker Component
+    function datePicker() {
+      return {
+        selectedDate: '',
+
+        init() {
+          // Set default date to today
+          const today = new Date();
+          this.selectedDate = today.toISOString().split('T')[0];
+        }
+      }
+    }
+
+    // DateRange Picker Component
+    function dateRangePicker() {
+      return {
+        isOpen: false,
+        month: '',
+        year: '',
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        blankDays: [],
+        daysInMonth: [],
+
+        startDateValue: '',
+        endDateValue: '',
+        displayValue: '',
+        selectionMode: 'start',
+        format: 'M d, Y',
+
+        get startDate() {
+          return this.startDateValue ? this.formatDateForSubmission(new Date(this.startDateValue)) : '';
+        },
+
+        get endDate() {
+          return this.endDateValue ? this.formatDateForSubmission(new Date(this.endDateValue)) : '';
+        },
+
+        init() {
+          let currentDate = new Date();
+          this.month = currentDate.getMonth();
+          this.year = currentDate.getFullYear();
+          this.calculateDays();
+        },
+
+        toggleDatePicker() {
+          this.isOpen = !this.isOpen;
+        },
+
+        dayClicked(day) {
+          let selectedDate = new Date(this.year, this.month, day);
+
+          if (this.selectionMode === 'start' || (this.startDateValue && this.endDateValue)) {
+            this.startDateValue = selectedDate;
+            this.endDateValue = '';
+            this.selectionMode = 'end';
+          } else {
+            let startDate = new Date(this.startDateValue);
+
+            if (selectedDate < startDate) {
+              this.endDateValue = this.startDateValue;
+              this.startDateValue = selectedDate;
+            } else {
+              this.endDateValue = selectedDate;
+            }
+
+            this.selectionMode = 'start';
+            this.updateDisplayValue();
+            this.isOpen = false;
+          }
+
+          this.updateDisplayValue();
+        },
+
+        quickSelect(range) {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+
+          let startDate, endDate;
+
+          switch(range) {
+            case 'today':
+              startDate = new Date(today);
+              endDate = new Date(today);
+              break;
+
+            case 'yesterday':
+              startDate = new Date(today);
+              startDate.setDate(startDate.getDate() - 1);
+              endDate = new Date(startDate);
+              break;
+
+            case 'last7':
+              endDate = new Date(today);
+              startDate = new Date(today);
+              startDate.setDate(startDate.getDate() - 6);
+              break;
+
+            case 'last30':
+              endDate = new Date(today);
+              startDate = new Date(today);
+              startDate.setDate(startDate.getDate() - 29);
+              break;
+
+            case 'last90':
+              endDate = new Date(today);
+              startDate = new Date(today);
+              startDate.setDate(startDate.getDate() - 89);
+              break;
+          }
+
+          this.startDateValue = startDate;
+          this.endDateValue = endDate;
+          this.updateDisplayValue();
+
+          this.month = startDate.getMonth();
+          this.year = startDate.getFullYear();
+          this.calculateDays();
+
+          this.isOpen = false;
+        },
+
+        getDaysBetween() {
+          if (!this.startDateValue || !this.endDateValue) return 0;
+
+          const start = new Date(this.startDateValue);
+          const end = new Date(this.endDateValue);
+          const diffTime = Math.abs(end - start);
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+          return diffDays + 1;
+        },
+
+        updateDisplayValue() {
+          if (this.startDateValue && this.endDateValue) {
+            let formattedStart = this.formatDate(new Date(this.startDateValue));
+            let formattedEnd = this.formatDate(new Date(this.endDateValue));
+            this.displayValue = `${formattedStart} - ${formattedEnd}`;
+          } else if (this.startDateValue) {
+            this.displayValue = this.formatDate(new Date(this.startDateValue));
+          } else {
+            this.displayValue = '';
+          }
+        },
+
+        clearSelection() {
+          this.startDateValue = '';
+          this.endDateValue = '';
+          this.displayValue = '';
+          this.selectionMode = 'start';
+        },
+
+        previousMonth() {
+          if (this.month === 0) {
+            this.year--;
+            this.month = 11;
+          } else {
+            this.month--;
+          }
+          this.calculateDays();
+        },
+
+        nextMonth() {
+          if (this.month === 11) {
+            this.month = 0;
+            this.year++;
+          } else {
+            this.month++;
+          }
+          this.calculateDays();
+        },
+
+        isStartDate(day) {
+          if (!this.startDateValue) return false;
+
+          const d = new Date(this.year, this.month, day);
+          const start = new Date(this.startDateValue);
+
+          return d.toDateString() === start.toDateString();
+        },
+
+        isEndDate(day) {
+          if (!this.endDateValue) return false;
+
+          const d = new Date(this.year, this.month, day);
+          const end = new Date(this.endDateValue);
+
+          return d.toDateString() === end.toDateString();
+        },
+
+        isInSelectedRange(day) {
+          if (!this.startDateValue || !this.endDateValue) return false;
+
+          const d = new Date(this.year, this.month, day);
+          const start = new Date(this.startDateValue);
+          const end = new Date(this.endDateValue);
+
+          return d >= start && d <= end;
+        },
+
+        isToday(day) {
+          const today = new Date();
+          const d = new Date(this.year, this.month, day);
+          return today.toDateString() === d.toDateString();
+        },
+
+        calculateDays() {
+          let daysInMonth = new Date(this.year, this.month + 1, 0).getDate();
+
+          let dayOfWeek = new Date(this.year, this.month).getDay();
+          let blankdaysArray = [];
+          for (var i = 1; i <= dayOfWeek; i++) {
+            blankdaysArray.push(i);
+          }
+
+          let daysArray = [];
+          for (var i = 1; i <= daysInMonth; i++) {
+            daysArray.push(i);
+          }
+
+          this.blankDays = blankdaysArray;
+          this.daysInMonth = daysArray;
+        },
+
+        formatDate(date) {
+          let formattedDay = this.days[date.getDay()];
+          let formattedDate = ('0' + date.getDate()).slice(-2);
+          let formattedMonth = this.monthNames[date.getMonth()];
+          let formattedMonthShortName = this.monthNames[date.getMonth()].substring(0, 3);
+          let formattedMonthInNumber = ('0' + (parseInt(date.getMonth()) + 1)).slice(-2);
+          let formattedYear = date.getFullYear();
+
+          if (this.format === 'M d, Y') {
+            return `${formattedMonthShortName} ${formattedDate}, ${formattedYear}`;
+          }
+          if (this.format === 'MM-DD-YYYY') {
+            return `${formattedMonthInNumber}-${formattedDate}-${formattedYear}`;
+          }
+          if (this.format === 'DD-MM-YYYY') {
+            return `${formattedDate}-${formattedMonthInNumber}-${formattedYear}`;
+          }
+          if (this.format === 'YYYY-MM-DD') {
+            return `${formattedYear}-${formattedMonthInNumber}-${formattedDate}`;
+          }
+          if (this.format === 'D d M, Y') {
+            return `${formattedDay} ${formattedDate} ${formattedMonthShortName} ${formattedYear}`;
+          }
+
+          return `${formattedMonth} ${formattedDate}, ${formattedYear}`;
+        },
+
+        formatDateForSubmission(date) {
+          let formattedDate = ('0' + date.getDate()).slice(-2);
+          let formattedMonth = ('0' + (parseInt(date.getMonth()) + 1)).slice(-2);
+          let formattedYear = date.getFullYear();
+
+          return `${formattedYear}-${formattedMonth}-${formattedDate}`;
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>

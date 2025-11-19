@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styling Guide - Noundry.ts UI Components</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@4.5.0/index.css">
+
+  <!-- BasecoatUI CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-ui@1.7.0/dist/basecoat.css">
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .code-block {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .code-header {
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .code-block code {
+      color: #1f2937;
+      font-family: 'Courier New', Consolas, Monaco, monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .keyword { color: #7c3aed; font-weight: 600; }
+    .string { color: #059669; }
+    .function { color: #2563eb; }
+    .property { color: #dc2626; }
+    .comment { color: #6b7280; font-style: italic; }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .example-box {
+      border: 2px solid #e5e7eb;
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      background: #f9fafb;
+    }
+
+    .badge-shadcn {
+      background: #0f172a;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .badge-noundry {
+      background: #3b82f6;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h1 class="text-4xl font-bold mb-4">Noundry.ts Styling Guide</h1>
+      <p class="text-xl text-blue-100">Choose Your Styling Approach: shadcn/ui vs. Noundry Default</p>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-6 py-12">
+
+    <!-- Introduction -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Two Approaches, One Component Library</h2>
+      <div class="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8">
+        <p class="text-lg text-gray-800 mb-4">
+          <strong>Noundry.ts UI components support two styling approaches:</strong>
+        </p>
+        <ul class="space-y-2 text-gray-700">
+          <li>✨ <strong>shadcn/ui Style (BasecoatUI)</strong> - Component classes like <code class="bg-white px-2 py-1 rounded text-sm">.input</code>, <code class="bg-white px-2 py-1 rounded text-sm">.btn</code>, <code class="bg-white px-2 py-1 rounded text-sm">.card</code></li>
+          <li>⚡ <strong>Noundry Default Style</strong> - Standard Tailwind utility classes</li>
+        </ul>
+        <p class="text-gray-700 mt-4">
+          <strong>Both use Tailwind CSS under the hood</strong>, so you can mix and match as needed!
+        </p>
+      </div>
+    </section>
+
+    <!-- Decision Matrix -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Which Approach Should You Choose?</h2>
+
+      <div class="comparison-grid">
+        <!-- shadcn/ui -->
+        <div class="bg-slate-50 border-2 border-slate-900 rounded-lg p-6">
+          <span class="badge-shadcn">shadcn/ui Style</span>
+          <h3 class="text-2xl font-bold text-slate-900 mb-4">When to Use</h3>
+          <ul class="space-y-3 text-gray-700 mb-6">
+            <li>✅ You want a <strong>polished, professional look</strong> out-of-the-box</li>
+            <li>✅ You prefer <strong>component classes</strong> over utility classes</li>
+            <li>✅ You're building a <strong>SaaS product or dashboard</strong></li>
+            <li>✅ You like the <strong>shadcn/ui aesthetic</strong></li>
+            <li>✅ You want <strong>less markup</strong> in your code</li>
+          </ul>
+          <div class="bg-white p-4 rounded border border-slate-200">
+            <p class="text-sm font-semibold text-slate-700 mb-2">Example:</p>
+            <code class="text-xs text-slate-600">class="btn btn-primary"</code>
+          </div>
+        </div>
+
+        <!-- Noundry Default -->
+        <div class="bg-blue-50 border-2 border-blue-600 rounded-lg p-6">
+          <span class="badge-noundry">Noundry Default</span>
+          <h3 class="text-2xl font-bold text-blue-900 mb-4">When to Use</h3>
+          <ul class="space-y-3 text-gray-700 mb-6">
+            <li>✅ You need <strong>maximum design flexibility</strong></li>
+            <li>✅ Your team is <strong>familiar with Tailwind CSS</strong></li>
+            <li>✅ You want <strong>fine-grained control</strong> over every style</li>
+            <li>✅ You're building <strong>custom-branded experiences</strong></li>
+            <li>✅ You prefer <strong>utility-first CSS</strong></li>
+          </ul>
+          <div class="bg-white p-4 rounded border border-blue-200">
+            <p class="text-sm font-semibold text-blue-700 mb-2">Example:</p>
+            <code class="text-xs text-blue-600">class="px-4 py-2 bg-blue-600 text-white rounded-lg"</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Component Examples -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Side-by-Side Component Examples</h2>
+      <p class="text-gray-600 mb-8">See how to use each styling approach with Noundry.ts TypeScript components</p>
+
+      <!-- Input Component -->
+      <div class="mb-12">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-6 pb-2 border-b-2 border-gray-200">📝 Input Component</h3>
+
+        <div class="comparison-grid mb-6">
+          <!-- shadcn/ui -->
+          <div>
+            <span class="badge-shadcn">shadcn/ui Style</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { Input } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> emailInput = Input.<span class="function">create</span>({
+  <span class="property">name</span>: <span class="string">'email'</span>,
+  <span class="property">type</span>: <span class="string">'email'</span>,
+  <span class="property">placeholder</span>: <span class="string">'name@example.com'</span>,
+  <span class="property">inputClass</span>: <span class="string">'input'</span>,  <span class="comment">// BasecoatUI class</span>
+  <span class="property">icon</span>: <span class="string">'envelope'</span>,
+  <span class="property">iconPosition</span>: <span class="string">'left'</span>
+});
+
+<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'form'</span>)
+  .<span class="function">appendChild</span>(emailInput);</code></pre>
+            </div>
+          </div>
+
+          <!-- Noundry Default -->
+          <div>
+            <span class="badge-noundry">Noundry Default</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { Input } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> emailInput = Input.<span class="function">create</span>({
+  <span class="property">name</span>: <span class="string">'email'</span>,
+  <span class="property">type</span>: <span class="string">'email'</span>,
+  <span class="property">placeholder</span>: <span class="string">'name@example.com'</span>,
+  <span class="comment">// No inputClass - uses Tailwind defaults</span>
+  <span class="property">icon</span>: <span class="string">'envelope'</span>,
+  <span class="property">iconPosition</span>: <span class="string">'left'</span>
+});
+
+<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'form'</span>)
+  .<span class="function">appendChild</span>(emailInput);</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <p class="text-sm text-gray-600 mb-2"><strong>Key Difference:</strong></p>
+          <p class="text-sm text-gray-700">
+            With shadcn/ui, add <code class="bg-white px-2 py-1 rounded text-xs">inputClass: 'input'</code>.
+            Without it, Noundry uses beautiful Tailwind defaults automatically.
+          </p>
+        </div>
+      </div>
+
+      <!-- DataTable Component -->
+      <div class="mb-12">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-6 pb-2 border-b-2 border-gray-200">📊 DataTable Component</h3>
+
+        <div class="comparison-grid mb-6">
+          <!-- shadcn/ui -->
+          <div>
+            <span class="badge-shadcn">shadcn/ui Style</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { DataTable } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> table = DataTable.<span class="function">create</span>({
+  <span class="property">title</span>: <span class="string">'Users'</span>,
+  <span class="property">columns</span>: [
+    { <span class="property">key</span>: <span class="string">'id'</span>, <span class="property">label</span>: <span class="string">'ID'</span> },
+    { <span class="property">key</span>: <span class="string">'name'</span>, <span class="property">label</span>: <span class="string">'Name'</span> }
+  ],
+  <span class="property">class</span>: <span class="string">'table-container'</span>,
+  <span class="property">tableClass</span>: <span class="string">'table'</span>,
+  <span class="comment">// Uses BasecoatUI table styling</span>
+  <span class="property">apiEndpoint</span>: <span class="string">'/api/users'</span>
+});
+
+<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'app'</span>)
+  .<span class="function">appendChild</span>(table);</code></pre>
+            </div>
+          </div>
+
+          <!-- Noundry Default -->
+          <div>
+            <span class="badge-noundry">Noundry Default</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { DataTable } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> table = DataTable.<span class="function">create</span>({
+  <span class="property">title</span>: <span class="string">'Users'</span>,
+  <span class="property">columns</span>: [
+    { <span class="property">key</span>: <span class="string">'id'</span>, <span class="property">label</span>: <span class="string">'ID'</span> },
+    { <span class="property">key</span>: <span class="string">'name'</span>, <span class="property">label</span>: <span class="string">'Name'</span> }
+  ],
+  <span class="comment">// No class overrides - uses Tailwind defaults</span>
+  <span class="property">apiEndpoint</span>: <span class="string">'/api/users'</span>,
+  <span class="property">pagination</span>: <span class="keyword">true</span>,
+  <span class="property">searchable</span>: <span class="keyword">true</span>
+});
+
+<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'app'</span>)
+  .<span class="function">appendChild</span>(table);</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <p class="text-sm text-gray-600 mb-2"><strong>Available Class Overrides:</strong></p>
+          <ul class="text-sm text-gray-700 space-y-1">
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">tableClass</code> - Override the table element</li>
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">headerClass</code> - Override header cells</li>
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">cellClass</code> - Override body cells</li>
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">paginationClass</code> - Override pagination container</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- MultiSelect Component -->
+      <div class="mb-12">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-6 pb-2 border-b-2 border-gray-200">🎯 MultiSelect Component</h3>
+
+        <div class="comparison-grid mb-6">
+          <!-- shadcn/ui -->
+          <div>
+            <span class="badge-shadcn">shadcn/ui Style</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { MultiSelect } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> userSelect = MultiSelect.<span class="function">create</span>({
+  <span class="property">name</span>: <span class="string">'users[]'</span>,
+  <span class="property">placeholder</span>: <span class="string">'Select users...'</span>,
+  <span class="property">buttonClass</span>: <span class="string">'select-trigger'</span>,
+  <span class="comment">// BasecoatUI select styling</span>
+  <span class="property">apiEndpoint</span>: <span class="string">'/api/users'</span>,
+  <span class="property">onChange</span>: (<span class="property">selected</span>) => {
+    <span class="keyword">console</span>.<span class="function">log</span>(<span class="string">'Selected:'</span>, selected);
+  }
+});
+
+<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'form'</span>)
+  .<span class="function">appendChild</span>(userSelect);</code></pre>
+            </div>
+          </div>
+
+          <!-- Noundry Default -->
+          <div>
+            <span class="badge-noundry">Noundry Default</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { MultiSelect } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> userSelect = MultiSelect.<span class="function">create</span>({
+  <span class="property">name</span>: <span class="string">'users[]'</span>,
+  <span class="property">placeholder</span>: <span class="string">'Select users...'</span>,
+  <span class="comment">// Uses Tailwind defaults automatically</span>
+  <span class="property">apiEndpoint</span>: <span class="string">'/api/users'</span>,
+  <span class="property">onChange</span>: (<span class="property">selected</span>) => {
+    <span class="keyword">console</span>.<span class="function">log</span>(<span class="string">'Selected:'</span>, selected);
+  }
+});
+
+<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'form'</span>)
+  .<span class="function">appendChild</span>(userSelect);</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <p class="text-sm text-gray-600 mb-2"><strong>Available Class Overrides:</strong></p>
+          <ul class="text-sm text-gray-700 space-y-1">
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">buttonClass</code> - Override the trigger button</li>
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">dropdownClass</code> - Override the dropdown container</li>
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">optionClass</code> - Override individual options</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DatePicker Component -->
+      <div class="mb-12">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-6 pb-2 border-b-2 border-gray-200">📅 DatePicker Component</h3>
+
+        <div class="comparison-grid mb-6">
+          <!-- shadcn/ui -->
+          <div>
+            <span class="badge-shadcn">shadcn/ui Style</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { DatePicker } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> datePicker = DatePicker.<span class="function">create</span>({
+  <span class="property">name</span>: <span class="string">'birthdate'</span>,
+  <span class="property">placeholder</span>: <span class="string">'Select date'</span>,
+  <span class="property">format</span>: <span class="string">'YYYY-MM-DD'</span>,
+  <span class="property">inputClass</span>: <span class="string">'input'</span>,
+  <span class="comment">// BasecoatUI input styling</span>
+  <span class="property">onChange</span>: (<span class="property">value</span>) => {
+    <span class="keyword">console</span>.<span class="function">log</span>(<span class="string">'Selected:'</span>, value);
+  }
+});
+
+<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'form'</span>)
+  .<span class="function">appendChild</span>(datePicker);</code></pre>
+            </div>
+          </div>
+
+          <!-- Noundry Default -->
+          <div>
+            <span class="badge-noundry">Noundry Default</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { DatePicker } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> datePicker = DatePicker.<span class="function">create</span>({
+  <span class="property">name</span>: <span class="string">'birthdate'</span>,
+  <span class="property">placeholder</span>: <span class="string">'Select date'</span>,
+  <span class="property">format</span>: <span class="string">'YYYY-MM-DD'</span>,
+  <span class="comment">// Uses Tailwind defaults automatically</span>
+  <span class="property">onChange</span>: (<span class="property">value</span>) => {
+    <span class="keyword">console</span>.<span class="function">log</span>(<span class="string">'Selected:'</span>, value);
+  }
+});
+
+<span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'form'</span>)
+  .<span class="function">appendChild</span>(datePicker);</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <p class="text-sm text-gray-600 mb-2"><strong>Available Class Overrides:</strong></p>
+          <ul class="text-sm text-gray-700 space-y-1">
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">inputClass</code> - Override the input field</li>
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">calendarClass</code> - Override the calendar dropdown</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal Component -->
+      <div class="mb-12">
+        <h3 class="text-2xl font-semibold text-gray-900 mb-6 pb-2 border-b-2 border-gray-200">🪟 Modal Component</h3>
+
+        <div class="comparison-grid mb-6">
+          <!-- shadcn/ui -->
+          <div>
+            <span class="badge-shadcn">shadcn/ui Style</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { FullScreenModal } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> modal = FullScreenModal.<span class="function">create</span>({
+  <span class="property">title</span>: <span class="string">'Preview'</span>,
+  <span class="property">overlayClass</span>: <span class="string">'dialog-overlay'</span>,
+  <span class="property">contentClass</span>: <span class="string">'dialog-content'</span>,
+  <span class="comment">// BasecoatUI dialog styling</span>
+  <span class="property">onClose</span>: () => {
+    <span class="keyword">console</span>.<span class="function">log</span>(<span class="string">'Modal closed'</span>);
+  }
+});
+
+modal.<span class="function">setContent</span>(<span class="string">'&lt;p&gt;Content here&lt;/p&gt;'</span>);
+modal.<span class="function">open</span>();</code></pre>
+            </div>
+          </div>
+
+          <!-- Noundry Default -->
+          <div>
+            <span class="badge-noundry">Noundry Default</span>
+            <div class="code-block">
+              <div class="code-header">TypeScript</div>
+              <pre><code><span class="keyword">import</span> { FullScreenModal } <span class="keyword">from</span> <span class="string">'./ui-components/src'</span>;
+
+<span class="keyword">const</span> modal = FullScreenModal.<span class="function">create</span>({
+  <span class="property">title</span>: <span class="string">'Preview'</span>,
+  <span class="comment">// Uses Tailwind defaults automatically</span>
+  <span class="property">onClose</span>: () => {
+    <span class="keyword">console</span>.<span class="function">log</span>(<span class="string">'Modal closed'</span>);
+  }
+});
+
+modal.<span class="function">setContent</span>(<span class="string">'&lt;p&gt;Content here&lt;/p&gt;'</span>);
+modal.<span class="function">open</span>();</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <p class="text-sm text-gray-600 mb-2"><strong>Available Class Overrides:</strong></p>
+          <ul class="text-sm text-gray-700 space-y-1">
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">overlayClass</code> - Override the backdrop/overlay</li>
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">contentClass</code> - Override the modal content wrapper</li>
+            <li>• <code class="bg-white px-2 py-1 rounded text-xs">headerClass</code> - Override the header section</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Component Reference -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Complete Component Reference</h2>
+      <p class="text-gray-600 mb-8">All available class override props for each component</p>
+
+      <div class="bg-gray-50 rounded-lg p-6 overflow-x-auto">
+        <table class="min-w-full">
+          <thead>
+            <tr class="border-b-2 border-gray-300">
+              <th class="text-left py-3 px-4 font-semibold text-gray-900">Component</th>
+              <th class="text-left py-3 px-4 font-semibold text-gray-900">Class Override Props</th>
+              <th class="text-left py-3 px-4 font-semibold text-gray-900">BasecoatUI Equivalent</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">Input</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">inputClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">iconClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs">input</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">DataTable</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">tableClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">headerClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">cellClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">paginationClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">table</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">table-container</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">MultiSelect</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">buttonClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">dropdownClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">optionClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs">select-trigger</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">SearchSelect</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">buttonClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">dropdownClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">optionClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs">select-trigger</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">FullScreenModal</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">overlayClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">contentClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">headerClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">dialog-overlay</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">dialog-content</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">DatePicker</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">inputClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">calendarClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs">input</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">DateRangePicker</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">inputClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">calendarClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs">input</code>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">SlideOver</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">overlayClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">panelClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">Custom</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">NavigationMenu</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs mr-2">menuClass</code>
+                <code class="bg-white px-2 py-1 rounded text-xs">itemClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">Custom</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-medium text-gray-900">Pacer</td>
+              <td class="py-3 px-4 text-sm text-gray-700">
+                <code class="bg-white px-2 py-1 rounded text-xs">barClass</code>
+              </td>
+              <td class="py-3 px-4 text-sm text-gray-700">Custom</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Mixing Approaches -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Can You Mix Both Approaches?</h2>
+
+      <div class="bg-green-50 border-l-4 border-green-500 p-6 mb-6">
+        <p class="text-lg font-semibold text-green-900 mb-2">Yes! Mix and match freely.</p>
+        <p class="text-gray-700">
+          Both approaches use Tailwind CSS, so you can use BasecoatUI classes for some components
+          and Noundry defaults for others in the same project.
+        </p>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">TypeScript - Mixing Both Approaches</div>
+        <pre><code><span class="comment">// Mix BasecoatUI and Noundry styling in the same form</span>
+
+<span class="keyword">const</span> form = <span class="keyword">document</span>.<span class="function">getElementById</span>(<span class="string">'myForm'</span>);
+
+<span class="comment">// Use BasecoatUI for this input</span>
+<span class="keyword">const</span> emailInput = Input.<span class="function">create</span>({
+  <span class="property">name</span>: <span class="string">'email'</span>,
+  <span class="property">inputClass</span>: <span class="string">'input'</span>  <span class="comment">// BasecoatUI</span>
+});
+
+<span class="comment">// Use Noundry default for this input</span>
+<span class="keyword">const</span> passwordInput = Input.<span class="function">create</span>({
+  <span class="property">name</span>: <span class="string">'password'</span>
+  <span class="comment">// No inputClass - Noundry defaults</span>
+});
+
+<span class="comment">// Use BasecoatUI for the table</span>
+<span class="keyword">const</span> table = DataTable.<span class="function">create</span>({
+  <span class="property">columns</span>: [...],
+  <span class="property">class</span>: <span class="string">'table-container'</span>,
+  <span class="property">tableClass</span>: <span class="string">'table'</span>  <span class="comment">// BasecoatUI</span>
+});
+
+form.<span class="function">appendChild</span>(emailInput);
+form.<span class="function">appendChild</span>(passwordInput);
+form.<span class="function">appendChild</span>(table);</code></pre>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Quick Start Guide</h2>
+
+      <div class="comparison-grid">
+        <!-- shadcn/ui Quick Start -->
+        <div class="bg-slate-900 text-white rounded-lg p-6">
+          <h3 class="text-xl font-bold mb-4">🎨 shadcn/ui Style Setup</h3>
+          <ol class="space-y-3 text-sm">
+            <li><strong>1.</strong> Include BasecoatUI CSS in your HTML:
+              <div class="bg-slate-800 p-3 rounded mt-2 text-xs overflow-x-auto">
+                <code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-ui@1.7.0/dist/basecoat.css"&gt;</code>
+              </div>
+            </li>
+            <li><strong>2.</strong> Add class overrides to components:
+              <div class="bg-slate-800 p-3 rounded mt-2 text-xs">
+                <code>inputClass: 'input'</code>
+              </div>
+            </li>
+            <li><strong>3.</strong> Use BasecoatUI classes throughout your components</li>
+          </ol>
+        </div>
+
+        <!-- Noundry Default Quick Start -->
+        <div class="bg-blue-600 text-white rounded-lg p-6">
+          <h3 class="text-xl font-bold mb-4">⚡ Noundry Default Setup</h3>
+          <ol class="space-y-3 text-sm">
+            <li><strong>1.</strong> Include Tailwind CSS in your HTML:
+              <div class="bg-blue-700 p-3 rounded mt-2 text-xs overflow-x-auto">
+                <code>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</code>
+              </div>
+            </li>
+            <li><strong>2.</strong> Use components without class overrides:
+              <div class="bg-blue-700 p-3 rounded mt-2 text-xs">
+                <code>Input.create({ name: 'email' })</code>
+              </div>
+            </li>
+            <li><strong>3.</strong> Beautiful Tailwind defaults applied automatically</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Demos -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">See Both Styles in Action</h2>
+      <p class="text-gray-600 mb-6">Check out the live demo pages to see each styling approach:</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="/ui-basecoat-demo.html" class="block bg-slate-900 text-white rounded-lg p-6 hover:bg-slate-800 transition-colors">
+          <h3 class="text-xl font-bold mb-2">shadcn/ui Demo</h3>
+          <p class="text-slate-300 text-sm mb-4">See BasecoatUI styling with all components</p>
+          <span class="text-blue-400 text-sm">View Demo →</span>
+        </a>
+
+        <a href="/ui-kitchen-sink.html" class="block bg-blue-600 text-white rounded-lg p-6 hover:bg-blue-700 transition-colors">
+          <h3 class="text-xl font-bold mb-2">Noundry Default Demo</h3>
+          <p class="text-blue-100 text-sm mb-4">See Tailwind utility styling with all components</p>
+          <span class="text-blue-200 text-sm">View Demo →</span>
+        </a>
+
+        <a href="/primitives.html" class="block bg-gray-600 text-white rounded-lg p-6 hover:bg-gray-700 transition-colors">
+          <h3 class="text-xl font-bold mb-2">Primitives Demo</h3>
+          <p class="text-gray-100 text-sm mb-4">See basic BasecoatUI building blocks</p>
+          <span class="text-gray-200 text-sm">View Demo →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="mb-16">
+      <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg p-8">
+        <h2 class="text-3xl font-bold mb-4">Summary</h2>
+        <div class="space-y-3 text-lg">
+          <p>✨ <strong>shadcn/ui Style:</strong> Use component classes (<code class="bg-white/20 px-2 py-1 rounded">inputClass: 'input'</code>) for a polished, professional look</p>
+          <p>⚡ <strong>Noundry Default:</strong> Omit class overrides to use beautiful Tailwind defaults automatically</p>
+          <p>🎨 <strong>Mix Both:</strong> Use different approaches for different components in the same project</p>
+          <p>🚀 <strong>No Breaking Changes:</strong> All class overrides are optional - existing code works unchanged</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Navigation Links -->
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h3 class="font-bold text-lg mb-4">Resources</h3>
+          <ul class="space-y-2">
+            <li><a href="/index.html" class="text-gray-400 hover:text-blue-300 transition">Home</a></li>
+            <li><a href="/features.html" class="text-gray-400 hover:text-blue-300 transition">Features</a></li>
+            <li><a href="/getting-started.html" class="text-gray-400 hover:text-blue-300 transition">Getting Started</a></li>
+            <li><a href="/docs.html" class="text-gray-400 hover:text-blue-300 transition">Documentation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Components</h3>
+          <ul class="space-y-2">
+            <li><a href="/ui-components.html" class="text-gray-400 hover:text-blue-300 transition">Component Docs</a></li>
+            <li><a href="/styling-guide.html" class="text-blue-400 hover:text-blue-300 transition font-semibold">Styling Guide</a></li>
+            <li><a href="/ui-basecoat-demo.html" class="text-gray-400 hover:text-blue-300 transition">BasecoatUI Demo</a></li>
+            <li><a href="/ui-kitchen-sink.html" class="text-gray-400 hover:text-blue-300 transition">Kitchen Sink Demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Learn</h3>
+          <ul class="space-y-2">
+            <li><a href="/philosophy.html" class="text-gray-400 hover:text-blue-300 transition">Philosophy</a></li>
+            <li><a href="/architecture.html" class="text-gray-400 hover:text-blue-300 transition">Architecture</a></li>
+            <li><a href="/primitives.html" class="text-gray-400 hover:text-blue-300 transition">Primitives</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4">Community</h3>
+          <ul class="space-y-2">
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="text-gray-400 hover:text-blue-300 transition">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="text-center pt-8 border-t border-gray-800">
+        <p class="text-gray-400">&copy; 2025 Noundry.ts. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -122,6 +122,8 @@
         <div class="hidden md:flex items-center space-x-1">
           <a href="/features.html" class="text-blue-600 font-medium transition px-4 py-2 rounded-lg bg-blue-50">Features</a>
           <a href="/getting-started.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Get Started</a>
+          <a href="/ui-components.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">UI Components</a>
+          <a href="/philosophy.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Philosophy</a>
           <a href="/architecture.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Architecture</a>
           <a href="/docs.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Docs</a>
           <a href="https://github.com/noundry/ndts" target="_blank" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50 flex items-center gap-2">
@@ -145,6 +147,8 @@
       <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
         <a href="/features.html" class="block py-2 text-blue-600 font-medium">Features</a>
         <a href="/getting-started.html" class="block py-2 text-gray-700 hover:text-blue-600">Get Started</a>
+        <a href="/ui-components.html" class="block py-2 text-gray-700 hover:text-blue-600">UI Components</a>
+        <a href="/philosophy.html" class="block py-2 text-gray-700 hover:text-blue-600">Philosophy</a>
         <a href="/architecture.html" class="block py-2 text-gray-700 hover:text-blue-600">Architecture</a>
         <a href="/docs.html" class="block py-2 text-gray-700 hover:text-blue-600">Docs</a>
         <a href="https://github.com/noundry/ndts" target="_blank" class="block py-2 text-gray-700 hover:text-blue-600">GitHub</a>
@@ -187,13 +191,13 @@
 
         <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
           <div class="text-5xl mb-4">⚡</div>
-          <h3 class="text-2xl font-bold text-gray-900 mb-3">Hono.js API Framework</h3>
-          <p class="text-gray-700 mb-4">Lightweight, ultra-fast HTTP framework optimized for modern runtimes. 60x faster than Express.</p>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">HonoX Framework</h3>
+          <p class="text-gray-700 mb-4">Full-stack framework with file-based routing and Hono JSX. Build complete apps with server-side rendering.</p>
           <ul class="text-sm text-gray-600 space-y-2">
-            <li>• Router with pattern matching</li>
-            <li>• Type-safe middleware</li>
-            <li>• Built-in validation</li>
-            <li>• Edge runtime ready</li>
+            <li>• File-based routing</li>
+            <li>• Server-side JSX rendering</li>
+            <li>• Type-safe from end to end</li>
+            <li>• Ultra-fast performance</li>
           </ul>
         </div>
 
@@ -210,25 +214,25 @@
         </div>
 
         <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
-          <div class="text-5xl mb-4">🎨</div>
-          <h3 class="text-2xl font-bold text-gray-900 mb-3">Pure HTML + Vite</h3>
-          <p class="text-gray-700 mb-4">NO JSX, NO React - just clean HTML with vanilla TypeScript. Simple, fast, and easy to understand.</p>
+          <div class="text-5xl mb-4">📄</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Hono JSX</h3>
+          <p class="text-gray-700 mb-4">Server-side rendering with JSX - NO React! Lightweight, fast, and type-safe component development.</p>
           <ul class="text-sm text-gray-600 space-y-2">
-            <li>• No framework lock-in</li>
-            <li>• Fast build times</li>
-            <li>• Hot module replacement</li>
+            <li>• JSX syntax without React</li>
+            <li>• Server-side rendering</li>
+            <li>• Type-safe components</li>
             <li>• Minimal bundle sizes</li>
           </ul>
         </div>
 
         <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
-          <div class="text-5xl mb-4">💅</div>
-          <h3 class="text-2xl font-bold text-gray-900 mb-3">Basecoat UI</h3>
-          <p class="text-gray-700 mb-4">Beautiful, lightweight CSS framework inspired by @shadcn/ui. Pre-built components with custom utilities.</p>
+          <div class="text-5xl mb-4">🎨</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Tailwind CSS v4 + Basecoat UI</h3>
+          <p class="text-gray-700 mb-4">Modern utility-first CSS with beautiful shadcn/ui-inspired components. Best of both worlds.</p>
           <ul class="text-sm text-gray-600 space-y-2">
-            <li>• Cards, buttons, forms</li>
-            <li>• Custom utility classes</li>
-            <li>• NO Tailwind bloat</li>
+            <li>• Tailwind v4 utilities</li>
+            <li>• Basecoat UI components</li>
+            <li>• Inter font typography</li>
             <li>• Fully responsive</li>
           </ul>
         </div>
@@ -247,26 +251,25 @@
 
         <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
           <div class="text-5xl mb-4">🎭</div>
-          <h3 class="text-2xl font-bold text-gray-900 mb-3">Smart Layout System</h3>
-          <p class="text-gray-700 mb-4">Automatic page template injection via Vite plugin. Write clean HTML fragments, layouts applied automatically.</p>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">File-Based Routing</h3>
+          <p class="text-gray-700 mb-4">HonoX automatic routing - create .tsx files in app/routes/ and routes are generated automatically.</p>
           <ul class="text-sm text-gray-600 space-y-2">
-            <li>• Shared layout templates</li>
-            <li>• Auto title injection</li>
-            <li>• Clean page fragments</li>
-            <li>• No boilerplate</li>
+            <li>• Automatic route generation</li>
+            <li>• Dynamic route parameters</li>
+            <li>• Nested routing support</li>
+            <li>• Zero configuration</li>
           </ul>
         </div>
 
         <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
-          <div class="text-5xl mb-4">🔧</div>
-          <h3 class="text-2xl font-bold text-gray-900 mb-3">Page Generator</h3>
-          <p class="text-gray-700 mb-4">Scaffold new pages instantly with <code class="px-2 py-1 bg-gray-100 rounded">ndts page</code> command. 5 pre-built templates included.</p>
+          <div class="text-5xl mb-4">✨</div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Global Layout System</h3>
+          <p class="text-gray-700 mb-4">HonoX jsxRenderer provides consistent layouts across all routes with customizable titles and metadata.</p>
           <ul class="text-sm text-gray-600 space-y-2">
-            <li>• Blank Page template</li>
-            <li>• Form Page with validation</li>
-            <li>• Data Table with CRUD</li>
-            <li>• Grid Layout responsive</li>
-            <li>• Detail View template</li>
+            <li>• Shared layout components</li>
+            <li>• Dynamic title management</li>
+            <li>• Meta tag injection</li>
+            <li>• Global styles & scripts</li>
           </ul>
         </div>
 
@@ -327,15 +330,15 @@
           </div>
         </div>
 
-        <!-- BEFE Pattern -->
+        <!-- BFF Pattern -->
         <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-purple-200">
           <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-6 text-white">
-            <h3 class="text-3xl font-black mb-2">BEFE</h3>
-            <p class="text-purple-100">Back-End for Front-End</p>
+            <h3 class="text-3xl font-black mb-2">BFF</h3>
+            <p class="text-purple-100">Backend for Frontend</p>
           </div>
           <div class="p-8">
             <div class="code-block text-sm mb-6">
-              <pre class="p-4"><code class="text-gray-300">Frontend → BEFE → Services → Backend API</code></pre>
+              <pre class="p-4"><code class="text-gray-300">Frontend → BFF → Services → Backend API</code></pre>
             </div>
 
             <p class="text-gray-700 mb-6">Integrate with existing backends (C#, Java, Python, etc.). Service layer wraps HTTP calls to your real backend with bearer token forwarding.</p>
@@ -709,22 +712,31 @@
   <!-- Footer -->
   <footer class="bg-gray-900 text-gray-400 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
         <div>
           <div class="flex items-center gap-1 mb-4">
-            <img src="https://noundry.com/assets/nd-logo-sm.png" alt="Noundry Logo" class="h-8">
-            <span class="text-lg font-bold text-gray-300">.org</span>
+              <img src="/assets/wh-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
           </div>
           <p class="text-sm leading-relaxed">Open-source full-stack TypeScript framework for modern web applications</p>
         </div>
 
         <div>
-          <h4 class="text-white font-semibold mb-4">Pages</h4>
+          <h4 class="text-white font-semibold mb-4">Frameworks</h4>
           <ul class="space-y-2 text-sm">
-            <li><a href="/" class="hover:text-white transition">Home</a></li>
+            <li><a href="https://noundry.com" target="_blank" class="hover:text-white transition">Noundry.com (C#/.NET)</a></li>
+            <li><a href="/" class="hover:text-white transition">Noundry.org (TypeScript)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Documentation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/getting-started.html" class="hover:text-white transition">Quick Start</a></li>
             <li><a href="/features.html" class="hover:text-white transition">Features</a></li>
-            <li><a href="/getting-started.html" class="hover:text-white transition">Get Started</a></li>
-            <li><a href="/docs.html" class="hover:text-white transition">Documentation</a></li>
+            <li><a href="/ui-components.html" class="hover:text-white transition">UI Components</a></li>
+            <li><a href="/styling-guide.html" class="hover:text-white transition">Styling Guide</a></li>
+            <li><a href="/architecture.html" class="hover:text-white transition">Architecture</a></li>
+            <li><a href="/docs.html" class="hover:text-white transition">Guides</a></li>
           </ul>
         </div>
 
@@ -740,7 +752,7 @@
         <div>
           <h4 class="text-white font-semibold mb-4">Resources</h4>
           <ul class="space-y-2 text-sm">
-            <li><a href="https://bun.sh" target="_blank" class="hover:text-white transition">Bun</a></li>
+            <li><a href="https://bun.com" target="_blank" class="hover:text-white transition">Bun</a></li>
             <li><a href="https://hono.dev" target="_blank" class="hover:text-white transition">Hono.js</a></li>
             <li><a href="https://orm.drizzle.team" target="_blank" class="hover:text-white transition">Drizzle ORM</a></li>
           </ul>
@@ -748,7 +760,7 @@
       </div>
 
       <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-        <p>&copy; 2025 Noundry FX. Open source under MIT License.</p>
+        <p>&copy; 2025 Noundry. Open source under MIT License.</p>
         <div class="flex items-center gap-6">
           <a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>

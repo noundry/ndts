@@ -159,6 +159,8 @@
         <div class="hidden md:flex items-center space-x-1">
           <a href="/features.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Features</a>
           <a href="/getting-started.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Get Started</a>
+          <a href="/ui-components.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">UI Components</a>
+          <a href="/philosophy.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Philosophy</a>
           <a href="/architecture.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Architecture</a>
           <a href="/docs.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Docs</a>
           <a href="https://github.com/noundry/ndts" target="_blank" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50 flex items-center gap-2">
@@ -182,6 +184,8 @@
       <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
         <a href="/features.html" class="block py-2 text-gray-700 hover:text-blue-600">Features</a>
         <a href="/getting-started.html" class="block py-2 text-gray-700 hover:text-blue-600">Get Started</a>
+        <a href="/ui-components.html" class="block py-2 text-gray-700 hover:text-blue-600">UI Components</a>
+        <a href="/philosophy.html" class="block py-2 text-gray-700 hover:text-blue-600">Philosophy</a>
         <a href="/architecture.html" class="block py-2 text-gray-700 hover:text-blue-600">Architecture</a>
         <a href="/docs.html" class="block py-2 text-gray-700 hover:text-blue-600">Docs</a>
         <a href="https://github.com/noundry/ndts" target="_blank" class="block py-2 text-gray-700 hover:text-blue-600">GitHub</a>
@@ -203,7 +207,7 @@
         <span class="text-blue-200">Made Simple</span>
       </h1>
       <p class="text-xl md:text-2xl mb-10 text-blue-100 max-w-3xl mx-auto font-medium leading-relaxed">
-        Open-source framework powered by <span class="text-white font-semibold">Bun</span>, <span class="text-white font-semibold">Hono</span>, and modern web technologies. Build production-ready apps in minutes with <span class="text-white font-semibold">Basecoat UI CSS, inspired by @shadcn/ui</span>.
+        Build with <span class="text-white font-semibold">web standards that won</span>. Powered by <span class="text-white font-semibold">Bun</span>, <span class="text-white font-semibold">HonoX</span>, and <span class="text-white font-semibold">pure semantic HTML</span>. No framework lock-in. No complexity. Just <span class="text-white font-semibold">TypeScript + DOM</span>.
       </p>
 
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -240,6 +244,68 @@
     </div>
   </section>
 
+  <!-- Platform Status Banner 
+  <section class="py-16 bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/10"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center text-white">
+        <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 mb-5">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+          </svg>
+          <span class="text-sm font-bold tracking-wide">NOVEMBER 2025 PLATFORM UPDATES</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-5 leading-tight" style="letter-spacing: -0.02em;">
+          Noundry Ecosystem Strengthened
+        </h2>
+        <p class="text-lg md:text-xl mb-4 max-w-3xl mx-auto font-medium text-blue-50 leading-relaxed">
+          The entire <span class="text-white font-bold">Noundry platform</span> has been significantly improved.
+          Platform score increased from <span class="text-white font-bold">59%</span> to <span class="text-white font-bold">68% ready</span>
+          with <span class="text-white font-bold">4 core components</span> achieving production status.
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 mb-8">
+          <div class="bg-white/15 backdrop-blur-md rounded-xl p-5 border border-white/20 hover:bg-white/20 transition">
+            <div class="text-3xl md:text-4xl font-black mb-2">10/10</div>
+            <div class="text-sm font-bold mb-1">Noundry.Authnz</div>
+            <div class="text-xs opacity-90 mb-2">OAuth 2.0 Library</div>
+            <div class="text-xs bg-green-500/30 border border-green-400/50 rounded px-2 py-1 inline-block">⬆️ +5.25 pts</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-md rounded-xl p-5 border border-white/20 hover:bg-white/20 transition">
+            <div class="text-3xl md:text-4xl font-black mb-2">9.25/10</div>
+            <div class="text-sm font-bold mb-1">Cloud (NDC)</div>
+            <div class="text-xs opacity-90 mb-2">Multi-Cloud Deploy</div>
+            <div class="text-xs bg-green-500/30 border border-green-400/50 rounded px-2 py-1 inline-block">⬆️ +4.0 pts</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-md rounded-xl p-5 border border-white/20 hover:bg-white/20 transition">
+            <div class="text-3xl md:text-4xl font-black mb-2">9/10</div>
+            <div class="text-sm font-bold mb-1">AuthnzNet</div>
+            <div class="text-xs opacity-90 mb-2">OAuth Dev Server</div>
+            <div class="text-xs bg-green-500/30 border border-green-400/50 rounded px-2 py-1 inline-block">⬆️ +2.5 pts</div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-md rounded-xl p-5 border border-white/20 hover:bg-white/20 transition">
+            <div class="text-3xl md:text-4xl font-black mb-2">8.5/10</div>
+            <div class="text-sm font-bold mb-1">Noundry.Tuxedo</div>
+            <div class="text-xs opacity-90 mb-2">C# ORM Library</div>
+            <div class="text-xs bg-green-500/30 border border-green-400/50 rounded px-2 py-1 inline-block">⬆️ +5.5 pts</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a href="https://noundry.com" target="_blank" class="inline-flex items-center bg-white text-purple-600 hover:bg-blue-50 px-6 py-3 rounded-xl font-bold transition shadow-lg hover:shadow-xl">
+            Explore Noundry.com (C# / .NET)
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </a>
+          <div class="text-sm opacity-90">
+            <span class="font-semibold">noundry.org score:</span> 7.6/10 (Nearly Production Ready)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
   <!-- Features Section -->
   <section id="features" class="py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -275,8 +341,8 @@
         <!-- Feature 3 -->
         <div class="feature-card bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-xl">
           <div class="text-4xl mb-4">⚡</div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Hono.js API</h3>
-          <p class="text-gray-700">Lightweight, ultra-fast HTTP framework optimized for edge computing</p>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">HonoX Framework</h3>
+          <p class="text-gray-700">Full-stack framework with file-based routing and Hono JSX server-side rendering</p>
         </div>
 
         <!-- Feature 4 -->
@@ -289,15 +355,15 @@
         <!-- Feature 5 -->
         <div class="feature-card bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-xl">
           <div class="text-4xl mb-4">🎨</div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Pure HTML + Vite</h3>
-          <p class="text-gray-700">Static HTML with vanilla TypeScript - NO JSX, NO React, just simplicity</p>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Web Standards First</h3>
+          <p class="text-gray-700">Use `class` not `className`. Standard DOM APIs. Semantic HTML. Code that lasts decades, not framework cycles</p>
         </div>
 
         <!-- Feature 6 -->
         <div class="feature-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl">
           <div class="text-4xl mb-4">💅</div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Basecoat UI</h3>
-          <p class="text-gray-700">Beautiful, lightweight CSS framework inspired by @shadcn/ui</p>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Tailwind CSS v4 + Basecoat UI</h3>
+          <p class="text-gray-700">Modern utility-first CSS with beautiful shadcn/ui-inspired components</p>
         </div>
 
         <!-- Feature 7 -->
@@ -317,15 +383,15 @@
         <!-- Feature 9 -->
         <div class="feature-card bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-xl">
           <div class="text-4xl mb-4">🎭</div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Smart Layout System</h3>
-          <p class="text-gray-700">Automatic page template injection - pages are clean fragments, no boilerplate</p>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">File-Based Routing</h3>
+          <p class="text-gray-700">HonoX automatic routing - create .tsx files in app/routes/ and routes just work</p>
         </div>
 
         <!-- Feature 10 -->
         <div class="feature-card bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl">
-          <div class="text-4xl mb-4">🔧</div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Page Generator</h3>
-          <p class="text-gray-700">Scaffold new pages instantly with 5 pre-built templates - forms, tables, grids & more</p>
+          <div class="text-4xl mb-4">✨</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Inter Font</h3>
+          <p class="text-gray-700">Professional typography with Inter font family for polished, modern UI, by default</p>
         </div>
 
         <!-- Feature 11 -->
@@ -334,6 +400,101 @@
           <h3 class="text-xl font-bold text-gray-900 mb-2">Deploy Anywhere</h3>
           <p class="text-gray-700">Ready for Fly.io, Railway, Vercel, or self-hosted with Docker support</p>
         </div>
+
+          <!-- Feature 12 -->
+          
+          <div class="feature-card bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-xl">
+              <div class="text-4xl mb-4">⚡</div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Powered by Hono Framework</h3>
+              <p class="text-gray-700">Full-stack framework, blazing fast and easy to use.</p>
+          </div>
+          
+      </div>
+    </div>
+  </section>
+
+  <!-- Web Standards Philosophy Section -->
+  <section class="py-24 bg-gradient-to-br from-blue-600 to-purple-700 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-16">
+        <div class="inline-block mb-6">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-sm font-semibold">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+            Our Philosophy
+          </span>
+        </div>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight" style="letter-spacing: -0.02em;">
+          Web Standards Won
+        </h2>
+        <p class="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto font-medium leading-relaxed">
+          The web platform matured. Standards stabilized. We don't need framework abstractions anymore—we can build directly on the web.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Principle 1 -->
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition">
+          <div class="text-5xl mb-4">🎯</div>
+          <h3 class="text-2xl font-bold mb-3">Use `class`, Not `className`</h3>
+          <p class="text-blue-100 leading-relaxed">
+            HTML has always used <code class="bg-white/20 px-2 py-1 rounded text-white">class</code>. It's the standard.
+            Framework conventions like <code class="bg-red-500/30 px-2 py-1 rounded line-through">className</code> were workarounds.
+            Standards won—let's use them.
+          </p>
+        </div>
+
+        <!-- Principle 2 -->
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition">
+          <div class="text-5xl mb-4">⚡</div>
+          <h3 class="text-2xl font-bold mb-3">Direct DOM Manipulation</h3>
+          <p class="text-blue-100 leading-relaxed">
+            The DOM API is fast and mature. No virtual DOM. No reconciliation overhead.
+            Just <code class="bg-white/20 px-2 py-1 rounded text-white">createElement</code> and
+            <code class="bg-white/20 px-2 py-1 rounded text-white">addEventListener</code>.
+            Simple. Performant. Standard.
+          </p>
+        </div>
+
+        <!-- Principle 3 -->
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition">
+          <div class="text-5xl mb-4">🏛️</div>
+          <h3 class="text-2xl font-bold mb-3">Built to Last Decades</h3>
+          <p class="text-blue-100 leading-relaxed">
+            Framework APIs change every few years. Web standards last decades.
+            Your code will work in 2035 without rewrites, migrations, or breaking changes.
+            That's the power of standards.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-16 max-w-4xl mx-auto bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+        <div class="flex items-start gap-6">
+          <div class="text-4xl flex-shrink-0">💡</div>
+          <div>
+            <h3 class="text-2xl font-bold mb-3">The Framework-Free Future</h3>
+            <p class="text-blue-100 text-lg leading-relaxed mb-4">
+              Frameworks taught us component thinking, but they also introduced complexity: virtual DOMs, synthetic events,
+              special JSX rules, proprietary APIs. The web platform evolved—we have Custom Elements, Shadow DOM, modern CSS,
+              and TypeScript for type safety.
+            </p>
+            <p class="text-blue-100 text-lg leading-relaxed">
+              <strong class="text-white">Noundry.ts embraces this evolution.</strong> Build with TypeScript classes that create real DOM elements.
+              Use semantic HTML. Follow web standards. Your code becomes simpler, faster, and future-proof.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/philosophy.html"
+           class="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm border-2 border-white/40 text-white rounded-xl font-bold hover:bg-white hover:text-blue-600 transition">
+          Read Full Philosophy
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -580,6 +741,164 @@
     </div>
   </section>
 
+  <!-- UI Components Section -->
+  <section class="py-24 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <div class="inline-block mb-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 text-sm font-semibold">
+            Production-Ready Components
+          </span>
+        </div>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5" style="letter-spacing: -0.02em;">
+          UI Components Library
+        </h2>
+        <p class="text-xl md:text-2xl text-purple-200 max-w-3xl mx-auto font-medium leading-relaxed">
+          10 TypeScript components with two styling approaches: shadcn/ui or Tailwind utilities
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
+        <!-- shadcn/ui Style -->
+        <div class="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:bg-white/10 transition">
+          <div class="flex items-start gap-4 mb-6">
+            <div class="flex-shrink-0 w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center">
+              <span class="text-2xl">🎨</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-white mb-2">shadcn/ui Style</h3>
+              <p class="text-purple-200">Component classes for polished, professional design</p>
+            </div>
+          </div>
+          <div class="bg-slate-950/50 rounded-lg p-4 mb-4 font-mono text-sm">
+            <span class="text-purple-400">const</span> <span class="text-blue-300">input</span> <span class="text-white">=</span> Input.<span class="text-yellow-300">create</span>({<br/>
+            &nbsp;&nbsp;<span class="text-green-300">inputClass</span>: <span class="text-orange-300">'input'</span><br/>
+            });
+          </div>
+          <ul class="space-y-2 text-purple-100 text-sm">
+            <li>✓ Clean, minimal design system</li>
+            <li>✓ Less markup, more elegance</li>
+            <li>✓ Perfect for SaaS products</li>
+          </ul>
+        </div>
+
+        <!-- Noundry Default Style -->
+        <div class="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:bg-white/10 transition">
+          <div class="flex items-start gap-4 mb-6">
+            <div class="flex-shrink-0 w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+              <span class="text-2xl">⚡</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-white mb-2">Noundry Default</h3>
+              <p class="text-purple-200">Tailwind utilities for maximum flexibility</p>
+            </div>
+          </div>
+          <div class="bg-slate-950/50 rounded-lg p-4 mb-4 font-mono text-sm">
+            <span class="text-purple-400">const</span> <span class="text-blue-300">input</span> <span class="text-white">=</span> Input.<span class="text-yellow-300">create</span>({<br/>
+            &nbsp;&nbsp;<span class="text-gray-400">// Beautiful defaults automatically</span><br/>
+            });
+          </div>
+          <ul class="space-y-2 text-purple-100 text-sm">
+            <li>✓ Fine-grained control over styles</li>
+            <li>✓ Familiar Tailwind approach</li>
+            <li>✓ Perfect for custom branding</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Component Gallery Preview -->
+      <div class="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 mb-12">
+        <h3 class="text-2xl font-bold text-white mb-6 text-center">Available Components</h3>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">📝</div>
+            <div class="text-white text-sm font-medium">Input</div>
+          </div>
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">📊</div>
+            <div class="text-white text-sm font-medium">DataTable</div>
+          </div>
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">🎯</div>
+            <div class="text-white text-sm font-medium">MultiSelect</div>
+          </div>
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">📅</div>
+            <div class="text-white text-sm font-medium">DatePicker</div>
+          </div>
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">🪟</div>
+            <div class="text-white text-sm font-medium">Modal</div>
+          </div>
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">🔍</div>
+            <div class="text-white text-sm font-medium">SearchSelect</div>
+          </div>
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">📆</div>
+            <div class="text-white text-sm font-medium">DateRange</div>
+          </div>
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">📱</div>
+            <div class="text-white text-sm font-medium">SlideOver</div>
+          </div>
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">🧭</div>
+            <div class="text-white text-sm font-medium">Navigation</div>
+          </div>
+          <div class="bg-white/5 rounded-lg p-4 hover:bg-white/10 transition">
+            <div class="text-3xl mb-2">⏳</div>
+            <div class="text-white text-sm font-medium">Pacer</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+        <a href="/styling-guide.html"
+           class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl font-bold text-lg hover:from-purple-600 hover:to-pink-600 transition shadow-lg shadow-purple-500/50">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+          </svg>
+          Styling Guide: shadcn/ui vs. Noundry
+        </a>
+
+        <a href="/ui-components.html"
+           class="inline-flex items-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white rounded-xl font-bold text-lg hover:bg-white/20 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+          </svg>
+          View All Components
+        </a>
+
+        <a href="/ui-basecoat-demo.html"
+           class="inline-flex items-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white rounded-xl font-bold text-lg hover:bg-white/20 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+          </svg>
+          Live Demo
+        </a>
+      </div>
+
+      <!-- Key Features -->
+      <div class="mt-12 grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10">
+          <h4 class="text-white font-bold mb-2">🎨 Dual Styling</h4>
+          <p class="text-purple-200 text-sm">Choose shadcn/ui component classes or Tailwind utilities - or mix both in the same project</p>
+        </div>
+        <div class="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10">
+          <h4 class="text-white font-bold mb-2">📦 Zero Dependencies</h4>
+          <p class="text-purple-200 text-sm">Pure TypeScript components with no Alpine.js or framework requirements</p>
+        </div>
+        <div class="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10">
+          <h4 class="text-white font-bold mb-2">⚡ Production Ready</h4>
+          <p class="text-purple-200 text-sm">API integration, validation, accessibility, keyboard navigation - all built-in</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Code Example Section -->
   <section class="py-24 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -628,28 +947,27 @@ app.<span class="text-blue-400">post</span>(<span class="text-green-400">'/regis
 
         <!-- Client Example -->
         <div>
-          <h3 class="text-xl font-bold text-gray-900 mb-4">Client (Pure HTML + TypeScript)</h3>
+          <h3 class="text-xl font-bold text-gray-900 mb-4">Client (HonoX + JSX)</h3>
           <div class="code-block">
             <div class="code-header">
-              <span class="text-gray-400 text-sm">packages/client/src/pages/login.ts</span>
+              <span class="text-gray-400 text-sm">packages/client/app/routes/login.tsx</span>
             </div>
-            <pre class="p-4 text-sm overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">import</span> { api } <span class="text-purple-400">from</span> <span class="text-green-400">'../lib/api'</span>
-<span class="text-purple-400">import</span> { setAuthToken } <span class="text-purple-400">from</span> <span class="text-green-400">'../lib/auth'</span>
+            <pre class="p-4 text-sm overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">import</span> { jsxRenderer } <span class="text-purple-400">from</span> <span class="text-green-400">'hono/jsx-renderer'</span>
 
-<span class="text-purple-400">const</span> form = <span class="text-blue-400">document</span>.<span class="text-blue-400">querySelector</span>(<span class="text-green-400">'#login-form'</span>)
-
-form?.<span class="text-blue-400">addEventListener</span>(<span class="text-green-400">'submit'</span>, <span class="text-purple-400">async</span> (e) => {
-  e.<span class="text-blue-400">preventDefault</span>()
-
-  <span class="text-purple-400">const</span> data = <span class="text-purple-400">new</span> <span class="text-blue-400">FormData</span>(form)
-  <span class="text-purple-400">const</span> result = <span class="text-purple-400">await</span> api.<span class="text-blue-400">post</span>(<span class="text-green-400">'/api/users/login'</span>, {
-    email: data.<span class="text-blue-400">get</span>(<span class="text-green-400">'email'</span>),
-    password: data.<span class="text-blue-400">get</span>(<span class="text-green-400">'password'</span>)
-  })
-
-  <span class="text-blue-400">setAuthToken</span>(result.token)
-  <span class="text-blue-400">window</span>.location.href = <span class="text-green-400">'/pages/dashboard.html'</span>
-})</code></pre>
+<span class="text-purple-400">export default</span> <span class="text-purple-400">function</span> <span class="text-blue-400">Login</span>() {
+  <span class="text-purple-400">return</span> (
+    <<span class="text-blue-400">div</span> <span class="text-yellow-400">class</span>=<span class="text-green-400">"min-h-screen bg-gray-50 flex items-center"</span>>
+      <<span class="text-blue-400">div</span> <span class="text-yellow-400">class</span>=<span class="text-green-400">"container mx-auto"</span>>
+        <<span class="text-blue-400">form</span> <span class="text-yellow-400">id</span>=<span class="text-green-400">"login-form"</span> <span class="text-yellow-400">class</span>=<span class="text-green-400">"card max-w-md mx-auto"</span>
+          <<span class="text-blue-400">h1</span> <span class="text-yellow-400">class</span>=<span class="text-green-400">"text-2xl font-bold mb-4"</span>>Login<<span class="text-blue-400">/h1</span>>
+          <<span class="text-blue-400">input</span> <span class="text-yellow-400">type</span>=<span class="text-green-400">"email"</span> <span class="text-yellow-400">name</span>=<span class="text-green-400">"email"</span> <span class="text-yellow-400">class</span>=<span class="text-green-400">"input"</span> />
+          <<span class="text-blue-400">input</span> <span class="text-yellow-400">type</span>=<span class="text-green-400">"password"</span> <span class="text-yellow-400">name</span>=<span class="text-green-400">"password"</span> <span class="text-yellow-400">class</span>=<span class="text-green-400">"input"</span> />
+          <<span class="text-blue-400">button</span> <span class="text-yellow-400">class</span>=<span class="text-green-400">"btn btn-primary"</span>Sign In<<span class="text-blue-400">/button</span>>
+        </<span class="text-blue-400">form</span>>
+      </<span class="text-blue-400">div</span>>
+    </<span class="text-blue-400">div</span>>
+  )
+}</code></pre>
           </div>
         </div>
       </div>
@@ -681,20 +999,23 @@ form?.<span class="text-blue-400">addEventListener</span>(<span class="text-gree
 │   │   │   ├── config/        <span class="text-gray-500"># Environment, database, cache</span>
 │   │   │   ├── middleware/    <span class="text-gray-500"># Auth, logging, errors</span>
 │   │   │   ├── routes/        <span class="text-gray-500"># API endpoints</span>
-│   │   │   ├── schema/        <span class="text-gray-500"># Database schema</span>
+│   │   │   ├── schema/        <span class="text-gray-500"># Database schema (Drizzle)</span>
 │   │   │   └── index.ts       <span class="text-gray-500"># Server entry point</span>
 │   │   └── package.json
 │   │
-│   └── client/                <span class="text-gray-500"># Pure HTML + Vite</span>
-│       ├── src/
-│       │   ├── lib/           <span class="text-gray-500"># Utilities (api, auth, dom)</span>
-│       │   ├── pages/         <span class="text-gray-500"># Page-specific TypeScript</span>
-│       │   └── styles/        <span class="text-gray-500"># Custom CSS utilities</span>
-│       ├── pages/             <span class="text-gray-500"># HTML page fragments</span>
-│       ├── partials/          <span class="text-gray-500"># Shared layout template</span>
-│       ├── public/            <span class="text-gray-500"># Static assets</span>
-│       ├── index.html
-│       ├── vite.config.ts     <span class="text-gray-500"># Vite + layout plugin</span>
+│   └── client/                <span class="text-gray-500"># HonoX with Hono JSX</span>
+│       ├── app/
+│       │   ├── routes/        <span class="text-gray-500"># File-based routing (.tsx)</span>
+│       │   │   ├── index.tsx      <span class="text-gray-500"># Home page</span>
+│       │   │   ├── login.tsx      <span class="text-gray-500"># Login</span>
+│       │   │   ├── dashboard.tsx  <span class="text-gray-500"># Dashboard</span>
+│       │   │   └── records/       <span class="text-gray-500"># CRUD routes</span>
+│       │   ├── components/    <span class="text-gray-500"># Reusable components</span>
+│       │   ├── server.ts      <span class="text-gray-500"># HonoX entry point</span>
+│       │   ├── global.tsx     <span class="text-gray-500"># Global layout</span>
+│       │   └── style.css      <span class="text-gray-500"># Tailwind + Basecoat</span>
+│       ├── public/static/js/  <span class="text-gray-500"># Client-side utilities</span>
+│       ├── vite.config.ts     <span class="text-gray-500"># HonoX Vite config</span>
 │       └── package.json
 │
 ├── .env.example
@@ -780,10 +1101,12 @@ form?.<span class="text-blue-400">addEventListener</span>(<span class="text-gree
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
         <div class="text-center">
-          <div class="bg-gray-50 rounded-lg p-6 mb-3 hover:bg-gray-100 transition">
-            <div class="text-4xl mb-2">🥟</div>
-            <h3 class="font-bold text-gray-900">Bun</h3>
+          <div class="bg-gray-50 rounded-lg p-6 mb-3 hover:bg-gray-100 transition flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-12 h-12" fill="#fbf0df">
+              <path d="M12 22.596c6.628 0 12-4.338 12-9.688 0-3.318-2.057-6.248-5.219-7.986-1.286-.715-2.297-1.357-3.139-1.89C14.058 2.025 13.08 1.404 12 1.404c-1.097 0-2.334.785-3.966 1.821a49.92 49.92 0 0 1-2.816 1.697C2.057 6.66 0 9.59 0 12.908c0 5.35 5.372 9.687 12 9.687v.001ZM10.599 4.715c.334-.759.503-1.58.498-2.409 0-.145.202-.187.23-.029.658 2.783-.902 4.162-2.057 4.624-.124.048-.199-.121-.103-.209a5.763 5.763 0 0 0 1.432-1.977Zm2.058-.102a5.82 5.82 0 0 0-.782-2.306v-.016c-.069-.123.086-.263.185-.172 1.962 2.111 1.307 4.067.556 5.051-.082.103-.23-.003-.189-.126a5.85 5.85 0 0 0 .23-2.431Zm1.776-.561a5.727 5.727 0 0 0-1.612-1.806v-.014c-.112-.085-.024-.274.114-.218 2.595 1.087 2.774 3.18 2.459 4.407a.116.116 0 0 1-.049.071.11.11 0 0 1-.153-.026.122.122 0 0 1-.022-.083 5.891 5.891 0 0 0-.737-2.331Zm-5.087.561c-.617.546-1.282.76-2.063 1-.117 0-.195-.078-.156-.181 1.752-.909 2.376-1.649 2.999-2.778 0 0 .155-.118.188.085 0 .304-.349 1.329-.968 1.874Zm4.945 11.237a2.957 2.957 0 0 1-.937 1.553c-.346.346-.8.565-1.286.62a2.178 2.178 0 0 1-1.327-.62 2.955 2.955 0 0 1-.925-1.553.244.244 0 0 1 .064-.198.234.234 0 0 1 .193-.069h3.965a.226.226 0 0 1 .19.07c.05.053.073.125.063.197Zm-5.458-2.176a1.862 1.862 0 0 1-2.384-.245 1.98 1.98 0 0 1-.233-2.447c.207-.319.503-.566.848-.713a1.84 1.84 0 0 1 1.092-.11c.366.075.703.261.967.531a1.98 1.98 0 0 1 .408 2.114 1.931 1.931 0 0 1-.698.869v.001Zm8.495.005a1.86 1.86 0 0 1-2.381-.253 1.964 1.964 0 0 1-.547-1.366c0-.384.11-.76.32-1.079.207-.319.503-.567.849-.713a1.844 1.844 0 0 1 1.093-.108c.367.076.704.262.968.534a1.98 1.98 0 0 1 .4 2.117 1.932 1.932 0 0 1-.702.868Z"/>
+            </svg>
           </div>
+          <h3 class="font-bold text-gray-900 mb-1">Bun</h3>
           <p class="text-sm text-gray-600">Runtime</p>
         </div>
 
@@ -820,10 +1143,13 @@ form?.<span class="text-blue-400">addEventListener</span>(<span class="text-gree
         </div>
 
         <div class="text-center">
-          <div class="bg-gray-50 rounded-lg p-6 mb-3 hover:bg-gray-100 transition">
-            <div class="text-4xl mb-2">💎</div>
-            <h3 class="font-bold text-gray-900">TypeScript</h3>
+          <div class="bg-gray-50 rounded-lg p-6 mb-3 hover:bg-gray-100 transition flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-12 h-12">
+              <path fill="#3178C6" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0"/>
+              <path fill="#FFF" d="M17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/>
+            </svg>
           </div>
+          <h3 class="font-bold text-gray-900 mb-1">TypeScript</h3>
           <p class="text-sm text-gray-600">Language</p>
         </div>
 
@@ -872,13 +1198,21 @@ form?.<span class="text-blue-400">addEventListener</span>(<span class="text-gree
   <!-- Footer -->
   <footer class="bg-gray-900 text-gray-400 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
         <div>
           <div class="flex items-center gap-1 mb-4">
-            <img src="https://noundry.com/assets/nd-logo-sm.png" alt="Noundry Logo" class="h-8">
-            <span class="text-lg font-bold text-gray-300">.org</span>
+              <img src="/assets/wh-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+
           </div>
           <p class="text-sm leading-relaxed">Open-source full-stack TypeScript framework for modern web applications</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Frameworks</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://noundry.com" target="_blank" class="hover:text-white transition">Noundry.com (C#/.NET)</a></li>
+            <li><a href="/" class="hover:text-white transition">Noundry.org (TypeScript)</a></li>
+          </ul>
         </div>
 
         <div>
@@ -886,6 +1220,8 @@ form?.<span class="text-blue-400">addEventListener</span>(<span class="text-gree
           <ul class="space-y-2 text-sm">
             <li><a href="/getting-started.html" class="hover:text-white transition">Quick Start</a></li>
             <li><a href="/features.html" class="hover:text-white transition">Features</a></li>
+            <li><a href="/ui-components.html" class="hover:text-white transition">UI Components</a></li>
+            <li><a href="/styling-guide.html" class="hover:text-white transition">Styling Guide</a></li>
             <li><a href="/architecture.html" class="hover:text-white transition">Architecture</a></li>
             <li><a href="/docs.html" class="hover:text-white transition">Guides</a></li>
           </ul>
@@ -903,7 +1239,7 @@ form?.<span class="text-blue-400">addEventListener</span>(<span class="text-gree
         <div>
           <h4 class="text-white font-semibold mb-4">Resources</h4>
           <ul class="space-y-2 text-sm">
-            <li><a href="https://bun.sh" target="_blank" class="hover:text-white transition">Bun</a></li>
+            <li><a href="https://bun.com" target="_blank" class="hover:text-white transition">Bun</a></li>
             <li><a href="https://hono.dev" target="_blank" class="hover:text-white transition">Hono.js</a></li>
             <li><a href="https://orm.drizzle.team" target="_blank" class="hover:text-white transition">Drizzle ORM</a></li>
           </ul>
@@ -911,7 +1247,7 @@ form?.<span class="text-blue-400">addEventListener</span>(<span class="text-gree
       </div>
 
       <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-        <p>&copy; 2025 Noundry FX. Open source under MIT License.</p>
+        <p>&copy; 2025 Noundry. Open source under MIT License.</p>
         <div class="flex items-center gap-6">
           <a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>

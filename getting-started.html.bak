@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started - Noundry.org</title>
+  <meta name="description" content="Quick start guide for Noundry.ts full-stack TypeScript framework">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            secondary: '#8b5cf6',
+            accent: '#06b6d4',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    code, pre {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+      letter-spacing: -0.01em;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.05) 100%);
+    }
+
+    .code-block {
+      background: #1e293b;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .code-block pre,
+    .code-block code,
+    .code-block pre *,
+    .code-block code * {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace !important;
+    }
+
+    .code-header {
+      background: #0f172a;
+      padding: 0.875rem 1.25rem;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-shadow {
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    .step-number {
+      transition: all 0.3s ease;
+    }
+
+    .step-card:hover .step-number {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 nav-shadow backdrop-blur-sm bg-white/95" x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-18">
+        <div class="flex items-center">
+          <a href="/" class="flex items-center gap-0.5 py-3">
+            <img src="/assets/blk-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="/features.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Features</a>
+          <a href="/getting-started.html" class="text-blue-600 font-medium transition px-4 py-2 rounded-lg bg-blue-50">Get Started</a>
+          <a href="/architecture.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Architecture</a>
+          <a href="/docs.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Docs</a>
+          <a href="https://github.com/noundry/ndts" target="_blank" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50 flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden flex items-center">
+          <button @click="mobileOpen = !mobileOpen" class="text-gray-700">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path x-show="!mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path x-show="mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
+        <a href="/features.html" class="block py-2 text-gray-700 hover:text-blue-600">Features</a>
+        <a href="/getting-started.html" class="block py-2 text-blue-600 font-medium">Get Started</a>
+        <a href="/architecture.html" class="block py-2 text-gray-700 hover:text-blue-600">Architecture</a>
+        <a href="/docs.html" class="block py-2 text-gray-700 hover:text-blue-600">Docs</a>
+        <a href="https://github.com/noundry/ndts" target="_blank" class="block py-2 text-gray-700 hover:text-blue-600">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="gradient-bg text-white py-16 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight" style="letter-spacing: -0.03em;">
+        Getting Started
+      </h1>
+      <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto font-medium">
+        Build your first full-stack TypeScript application in minutes
+      </p>
+    </div>
+  </section>
+
+  <!-- Quick Install -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Quick Install</h2>
+        <p class="text-lg text-gray-600">No global installation needed - use bunx to run directly</p>
+      </div>
+
+      <div class="code-block mb-8" x-data="{ copied: false }">
+        <div class="code-header">
+          <span class="text-gray-400 text-sm font-medium">Terminal</span>
+          <button @click="navigator.clipboard.writeText('bunx @noundryfx/ndts-cli init'); copied = true; setTimeout(() => copied = false, 2000)"
+                  class="text-sm px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5"
+                  :class="copied ? 'bg-green-500/20 text-green-300' : 'bg-blue-500/20 text-blue-300 hover:bg-blue-500/30'">
+            <svg x-show="!copied" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            <svg x-show="copied" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span x-text="copied ? 'Copied!' : 'Copy'"></span>
+          </button>
+        </div>
+        <pre class="p-6 text-gray-300"><code class="text-green-400 text-lg">bunx @noundryfx/ndts-cli init</code></pre>
+      </div>
+
+      <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-r-lg">
+        <div class="flex items-start gap-4">
+          <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div>
+            <h3 class="font-bold text-blue-900 mb-2">Prerequisites</h3>
+            <ul class="space-y-1 text-blue-800">
+              <li>• <strong>Bun</strong> v1.3+ - JavaScript runtime (<a href="https://bun.com" target="_blank" class="underline hover:text-blue-600">bun.com</a>)</li>
+              <li>• <strong>Node.js</strong> 18+ - For CLI execution</li>
+              <li>• <strong>Docker</strong> (optional, but recommended for great DX) - For database, Redis, and other services</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Guide -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Your First Project</h2>
+        <p class="text-lg text-gray-600">Follow these steps to create and run your first application</p>
+      </div>
+
+      <div class="space-y-8">
+        <!-- Step 1 -->
+        <div class="step-card bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 step-number">
+              <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                1
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900 mb-3">Create Your Project</h3>
+              <p class="text-gray-600 mb-4">Run the CLI and follow the interactive wizard</p>
+              <div class="code-block mb-4">
+                <pre class="p-4 text-sm text-gray-300"><code class="text-green-400">bunx @noundryfx/ndts-cli init</code></pre>
+              </div>
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <p class="text-sm text-gray-700 font-semibold mb-2">You'll be asked to configure:</p>
+                <ul class="space-y-1 text-sm text-gray-600">
+                  <li>• <strong>Project name:</strong> my-app</li>
+                  <li>• <strong>Database:</strong> SQLite / PostgreSQL / MySQL</li>
+                  <li>• <strong>Authentication:</strong> Custom JWT / Better Auth / Auth.js / Auth0</li>
+                  <li>• <strong>Email provider:</strong> Resend / SendGrid / SMTP / None</li>
+                  <li>• <strong>Optional features:</strong> Caching, Blob Storage, Queues, Logging, Telemetry</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 step-number">
+              <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                2
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900 mb-3">Navigate to Your Project</h3>
+              <p class="text-gray-600 mb-4">Change into your newly created project directory</p>
+              <div class="code-block">
+                <pre class="p-4 text-sm text-gray-300"><code class="text-green-400">cd my-app</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 step-number">
+              <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                3
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900 mb-3">Set Up Environment</h3>
+              <p class="text-gray-600 mb-4">Copy the environment template and configure your secrets</p>
+              <div class="code-block mb-4">
+                <pre class="p-4 text-sm text-gray-300"><code class="text-green-400">cp .env.example packages/server/.env</code></pre>
+              </div>
+              <div class="bg-blue-50 p-4 rounded-lg">
+                <p class="text-sm text-blue-900 font-semibold mb-2">Edit packages/server/.env:</p>
+                <div class="code-block mt-2">
+                  <pre class="p-4 text-xs text-gray-300"><code class="text-gray-300"><span class="text-gray-500"># Server</span>
+<span class="text-yellow-400">PORT</span>=<span class="text-green-400">3001</span>
+<span class="text-yellow-400">NODE_ENV</span>=<span class="text-green-400">development</span>
+
+<span class="text-gray-500"># Database (SQLite)</span>
+<span class="text-yellow-400">DB_URL</span>=<span class="text-green-400">file:local.db</span>
+
+<span class="text-gray-500"># Auth</span>
+<span class="text-yellow-400">JWT_SECRET</span>=<span class="text-green-400">your-super-secret-key-change-in-production</span>
+<span class="text-yellow-400">JWT_EXPIRES_IN</span>=<span class="text-green-400">7d</span>
+
+<span class="text-gray-500"># CORS</span>
+<span class="text-yellow-400">CORS_ORIGIN</span>=<span class="text-green-400">http://localhost:3000</span></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 step-number">
+              <div class="w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                4
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900 mb-3">Start Development Servers</h3>
+              <p class="text-gray-600 mb-4">Launch both the API server and frontend with automatic Docker service startup</p>
+              <div class="code-block mb-4">
+                <pre class="p-4 text-sm text-gray-300"><code class="text-green-400">bun run dev</code></pre>
+              </div>
+
+              <div class="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 p-4 rounded-lg mb-4">
+                <h4 class="font-bold text-purple-900 mb-2 flex items-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                  </svg>
+                  🐳 Automatic Docker Service Startup
+                </h4>
+                <p class="text-sm text-purple-800 mb-3">When you run <code class="bg-purple-100 px-2 py-0.5 rounded">bun run dev</code>, Docker containers automatically start for your selected services:</p>
+                <ul class="space-y-1 text-sm text-purple-700 ml-4">
+                  <li>✓ Checks if Docker is running</li>
+                  <li>✓ Starts only required services (PostgreSQL, MySQL, Redis, MinIO, Jaeger, MailHog)</li>
+                  <li>✓ Waits for services to be ready</li>
+                  <li>✓ Displays connection URLs and credentials</li>
+                  <li>✓ Starts your application</li>
+                  <li>✓ Gracefully handles Docker not being available</li>
+                </ul>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <p class="text-sm font-semibold text-gray-700 mb-2">🔌 Server Running:</p>
+                  <code class="text-sm text-blue-600">http://localhost:3001</code>
+                  <p class="text-xs text-gray-500 mt-2">API endpoints available</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <p class="text-sm font-semibold text-gray-700 mb-2">💻 Frontend Running:</p>
+                  <code class="text-sm text-blue-600">http://localhost:3000</code>
+                  <p class="text-xs text-gray-500 mt-2">Open in browser</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 step-number">
+              <div class="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                5
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900 mb-3">Test Your Application</h3>
+              <p class="text-gray-600 mb-4">Open your browser and interact with your new app</p>
+              <div class="space-y-3">
+                <div class="bg-green-50 p-4 rounded-lg">
+                  <p class="font-semibold text-green-900 mb-2">✓ What you'll see:</p>
+                  <ul class="space-y-1 text-sm text-green-800">
+                    <li>• Homepage with navigation</li>
+                    <li>• User registration page</li>
+                    <li>• Login page with authentication</li>
+                    <li>• Protected dashboard (requires login)</li>
+                  </ul>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                  <p class="font-semibold text-gray-900 mb-2">🧪 Try it out:</p>
+                  <ol class="space-y-1 text-sm text-gray-700 list-decimal list-inside">
+                    <li>Click "Register" and create an account</li>
+                    <li>Login with your new credentials</li>
+                    <li>Explore the dashboard</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRM Sample Application -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <div class="inline-block mb-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 text-purple-700 text-sm font-semibold">
+            Sample Application
+          </span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Build a CRM System</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+          Follow this guide to build a complete Customer Relationship Management system with contacts, products, and invoices using HonoX
+        </p>
+      </div>
+
+      <!-- CRM Overview -->
+      <div class="bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-200 rounded-xl p-8 mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">What You'll Build</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-lg p-4">
+            <div class="text-3xl mb-2">👥</div>
+            <h4 class="font-bold text-gray-900 mb-1">Contacts</h4>
+            <p class="text-sm text-gray-600">Manage customer records with email, phone, company, and notes</p>
+          </div>
+          <div class="bg-white rounded-lg p-4">
+            <div class="text-3xl mb-2">📦</div>
+            <h4 class="font-bold text-gray-900 mb-1">Products</h4>
+            <p class="text-sm text-gray-600">Product catalog with pricing, SKU, and stock tracking</p>
+          </div>
+          <div class="bg-white rounded-lg p-4">
+            <div class="text-3xl mb-2">💰</div>
+            <h4 class="font-bold text-gray-900 mb-1">Invoices</h4>
+            <p class="text-sm text-gray-600">Full invoicing system with line items and status tracking</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRM Steps -->
+      <div class="space-y-6">
+        <!-- CRM Step 1 -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+              1
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900">Generate CRM Project</h3>
+              <p class="text-gray-600 mt-1">Create a new project with database support</p>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre class="p-4 text-sm text-gray-300"><code class="text-green-400">bunx @noundryfx/ndts-cli init
+<span class="text-gray-500"># Project name: crm-system
+# Database: SQLite (or PostgreSQL for production)
+# Auth: Custom JWT
+# Email: None (for simplicity)
+# Caching: Yes
+# Other features: As needed</span></code></pre>
+          </div>
+        </div>
+
+        <!-- CRM Step 2 -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+              2
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900">Define Database Schema</h3>
+              <p class="text-gray-600 mt-1">Add CRM tables to your schema</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <p class="text-sm text-gray-700 mb-2">Edit <code class="bg-gray-100 px-2 py-0.5 rounded">packages/server/src/schema/schema.ts</code>:</p>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="text-gray-400 text-sm">packages/server/src/schema/schema.ts</span>
+            </div>
+            <pre class="p-4 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">import</span> { sqliteTable, text, integer } <span class="text-purple-400">from</span> <span class="text-green-400">'drizzle-orm/sqlite-core'</span>;
+
+<span class="text-gray-500">// Contacts table</span>
+<span class="text-purple-400">export const</span> contacts = <span class="text-blue-400">sqliteTable</span>(<span class="text-green-400">'contacts'</span>, {
+  id: <span class="text-blue-400">integer</span>(<span class="text-green-400">'id'</span>).<span class="text-blue-400">primaryKey</span>({ autoIncrement: <span class="text-yellow-400">true</span> }),
+  userId: <span class="text-blue-400">integer</span>(<span class="text-green-400">'user_id'</span>)
+    .<span class="text-blue-400">notNull</span>()
+    .<span class="text-blue-400">references</span>(() => users.id, { onDelete: <span class="text-green-400">'cascade'</span> }),
+  name: <span class="text-blue-400">text</span>(<span class="text-green-400">'name'</span>).<span class="text-blue-400">notNull</span>(),
+  email: <span class="text-blue-400">text</span>(<span class="text-green-400">'email'</span>),
+  phone: <span class="text-blue-400">text</span>(<span class="text-green-400">'phone'</span>),
+  company: <span class="text-blue-400">text</span>(<span class="text-green-400">'company'</span>),
+  address: <span class="text-blue-400">text</span>(<span class="text-green-400">'address'</span>),
+  notes: <span class="text-blue-400">text</span>(<span class="text-green-400">'notes'</span>),
+  createdAt: <span class="text-blue-400">integer</span>(<span class="text-green-400">'created_at'</span>, { mode: <span class="text-green-400">'timestamp'</span> })
+    .$defaultFn(() => <span class="text-purple-400">new</span> <span class="text-blue-400">Date</span>())
+});
+
+<span class="text-gray-500">// Products table</span>
+<span class="text-purple-400">export const</span> products = <span class="text-blue-400">sqliteTable</span>(<span class="text-green-400">'products'</span>, {
+  id: <span class="text-blue-400">integer</span>(<span class="text-green-400">'id'</span>).<span class="text-blue-400">primaryKey</span>({ autoIncrement: <span class="text-yellow-400">true</span> }),
+  userId: <span class="text-blue-400">integer</span>(<span class="text-green-400">'user_id'</span>).<span class="text-blue-400">notNull</span>().<span class="text-blue-400">references</span>(() => users.id),
+  name: <span class="text-blue-400">text</span>(<span class="text-green-400">'name'</span>).<span class="text-blue-400">notNull</span>(),
+  description: <span class="text-blue-400">text</span>(<span class="text-green-400">'description'</span>),
+  price: <span class="text-blue-400">integer</span>(<span class="text-green-400">'price'</span>).<span class="text-blue-400">notNull</span>(), <span class="text-gray-500">// in cents</span>
+  sku: <span class="text-blue-400">text</span>(<span class="text-green-400">'sku'</span>),
+  stock: <span class="text-blue-400">integer</span>(<span class="text-green-400">'stock'</span>).<span class="text-blue-400">default</span>(<span class="text-yellow-400">0</span>)
+});
+
+<span class="text-gray-500">// Invoices table</span>
+<span class="text-purple-400">export const</span> invoices = <span class="text-blue-400">sqliteTable</span>(<span class="text-green-400">'invoices'</span>, {
+  id: <span class="text-blue-400">integer</span>(<span class="text-green-400">'id'</span>).<span class="text-blue-400">primaryKey</span>({ autoIncrement: <span class="text-yellow-400">true</span> }),
+  userId: <span class="text-blue-400">integer</span>(<span class="text-green-400">'user_id'</span>).<span class="text-blue-400">notNull</span>().<span class="text-blue-400">references</span>(() => users.id),
+  contactId: <span class="text-blue-400">integer</span>(<span class="text-green-400">'contact_id'</span>).<span class="text-blue-400">references</span>(() => contacts.id),
+  invoiceNumber: <span class="text-blue-400">text</span>(<span class="text-green-400">'invoice_number'</span>).<span class="text-blue-400">notNull</span>(),
+  status: <span class="text-blue-400">text</span>(<span class="text-green-400">'status'</span>).<span class="text-blue-400">notNull</span>().<span class="text-blue-400">default</span>(<span class="text-green-400">'draft'</span>), <span class="text-gray-500">// draft, sent, paid, overdue</span>
+  subtotal: <span class="text-blue-400">integer</span>(<span class="text-green-400">'subtotal'</span>).<span class="text-blue-400">notNull</span>(),
+  tax: <span class="text-blue-400">integer</span>(<span class="text-green-400">'tax'</span>).<span class="text-blue-400">default</span>(<span class="text-yellow-400">0</span>),
+  total: <span class="text-blue-400">integer</span>(<span class="text-green-400">'total'</span>).<span class="text-blue-400">notNull</span>(),
+  issueDate: <span class="text-blue-400">integer</span>(<span class="text-green-400">'issue_date'</span>, { mode: <span class="text-green-400">'timestamp'</span> }),
+  dueDate: <span class="text-blue-400">integer</span>(<span class="text-green-400">'due_date'</span>, { mode: <span class="text-green-400">'timestamp'</span> })
+});</code></pre>
+          </div>
+        </div>
+
+        <!-- CRM Step 3 -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+              3
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900">Generate and Run Migrations</h3>
+              <p class="text-gray-600 mt-1">Create database tables from your schema</p>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre class="p-4 text-sm text-gray-300"><code class="text-green-400">cd crm-system
+bun run db:generate  <span class="text-gray-500"># Generate migration files</span>
+bun run db:migrate   <span class="text-gray-500"># Apply migrations to database</span></code></pre>
+          </div>
+        </div>
+
+        <!-- CRM Step 4 -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+              4
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900">Create API Routes</h3>
+              <p class="text-gray-600 mt-1">Add CRUD endpoints for contacts, products, and invoices</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <p class="text-sm text-gray-700 mb-2">Create <code class="bg-gray-100 px-2 py-0.5 rounded">packages/server/src/routes/contacts.ts</code>:</p>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="text-gray-400 text-sm">packages/server/src/routes/contacts.ts</span>
+            </div>
+            <pre class="p-4 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">import</span> { Hono } <span class="text-purple-400">from</span> <span class="text-green-400">'hono'</span>;
+<span class="text-purple-400">import</span> { auth } <span class="text-purple-400">from</span> <span class="text-green-400">'../middleware/auth'</span>;
+<span class="text-purple-400">import</span> { db } <span class="text-purple-400">from</span> <span class="text-green-400">'../config/database'</span>;
+<span class="text-purple-400">import</span> { contacts } <span class="text-purple-400">from</span> <span class="text-green-400">'../schema/schema'</span>;
+<span class="text-purple-400">import</span> { eq, and } <span class="text-purple-400">from</span> <span class="text-green-400">'drizzle-orm'</span>;
+
+<span class="text-purple-400">const</span> app = <span class="text-purple-400">new</span> <span class="text-blue-400">Hono</span>();
+
+<span class="text-gray-500">// Protect all routes</span>
+app.<span class="text-blue-400">use</span>(<span class="text-green-400">'*'</span>, auth);
+
+<span class="text-gray-500">// Get all contacts</span>
+app.<span class="text-blue-400">get</span>(<span class="text-green-400">'/'</span>, <span class="text-purple-400">async</span> (c) => {
+  <span class="text-purple-400">const</span> userId = c.<span class="text-blue-400">get</span>(<span class="text-green-400">'userId'</span>);
+  <span class="text-purple-400">const</span> results = <span class="text-purple-400">await</span> db.<span class="text-blue-400">select</span>()
+    .<span class="text-blue-400">from</span>(contacts)
+    .<span class="text-blue-400">where</span>(<span class="text-blue-400">eq</span>(contacts.userId, userId));
+  <span class="text-purple-400">return</span> c.<span class="text-blue-400">json</span>(results);
+});
+
+<span class="text-gray-500">// Create contact</span>
+app.<span class="text-blue-400">post</span>(<span class="text-green-400">'/'</span>, <span class="text-purple-400">async</span> (c) => {
+  <span class="text-purple-400">const</span> userId = c.<span class="text-blue-400">get</span>(<span class="text-green-400">'userId'</span>);
+  <span class="text-purple-400">const</span> data = <span class="text-purple-400">await</span> c.req.<span class="text-blue-400">json</span>();
+  <span class="text-purple-400">const</span> [contact] = <span class="text-purple-400">await</span> db.<span class="text-blue-400">insert</span>(contacts)
+    .<span class="text-blue-400">values</span>({ ...data, userId })
+    .<span class="text-blue-400">returning</span>();
+  <span class="text-purple-400">return</span> c.<span class="text-blue-400">json</span>(contact, <span class="text-yellow-400">201</span>);
+});
+
+<span class="text-purple-400">export default</span> app;</code></pre>
+          </div>
+          <div class="mt-4 bg-blue-50 p-4 rounded-lg">
+            <p class="text-sm text-blue-900">
+              <strong>💡 Tip:</strong> Create similar routes for <code class="bg-blue-100 px-2 py-0.5 rounded">products.ts</code> and <code class="bg-blue-100 px-2 py-0.5 rounded">invoices.ts</code>
+            </p>
+          </div>
+        </div>
+
+        <!-- CRM Step 5 -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+              5
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900">Create Frontend Routes</h3>
+              <p class="text-gray-600 mt-1">Build JSX routes with HonoX file-based routing</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <p class="text-sm text-gray-700 mb-2">Create <code class="bg-gray-100 px-2 py-0.5 rounded">packages/client/app/routes/contacts/index.tsx</code>:</p>
+          </div>
+          <div class="code-block mb-4">
+            <div class="code-header">
+              <span class="text-gray-400 text-sm">packages/client/app/routes/contacts/index.tsx</span>
+            </div>
+            <pre class="p-4 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">export default</span> <span class="text-purple-400">function</span> <span class="text-blue-400">Contacts</span>() {
+  <span class="text-purple-400">return</span> (
+    <<span class="text-blue-400">div</span> <span class="text-yellow-400">className</span>=<span class="text-green-400">"container mx-auto p-4"</span>>
+      <<span class="text-blue-400">h1</span> <span class="text-yellow-400">className</span>=<span class="text-green-400">"text-3xl font-bold mb-4"</span>>Contacts</<span class="text-blue-400">h1</span>>
+      <<span class="text-blue-400">div</span> <span class="text-yellow-400">id</span>=<span class="text-green-400">"contacts-list"</span> <span class="text-yellow-400">className</span>=<span class="text-green-400">"card"</span>></<span class="text-blue-400">div</span>>
+    </<span class="text-blue-400">div</span>>
+  )
+}</code></pre>
+          </div>
+          <div class="bg-blue-50 border-l-4 border-blue-600 p-4">
+            <p class="text-sm text-blue-900">
+              <strong>💡 Tip:</strong> HonoX automatically creates the /contacts route from this file structure!
+            </p>
+          </div>
+        </div>
+
+        <!-- CRM Step 6 -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+              6
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-bold text-gray-900">Start Building!</h3>
+              <p class="text-gray-600 mt-1">Run your CRM system and start customizing</p>
+            </div>
+          </div>
+          <div class="code-block mb-4">
+            <pre class="p-4 text-sm text-gray-300"><code class="text-green-400">bun run dev</code></pre>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-green-50 p-4 rounded-lg">
+              <h4 class="font-semibold text-green-900 mb-2">✓ Features Included:</h4>
+              <ul class="space-y-1 text-sm text-green-800">
+                <li>• User authentication</li>
+                <li>• Contact management</li>
+                <li>• Product catalog</li>
+                <li>• Invoice creation</li>
+                <li>• Type-safe API & database</li>
+              </ul>
+            </div>
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <h4 class="font-semibold text-blue-900 mb-2">🎯 Next Steps:</h4>
+              <ul class="space-y-1 text-sm text-blue-800">
+                <li>• Customize page layouts</li>
+                <li>• Add validation logic</li>
+                <li>• Implement search/filters</li>
+                <li>• Add export features</li>
+                <li>• Deploy to production</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HonoX Routing Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <div class="inline-block mb-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700 text-sm font-semibold">
+            File-Based Routing
+          </span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">HonoX Routes with JSX</h2>
+        <p class="text-lg text-gray-600">Create .tsx files and HonoX automatically generates routes</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+        <h3 class="font-bold text-gray-900 mb-4">Automatic Route Generation</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-5 rounded-lg border border-blue-200">
+            <code class="text-sm text-blue-600 font-mono">app/routes/index.tsx</code>
+            <p class="text-sm text-gray-700 mt-2">→ <strong>/</strong></p>
+          </div>
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-5 rounded-lg border border-purple-200">
+            <code class="text-sm text-purple-600 font-mono">app/routes/about.tsx</code>
+            <p class="text-sm text-gray-700 mt-2">→ <strong>/about</strong></p>
+          </div>
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-5 rounded-lg border border-green-200">
+            <code class="text-sm text-green-600 font-mono">app/routes/records/index.tsx</code>
+            <p class="text-sm text-gray-700 mt-2">→ <strong>/records</strong></p>
+          </div>
+          <div class="bg-gradient-to-br from-yellow-50 to-orange-50 p-5 rounded-lg border border-yellow-200">
+            <code class="text-sm text-yellow-600 font-mono">app/routes/records/[id].tsx</code>
+            <p class="text-sm text-gray-700 mt-2">→ <strong>/records/:id</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-cyan-50 to-blue-50 border border-cyan-200 rounded-xl p-6">
+        <h3 class="font-bold text-gray-900 mb-3">Example Route Component</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="text-gray-400 text-sm">app/routes/products.tsx</span>
+          </div>
+          <pre class="p-4 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">export default</span> <span class="text-purple-400">function</span> <span class="text-blue-400">Products</span>() {
+  <span class="text-purple-400">return</span> (
+    <<span class="text-blue-400">div</span> <span class="text-yellow-400">className</span>=<span class="text-green-400">"container mx-auto p-8"</span>>
+      <<span class="text-blue-400">h1</span> <span class="text-yellow-400">className</span>=<span class="text-green-400">"text-3xl font-bold"</span>>Products</<span class="text-blue-400">h1</span>>
+      <<span class="text-blue-400">div</span> <span class="text-yellow-400">className</span>=<span class="text-green-400">"grid grid-cols-3 gap-4"</span>>
+        <span class="text-gray-500">{/* Product cards */}</span>
+      </<span class="text-blue-400">div</span>>
+    </<span class="text-blue-400">div</span>>
+  )
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Next Steps -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-8">Ready to Build?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="/docs.html" class="bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 transition">
+          <div class="text-4xl mb-3">📚</div>
+          <h3 class="font-bold text-gray-900 mb-2">Read the Docs</h3>
+          <p class="text-sm text-gray-600">Comprehensive guides for all features</p>
+        </a>
+        <a href="/features.html" class="bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 hover:border-purple-400 rounded-xl p-6 transition">
+          <div class="text-4xl mb-3">⚡</div>
+          <h3 class="font-bold text-gray-900 mb-2">Explore Features</h3>
+          <p class="text-sm text-gray-600">Discover all available integrations</p>
+        </a>
+        <a href="https://github.com/noundry/ndts" target="_blank" class="bg-green-50 hover:bg-green-100 border-2 border-green-200 hover:border-green-400 rounded-xl p-6 transition">
+          <div class="text-4xl mb-3">💻</div>
+          <h3 class="font-bold text-gray-900 mb-2">View Examples</h3>
+          <p class="text-sm text-gray-600">Check out sample projects on GitHub</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div>
+          <div class="flex items-center gap-1 mb-4">
+              <img src="/assets/wh-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </div>
+          <p class="text-sm leading-relaxed">Open-source full-stack TypeScript framework for modern web applications</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Frameworks</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://noundry.com" target="_blank" class="hover:text-white transition">Noundry.com (C#/.NET)</a></li>
+            <li><a href="/" class="hover:text-white transition">Noundry.org (TypeScript)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Documentation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/getting-started.html" class="hover:text-white transition">Quick Start</a></li>
+            <li><a href="/features.html" class="hover:text-white transition">Features</a></li>
+            <li><a href="/architecture.html" class="hover:text-white transition">Architecture</a></li>
+            <li><a href="/docs.html" class="hover:text-white transition">Guides</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Community</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/@noundryfx/ndts-cli" target="_blank" class="hover:text-white transition">NPM</a></li>
+            <li><a href="#" class="hover:text-white transition">Discord</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Resources</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://bun.com" target="_blank" class="hover:text-white transition">Bun</a></li>
+            <li><a href="https://hono.dev" target="_blank" class="hover:text-white transition">Hono.js</a></li>
+            <li><a href="https://orm.drizzle.team" target="_blank" class="hover:text-white transition">Drizzle ORM</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+        <p>&copy; 2025 Noundry. Open source under MIT License.</p>
+        <div class="flex items-center gap-6">
+          <a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.npmjs.com/package/@noundryfx/ndts-cli" target="_blank" class="hover:text-white transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M0 0v24h24V0H0zm21.4 21.4H2.6V2.6h18.8v18.8z"/><path d="M5.1 5.1v13.8h4.6v-2.3h2.3V5.1H5.1zm4.6 9.2H7.4V7.4h2.3v6.9z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

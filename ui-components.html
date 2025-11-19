@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Components - Noundry.org</title>
+  <meta name="description" content="Pre-built TypeScript UI components for Noundry.ts projects">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            secondary: '#8b5cf6',
+            accent: '#06b6d4',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    code, pre {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+      letter-spacing: -0.01em;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .code-block {
+      background: #1e293b;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+
+    .component-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid #e5e7eb;
+    }
+
+    .component-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    .copy-button {
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .code-block:hover .copy-button {
+      opacity: 1;
+    }
+
+    .nav-shadow {
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 nav-shadow backdrop-blur-sm bg-white/95" x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-18">
+        <div class="flex items-center">
+          <a href="/" class="flex items-center gap-0.5 py-3">
+            <img src="/assets/blk-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="/features.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Features</a>
+          <a href="/getting-started.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Get Started</a>
+          <a href="/ui-components.html" class="text-blue-600 font-semibold transition px-4 py-2 rounded-lg bg-blue-50">UI Components</a>
+          <a href="/philosophy.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Philosophy</a>
+          <a href="/architecture.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Architecture</a>
+          <a href="/docs.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Docs</a>
+          <a href="https://github.com/noundry/ndts" target="_blank" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50 flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden flex items-center">
+          <button @click="mobileOpen = !mobileOpen" class="text-gray-700">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path x-show="!mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path x-show="mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
+        <a href="/features.html" class="block py-2 text-gray-700 hover:text-blue-600">Features</a>
+        <a href="/getting-started.html" class="block py-2 text-gray-700 hover:text-blue-600">Get Started</a>
+        <a href="/ui-components.html" class="block py-2 text-blue-600 font-semibold">UI Components</a>
+        <a href="/philosophy.html" class="block py-2 text-gray-700 hover:text-blue-600">Philosophy</a>
+        <a href="/architecture.html" class="block py-2 text-gray-700 hover:text-blue-600">Architecture</a>
+        <a href="/docs.html" class="block py-2 text-gray-700 hover:text-blue-600">Docs</a>
+        <a href="https://github.com/noundry/ndts" target="_blank" class="block py-2 text-gray-700 hover:text-blue-600">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">UI Components</h1>
+      <p class="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+        Pre-built TypeScript components for your Noundry.ts projects. No React, just clean, modern TypeScript.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/ui-kitchen-sink.html" class="inline-flex items-center justify-center px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition shadow-lg">
+          Live Demo (Kitchen Sink)
+        </a>
+        <a href="#getting-started" class="inline-flex items-center justify-center px-6 py-3 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition">
+          Get Started
+        </a>
+        <a href="https://github.com/noundryfx/ndts-cli/blob/main/COMPONENTS.md" target="_blank" class="inline-flex items-center justify-center px-6 py-3 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition">
+          View Documentation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section id="getting-started" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Getting Started</h2>
+        <p class="text-xl text-gray-600">Add components to your project with a single command</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full text-2xl font-bold mb-4">1</div>
+          <h3 class="text-xl font-semibold mb-2">Install CLI</h3>
+          <div class="code-block relative">
+            <pre class="p-4 text-sm"><code class="text-gray-100">bunx @noundryfx/ndts-cli init</code></pre>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full text-2xl font-bold mb-4">2</div>
+          <h3 class="text-xl font-semibold mb-2">Add Components</h3>
+          <div class="code-block relative">
+            <pre class="p-4 text-sm"><code class="text-gray-100">ndts add input datatable</code></pre>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full text-2xl font-bold mb-4">3</div>
+          <h3 class="text-xl font-semibold mb-2">Use in Code</h3>
+          <div class="code-block relative">
+            <pre class="p-4 text-sm"><code class="text-gray-100">import { Input } from './ui'</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+        <div class="flex items-start">
+          <svg class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+          <div>
+            <h4 class="text-lg font-semibold text-blue-900 mb-2">Interactive Component Selection</h4>
+            <p class="text-blue-800 mb-3">Run <code class="bg-blue-100 px-2 py-1 rounded font-mono">ndts add</code> without arguments to see an interactive list of all available components.</p>
+            <div class="code-block">
+              <pre class="p-4 text-sm"><code class="text-gray-100"># Interactive mode with checkboxes
+ndts add
+
+# Add specific components
+ndts add input multiselect datatable
+
+# Add all components
+ndts add --all
+
+# Filter by category
+ndts add --all --category noundry</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+<!--
+      <div class="bg-purple-50 border border-purple-200 rounded-lg p-6 mt-6">
+        <div class="flex items-start">
+          <svg class="w-6 h-6 text-purple-600 mr-3 flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2 6a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 100 4v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2a2 2 0 100-4V6z"/>
+          </svg>
+          <div class="flex-1">
+            <h4 class="text-lg font-semibold text-purple-900 mb-2">Looking for Lower-Level Components?</h4>
+            <p class="text-purple-800 mb-3">Need more granular building blocks? Check out our <strong>Primitive Components</strong> for low-level UI elements like buttons, badges, alerts, and more.</p>
+            <a href="/primitives.html" class="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition">
+              View Primitive Components
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+        -->
+      <!-- Styling Guide Callout -->
+      <!--
+        <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg p-8 mt-6 shadow-xl">
+        <div class="flex flex-col md:flex-row items-center gap-6">
+          <div class="flex-shrink-0">
+            <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+            </svg>
+          </div>
+          <div class="flex-1 text-center md:text-left">
+            <h3 class="text-2xl md:text-3xl font-bold mb-2">🎨 Choose Your Styling Approach</h3>
+            <p class="text-purple-100 text-lg mb-4">All components support two styling approaches: shadcn/ui (BasecoatUI) component classes OR Tailwind utilities</p>
+            <a href="/styling-guide.html" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-purple-600 rounded-lg font-bold text-lg hover:bg-purple-50 transition shadow-lg">
+              <span>View Complete Styling Guide</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div> -->
+
+      <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-lg p-6 mt-6">
+        <div class="flex items-start">
+          <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+          </svg>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-3">Live Component Demos</h4>
+            <p class="text-slate-300 mb-4">See all components in action with three different styling approaches:</p>
+            <div class="grid md:grid-cols-3 gap-3">
+              <a href="/ui-basecoat-demo.html" class="block p-4 bg-white/10 hover:bg-white/20 rounded-lg transition">
+                <div class="font-semibold mb-1">BasecoatUI Demo</div>
+                <div class="text-xs text-slate-400">shadcn/ui-style components</div>
+              </a>
+              <a href="/ui-kitchen-sink.html" class="block p-4 bg-white/10 hover:bg-white/20 rounded-lg transition">
+                <div class="font-semibold mb-1">Kitchen Sink</div>
+                <div class="text-xs text-slate-400">Standard Tailwind styling</div>
+              </a>
+              <a href="/primitives.html" class="block p-4 bg-white/10 hover:bg-white/20 rounded-lg transition">
+                <div class="font-semibold mb-1">Primitives</div>
+                <div class="text-xs text-slate-400">Low-level components</div>
+              </a>
+            </div>
+            <div class="mt-4 pt-4 border-t border-white/20">
+              <a href="/styling-guide.html" class="inline-flex items-center text-blue-300 hover:text-blue-200 transition">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                </svg>
+                <span class="font-semibold">Styling Guide: shadcn/ui vs. Noundry →</span>
+              </a>
+              <p class="text-slate-400 text-sm mt-2 ml-7">Learn how to choose between component classes and utility classes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- URL State Binding Feature -->
+  <section class="py-16 bg-gradient-to-br from-purple-600 via-purple-700 to-pink-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center px-4 py-2 bg-white/20 rounded-full text-sm font-semibold mb-4">
+          ✨ NEW FEATURE
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">🔗 URL State Binding</h2>
+        <p class="text-xl text-purple-100 max-w-3xl mx-auto">
+          Make your components shareable, bookmarkable, and browser-history-aware with one simple prop
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <!-- What You Get -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+          <h3 class="text-2xl font-bold mb-4">What You Get</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <div>
+                <strong class="block">Shareable URLs</strong>
+                <span class="text-purple-200 text-sm">Copy URL to share exact component state</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <div>
+                <strong class="block">Bookmarkable States</strong>
+                <span class="text-purple-200 text-sm">Save specific configurations for later</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <div>
+                <strong class="block">Browser Back/Forward</strong>
+                <span class="text-purple-200 text-sm">Works automatically with browser navigation</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <div>
+                <strong class="block">Deep Linking</strong>
+                <span class="text-purple-200 text-sm">Direct links to specific application states</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <div>
+                <strong class="block">No Page Reloads</strong>
+                <span class="text-purple-200 text-sm">Uses History API for seamless updates</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Code Example -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+          <h3 class="text-2xl font-bold mb-4">How It Works</h3>
+          <p class="text-purple-100 mb-4">Just add <code class="bg-white/20 px-2 py-1 rounded">bindToUrl: true</code> to any component:</p>
+          <div class="code-block mb-4">
+            <pre class="p-4 text-sm"><code class="text-gray-100">const searchInput = Input.create({
+  name: 'query',
+  bindToUrl: true  // ← Enable URL sync
+});
+
+// User types "laptop"
+// URL becomes: ?query=laptop</code></pre>
+          </div>
+          <p class="text-purple-100 text-sm mb-2">Example URLs:</p>
+          <div class="space-y-2 text-xs font-mono">
+            <div class="bg-white/10 px-3 py-2 rounded">?search=laptop</div>
+            <div class="bg-white/10 px-3 py-2 rounded">?date=2025-01-15</div>
+            <div class="bg-white/10 px-3 py-2 rounded">?tags=["react","typescript"]</div>
+            <div class="bg-white/10 px-3 py-2 rounded">?users-page=2&users-search=john</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-4">
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 text-center">
+          <div class="text-3xl font-bold mb-1">8/10</div>
+          <div class="text-purple-200 text-sm">Components Supported</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 text-center">
+          <div class="text-3xl font-bold mb-1">Input</div>
+          <div class="text-purple-200 text-sm">DatePicker, etc.</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 text-center">
+          <div class="text-3xl font-bold mb-1">DataTable</div>
+          <div class="text-purple-200 text-sm">Full state in URL</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 text-center">
+          <div class="text-3xl font-bold mb-1">Modals</div>
+          <div class="text-purple-200 text-sm">With data passing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components Grid -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Available Components</h2>
+        <p class="text-xl text-gray-600">12 production-ready components for your TypeScript projects</p>
+      </div>
+
+      <!-- Form Components -->
+      <div class="mb-16">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">Form Components</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+
+          <!-- Input -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">Input</h4>
+                <code class="text-sm text-gray-500">ndts add input</code>
+              </div>
+              <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Form</span>
+            </div>
+            <p class="text-gray-600 mb-4">Flexible input field with optional icon support (left or right positioning)</p>
+            <ul class="text-sm text-gray-600 space-y-1 mb-4">
+              <li>✓ Multiple input types</li>
+              <li>✓ Optional icons with positioning</li>
+              <li>✓ Built-in heroicons support</li>
+              <li>✓ Event callbacks</li>
+            </ul>
+            <div class="code-block">
+              <pre class="p-3 text-xs"><code class="text-gray-100">const input = Input.create({
+  name: 'email',
+  type: 'email',
+  icon: 'envelope',
+  iconPosition: 'left'
+});</code></pre>
+            </div>
+          </div>
+
+          <!-- Select -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">Select</h4>
+                <code class="text-sm text-gray-500">ndts add select</code>
+              </div>
+              <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Form</span>
+            </div>
+            <p class="text-gray-600 mb-4">Simple single-select dropdown with static or API data</p>
+            <ul class="text-sm text-gray-600 space-y-1 mb-4">
+              <li>✓ Single selection</li>
+              <li>✓ Static or API data</li>
+              <li>✓ Placeholder support</li>
+              <li>✓ Event callbacks</li>
+            </ul>
+            <div class="code-block">
+              <pre class="p-3 text-xs"><code class="text-gray-100">const select = Select.create({
+  name: 'status',
+  options: [
+    { value: 'active', label: 'Active' },
+    { value: 'inactive', label: 'Inactive' }
+  ]
+});</code></pre>
+            </div>
+          </div>
+
+          <!-- SearchSelect -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">SearchSelect</h4>
+                <code class="text-sm text-gray-500">ndts add searchselect</code>
+              </div>
+              <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Premium</span>
+            </div>
+            <p class="text-gray-600 mb-4">Single-select dropdown with built-in search and API support</p>
+            <ul class="text-sm text-gray-600 space-y-1 mb-4">
+              <li>✓ Real-time search filtering</li>
+              <li>✓ API data loading</li>
+              <li>✓ Keyboard navigation</li>
+              <li>✓ Loading states</li>
+            </ul>
+            <div class="code-block">
+              <pre class="p-3 text-xs"><code class="text-gray-100">const searchSelect = SearchSelect.create({
+  name: 'country',
+  apiEndpoint: '/api/countries',
+  placeholder: 'Search countries...',
+  searchDelay: 300
+});</code></pre>
+            </div>
+          </div>
+
+          <!-- MultiSelect -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">MultiSelect</h4>
+                <code class="text-sm text-gray-500">ndts add multiselect</code>
+              </div>
+              <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Form</span>
+            </div>
+            <p class="text-gray-600 mb-4">Multi-select dropdown with API support and tag display</p>
+            <ul class="text-sm text-gray-600 space-y-1 mb-4">
+              <li>✓ API data loading</li>
+              <li>✓ Search and filter</li>
+              <li>✓ Tag display</li>
+              <li>✓ Keyboard navigation</li>
+            </ul>
+            <div class="code-block">
+              <pre class="p-3 text-xs"><code class="text-gray-100">const select = MultiSelect.create({
+  name: 'users[]',
+  apiEndpoint: '/api/users',
+  placeholder: 'Select users...'
+});</code></pre>
+            </div>
+          </div>
+
+          <!-- DatePicker -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">DatePicker</h4>
+                <code class="text-sm text-gray-500">ndts add datepicker</code>
+              </div>
+              <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Form</span>
+            </div>
+            <p class="text-gray-600 mb-4">Date picker with calendar interface</p>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>✓ Calendar interface</li>
+              <li>✓ Multiple date formats</li>
+              <li>✓ Min/max date constraints</li>
+            </ul>
+          </div>
+
+          <!-- DateRangePicker -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">DateRangePicker</h4>
+                <code class="text-sm text-gray-500">ndts add daterangepicker</code>
+              </div>
+              <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">Form</span>
+            </div>
+            <p class="text-gray-600 mb-4">Date range selection for start and end dates</p>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>✓ Range selection</li>
+              <li>✓ Multiple formats</li>
+              <li>✓ Date constraints</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Display -->
+      <div class="mb-16">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">Data Display</h3>
+        <div class="grid md:grid-cols-1 gap-6">
+
+          <!-- DataTable -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">DataTable</h4>
+                <code class="text-sm text-gray-500">ndts add datatable</code>
+              </div>
+              <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Premium</span>
+            </div>
+            <p class="text-gray-600 mb-4">Enterprise-grade data table with premium pagination, sorting, and search</p>
+            <ul class="text-sm text-gray-600 space-y-1 mb-4 grid md:grid-cols-2 gap-2">
+              <li>✓ API data binding</li>
+              <li>✓ Premium pagination with page numbers</li>
+              <li>✓ First/Previous/Next/Last buttons</li>
+              <li>✓ Per-page selector (5/10/25/50)</li>
+              <li>✓ Column sorting (asc/desc)</li>
+              <li>✓ Search and filtering</li>
+              <li>✓ Loading states & spinners</li>
+              <li>✓ Custom cell rendering</li>
+            </ul>
+            <div class="code-block mb-4">
+              <pre class="p-3 text-xs"><code class="text-gray-100">const table = DataTable.create({
+  columns: [
+    { key: 'id', label: 'ID', sortable: true },
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'email', label: 'Email' }
+  ],
+  apiEndpoint: '/api/users',
+  pagination: true,
+  pageSize: 10
+});</code></pre>
+            </div>
+            <a href="/ui-kitchen-sink.html#datatable" class="inline-flex items-center gap-2 text-sm text-blue-600 hover:text-blue-700 font-medium">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+              View in Kitchen Sink
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout & Navigation -->
+      <div class="mb-16">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">Layout & Navigation</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+
+          <!-- Modal -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">Modal</h4>
+                <code class="text-sm text-gray-500">ndts add modal</code>
+              </div>
+              <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-full">Layout</span>
+            </div>
+            <p class="text-gray-600 mb-4">Full-screen modal overlay</p>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>✓ Full-screen overlay</li>
+              <li>✓ ESC key support</li>
+              <li>✓ Click outside to close</li>
+            </ul>
+          </div>
+
+          <!-- SlideOver -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">SlideOver</h4>
+                <code class="text-sm text-gray-500">ndts add slideover</code>
+              </div>
+              <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-full">Layout</span>
+            </div>
+            <p class="text-gray-600 mb-4">Slide-over panel (left or right)</p>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>✓ Left/right positioning</li>
+              <li>✓ Configurable width</li>
+              <li>✓ Smooth animations</li>
+            </ul>
+          </div>
+
+          <!-- NavigationMenu -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">NavigationMenu</h4>
+                <code class="text-sm text-gray-500">ndts add navigationmenu</code>
+              </div>
+              <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-full">Layout</span>
+            </div>
+            <p class="text-gray-600 mb-4">Navigation menu with nested items</p>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>✓ Hierarchical structure</li>
+              <li>✓ Unlimited nesting</li>
+              <li>✓ Keyboard navigation</li>
+            </ul>
+          </div>
+
+          <!-- Pacer -->
+          <div class="component-card bg-white rounded-lg p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h4 class="text-xl font-semibold text-gray-900">Pacer</h4>
+                <code class="text-sm text-gray-500">ndts add pacer</code>
+              </div>
+              <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full">Feedback</span>
+            </div>
+            <p class="text-gray-600 mb-4">Top-of-page loading bar for fetch/AJAX calls (like YouTube or NProgress)</p>
+            <ul class="text-sm text-gray-600 space-y-1">
+              <li>✓ Fixed canvas at top of page</li>
+              <li>✓ Auto-progress animation</li>
+              <li>✓ Customizable colors & styling</li>
+              <li>✓ Perfect for API calls</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Noundry.ts Components?</h2>
+        <p class="text-xl text-gray-600">Built for modern TypeScript development</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full text-3xl mb-4">🚀</div>
+          <h3 class="text-xl font-semibold mb-2">No React Required</h3>
+          <p class="text-gray-600">Pure TypeScript components with zero framework overhead. Lightweight and fast.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full text-3xl mb-4">🎯</div>
+          <h3 class="text-xl font-semibold mb-2">Type-Safe</h3>
+          <p class="text-gray-600">Full TypeScript support with complete type definitions and IntelliSense.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full text-3xl mb-4">💅</div>
+          <h3 class="text-xl font-semibold mb-2">Tailwind Styled</h3>
+          <p class="text-gray-600">Pre-styled with Tailwind CSS. Customize with utility classes or override styles.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full text-3xl mb-4">📦</div>
+          <h3 class="text-xl font-semibold mb-2">Composable</h3>
+          <p class="text-gray-600">Mix and match components. Each component is self-contained and independent.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full text-3xl mb-4">🔌</div>
+          <h3 class="text-xl font-semibold mb-2">API Ready</h3>
+          <p class="text-gray-600">Built-in API support for DataTable, MultiSelect, and other data-driven components.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full text-3xl mb-4">♿</div>
+          <h3 class="text-xl font-semibold mb-2">Accessible</h3>
+          <p class="text-gray-600">ARIA attributes, keyboard navigation, and screen reader support built-in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primitives Section 
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Looking for Primitives?</h2>
+        <p class="text-xl text-gray-600">BasecoatUI primitive components for low-level UI building blocks</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-8">
+          <div class="flex items-start gap-6">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center text-white text-2xl">
+                🧱
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-gray-900 mb-3">Primitive Components</h3>
+              <p class="text-gray-700 mb-4">
+                The components on this page are pre-built TypeScript components for complex functionality like data tables, multi-select dropdowns, and more.
+                If you need lower-level UI building blocks like buttons, badges, alerts, and form inputs, check out our Primitives page.
+              </p>
+              <p class="text-gray-700 mb-6">
+                Primitives are based on <a href="https://basecoatui.com" target="_blank" class="text-blue-600 hover:text-blue-700 underline font-semibold">BasecoatUI</a>
+                and provide simple, accessible, and fully customizable HTML components styled with Tailwind CSS.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-2">UI Components (this page)</h4>
+                  <ul class="text-sm text-gray-600 space-y-1">
+                    <li>✓ Complex TypeScript components</li>
+                    <li>✓ DataTable, MultiSelect, etc.</li>
+                    <li>✓ API integration built-in</li>
+                    <li>✓ Advanced functionality</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-2">Primitives</h4>
+                  <ul class="text-sm text-gray-600 space-y-1">
+                    <li>✓ Simple HTML components</li>
+                    <li>✓ Buttons, badges, alerts, forms</li>
+                    <li>✓ Semantic & accessible</li>
+                    <li>✓ Tailwind CSS styled</li>
+                  </ul>
+                </div>
+              </div>
+
+              <a href="/primitives.html" class="inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition shadow-lg">
+                View Primitive Components
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+-->
+  
+  <!-- CTA -->
+  <section class="bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold mb-4">Ready to build with Noundry.ts?</h2>
+      <p class="text-xl text-blue-100 mb-8">Start using components in your project today</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/getting-started.html" class="inline-flex items-center justify-center px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg hover:bg-blue-50 transition shadow-lg text-lg">
+          Get Started
+        </a>
+        <a href="https://github.com/noundryfx/ndts-cli/blob/main/COMPONENTS.md" target="_blank" class="inline-flex items-center justify-center px-8 py-4 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition text-lg">
+          View Full Docs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div>
+          <div class="flex items-center gap-1 mb-4">
+            <img src="/assets/wh-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </div>
+          <p class="text-sm leading-relaxed">Open-source full-stack TypeScript framework for modern web applications</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Frameworks</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://noundry.com" target="_blank" class="hover:text-white transition">Noundry.com (C#/.NET)</a></li>
+            <li><a href="/" class="hover:text-white transition">Noundry.org (TypeScript)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Documentation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/getting-started.html" class="hover:text-white transition">Quick Start</a></li>
+            <li><a href="/features.html" class="hover:text-white transition">Features</a></li>
+            <li><a href="/ui-components.html" class="hover:text-white transition">UI Components</a></li>
+            <li><a href="/styling-guide.html" class="hover:text-white transition">Styling Guide</a></li>
+            <li><a href="/architecture.html" class="hover:text-white transition">Architecture</a></li>
+            <li><a href="/docs.html" class="hover:text-white transition">Guides</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Community</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/@noundryfx/ndts-cli" target="_blank" class="hover:text-white transition">NPM</a></li>
+            <li><a href="#" class="hover:text-white transition">Discord</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Resources</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://bun.com" target="_blank" class="hover:text-white transition">Bun</a></li>
+            <li><a href="https://hono.dev" target="_blank" class="hover:text-white transition">Hono.js</a></li>
+            <li><a href="https://orm.drizzle.team" target="_blank" class="hover:text-white transition">Drizzle ORM</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+        <p>&copy; 2025 Noundry.org. Open source under MIT License.</p>
+        <div class="flex gap-6">
+          <a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a>
+          <a href="https://www.npmjs.com/package/@noundryfx/ndts-cli" target="_blank" class="hover:text-white transition">NPM</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Copy to clipboard functionality
+    document.querySelectorAll('.code-block').forEach(block => {
+      const button = document.createElement('button');
+      button.className = 'copy-button absolute top-2 right-2 px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white text-xs rounded transition';
+      button.textContent = 'Copy';
+
+      button.addEventListener('click', async () => {
+        const code = block.querySelector('code').textContent;
+        await navigator.clipboard.writeText(code);
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+          button.textContent = 'Copy';
+        }, 2000);
+      });
+
+      block.style.position = 'relative';
+      block.appendChild(button);
+    });
+  </script>
+
+</body>
+</html>

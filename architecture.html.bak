@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture Patterns - Noundry.org</title>
+  <meta name="description" content="Deep dive into DAPI and BFF architectural patterns for Noundry.ts">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            secondary: '#8b5cf6',
+            accent: '#06b6d4',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    code, pre {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+      letter-spacing: -0.01em;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+    }
+
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.05) 100%);
+    }
+
+    .code-block {
+      background: #1e293b;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .code-block pre,
+    .code-block code,
+    .code-block pre *,
+    .code-block code * {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace !important;
+    }
+
+    .code-header {
+      background: #0f172a;
+      padding: 0.875rem 1.25rem;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-shadow {
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    }
+
+    .architecture-flow {
+      position: relative;
+    }
+
+    .architecture-flow::after {
+      content: '↓';
+      font-size: 2rem;
+      color: #3b82f6;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -2rem;
+    }
+
+    .comparison-table {
+      overflow-x: auto;
+    }
+
+    .comparison-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comparison-table th {
+      background: #f8fafc;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .comparison-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .comparison-table tr:hover {
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 nav-shadow backdrop-blur-sm bg-white/95" x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-18">
+        <div class="flex items-center">
+          <a href="/" class="flex items-center gap-0.5 py-3">
+            <img src="/assets/blk-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="/features.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Features</a>
+          <a href="/getting-started.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Get Started</a>
+          <a href="/architecture.html" class="text-blue-600 font-medium transition px-4 py-2 rounded-lg bg-blue-50">Architecture</a>
+          <a href="/docs.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Docs</a>
+          <a href="https://github.com/noundry/ndts" target="_blank" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50 flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden flex items-center">
+          <button @click="mobileOpen = !mobileOpen" class="text-gray-700">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path x-show="!mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path x-show="mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
+        <a href="/features.html" class="block py-2 text-gray-700 hover:text-blue-600">Features</a>
+        <a href="/getting-started.html" class="block py-2 text-gray-700 hover:text-blue-600">Get Started</a>
+        <a href="/architecture.html" class="block py-2 text-blue-600 font-medium">Architecture</a>
+        <a href="/docs.html" class="block py-2 text-gray-700 hover:text-blue-600">Docs</a>
+        <a href="https://github.com/noundry/ndts" target="_blank" class="block py-2 text-gray-700 hover:text-blue-600">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="gradient-bg text-white py-16 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight" style="letter-spacing: -0.03em;">
+        Architecture Patterns
+      </h1>
+      <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto font-medium">
+        Deep dive into DAPI and BFF architectural patterns
+      </p>
+    </div>
+  </section>
+
+  <!-- Overview Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Two Powerful Patterns</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+          Noundry.ts supports two distinct API architecture patterns, each optimized for different use cases and project requirements.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- DAPI Overview -->
+        <div class="border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-blue-600 text-white rounded-lg flex items-center justify-center text-xl font-bold">D</div>
+            <div>
+              <h3 class="text-2xl font-bold text-gray-900">DAPI</h3>
+              <p class="text-sm text-blue-800">Direct API</p>
+            </div>
+          </div>
+          <p class="text-gray-800 mb-6">
+            Direct backend that owns all business logic and data. Perfect for new applications where you control the entire stack.
+          </p>
+          <div class="bg-white rounded-lg p-4">
+            <div class="space-y-3">
+              <div class="architecture-flow text-center py-3 bg-blue-50 rounded-lg font-semibold text-blue-900">Frontend (HonoX + JSX)</div>
+              <div class="architecture-flow text-center py-3 bg-blue-50 rounded-lg font-semibold text-blue-900">API Routes (Hono.js)</div>
+              <div class="text-center py-3 bg-blue-50 rounded-lg font-semibold text-blue-900">Database / Cache / Queues</div>
+            </div>
+          </div>
+          <div class="mt-6 space-y-2 text-sm text-gray-800">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span>Simple architecture</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span>Fast development</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span>Direct database access</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span>Single deployment unit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BFF Overview -->
+        <div class="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-purple-600 text-white rounded-lg flex items-center justify-center text-xl font-bold">B</div>
+            <div>
+              <h3 class="text-2xl font-bold text-gray-900">BFF</h3>
+              <p class="text-sm text-purple-800">Backend for Frontend</p>
+            </div>
+          </div>
+          <p class="text-gray-800 mb-6">
+            Intermediary API that orchestrates calls to another backend. Perfect for integrating with existing systems or when you need separation of concerns.
+          </p>
+          <div class="bg-white rounded-lg p-4">
+            <div class="space-y-3">
+              <div class="architecture-flow text-center py-3 bg-purple-50 rounded-lg font-semibold text-purple-900">Frontend (HonoX + JSX)</div>
+              <div class="architecture-flow text-center py-3 bg-purple-50 rounded-lg font-semibold text-purple-900">BFF Layer (Services)</div>
+              <div class="architecture-flow text-center py-3 bg-purple-50 rounded-lg font-semibold text-purple-900">Backend API (Any Stack)</div>
+              <div class="text-center py-3 bg-purple-50 rounded-lg font-semibold text-purple-900">Database / Business Logic</div>
+            </div>
+          </div>
+          <div class="mt-6 space-y-2 text-sm text-gray-800">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span>Separation of concerns</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span>Works with any backend</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span>Data aggregation & transformation</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span>Frontend-optimized responses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAPI Deep Dive -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">DAPI: Direct API Pattern</h2>
+        <p class="text-lg text-gray-600">Own your entire stack with direct database access</p>
+      </div>
+
+      <!-- When to Use DAPI -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">When to Use DAPI</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-semibold text-green-900 mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Perfect For:
+            </h4>
+            <ul class="space-y-2 text-gray-700">
+              <li>• Building a new application from scratch</li>
+              <li>• You own both frontend and backend</li>
+              <li>• Team uses TypeScript for everything</li>
+              <li>• Need rapid development</li>
+              <li>• Building MVPs or prototypes</li>
+              <li>• Small-to-medium applications</li>
+              <li>• Want simple architecture</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Example Projects:
+            </h4>
+            <ul class="space-y-2 text-gray-700">
+              <li>• Todo applications</li>
+              <li>• Blog platforms</li>
+              <li>• E-commerce sites (new builds)</li>
+              <li>• Internal tools</li>
+              <li>• CRM systems</li>
+              <li>• Small business websites</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAPI Code Example -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">DAPI Implementation</h3>
+        <p class="text-gray-700 mb-6">In DAPI, routes directly handle all business logic, database access, and service integrations:</p>
+
+        <div class="code-block mb-6">
+          <div class="code-header">
+            <span class="text-gray-400 text-sm">packages/server/src/routes/users.ts</span>
+          </div>
+          <pre class="p-4 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">import</span> { Hono } <span class="text-purple-400">from</span> <span class="text-green-400">'hono'</span>;
+<span class="text-purple-400">import</span> { db } <span class="text-purple-400">from</span> <span class="text-green-400">'../config/database'</span>;
+<span class="text-purple-400">import</span> { users } <span class="text-purple-400">from</span> <span class="text-green-400">'../schema/schema'</span>;
+<span class="text-purple-400">import</span> { cache } <span class="text-purple-400">from</span> <span class="text-green-400">'../config/cache'</span>;
+<span class="text-purple-400">import</span> { emailQueue } <span class="text-purple-400">from</span> <span class="text-green-400">'../config/queue'</span>;
+<span class="text-purple-400">import</span> bcrypt <span class="text-purple-400">from</span> <span class="text-green-400">'bcryptjs'</span>;
+
+<span class="text-purple-400">const</span> app = <span class="text-purple-400">new</span> <span class="text-blue-400">Hono</span>();
+
+app.<span class="text-blue-400">post</span>(<span class="text-green-400">'/register'</span>, <span class="text-purple-400">async</span> (c) => {
+  <span class="text-purple-400">const</span> { email, password, name } = <span class="text-purple-400">await</span> c.req.<span class="text-blue-400">json</span>();
+
+  <span class="text-gray-500">// Direct database access via Drizzle ORM</span>
+  <span class="text-purple-400">const</span> hashedPassword = <span class="text-purple-400">await</span> bcrypt.<span class="text-blue-400">hash</span>(password, <span class="text-yellow-400">10</span>);
+  <span class="text-purple-400">const</span> [user] = <span class="text-purple-400">await</span> db.<span class="text-blue-400">insert</span>(users).<span class="text-blue-400">values</span>({
+    email,
+    password: hashedPassword,
+    name
+  }).<span class="text-blue-400">returning</span>();
+
+  <span class="text-gray-500">// Direct cache access</span>
+  <span class="text-purple-400">await</span> cache.<span class="text-blue-400">set</span>(<span class="text-green-400">`user:</span><span class="text-yellow-400">${user.id}</span><span class="text-green-400">`</span>, user, <span class="text-yellow-400">3600</span>);
+
+  <span class="text-gray-500">// Direct queue access for background jobs</span>
+  <span class="text-purple-400">await</span> emailQueue.<span class="text-blue-400">add</span>(<span class="text-green-400">'send-welcome-email'</span>, {
+    userId: user.id,
+    email: user.email
+  });
+
+  <span class="text-purple-400">return</span> c.<span class="text-blue-400">json</span>({ user }, <span class="text-yellow-400">201</span>);
+});
+
+<span class="text-purple-400">export default</span> app;</code></pre>
+        </div>
+
+        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-lg">
+          <p class="text-sm text-blue-900">
+            <strong>Key Point:</strong> All business logic, data access, caching, and queue operations happen directly in the route handler. This is simple, fast, and perfect for applications where you control the entire stack.
+          </p>
+        </div>
+      </div>
+
+      <!-- DAPI Project Structure -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">DAPI Project Structure</h3>
+        <div class="code-block">
+          <pre class="p-4 text-sm overflow-x-auto"><code class="text-gray-300">packages/server/
+├── src/
+│   ├── config/
+│   │   ├── database.ts        <span class="text-gray-500"># Direct Drizzle ORM connection</span>
+│   │   ├── cache.ts           <span class="text-gray-500"># Direct Redis client</span>
+│   │   ├── queue.ts           <span class="text-gray-500"># Direct BullMQ setup</span>
+│   │   └── email.ts           <span class="text-gray-500"># Direct email service</span>
+│   ├── middleware/
+│   │   └── auth.ts            <span class="text-gray-500"># JWT generation & validation</span>
+│   ├── routes/
+│   │   ├── users.ts           <span class="text-gray-500"># CRUD with direct DB access</span>
+│   │   ├── posts.ts           <span class="text-gray-500"># CRUD with direct DB access</span>
+│   │   └── billing.ts         <span class="text-gray-500"># CRUD with direct DB access</span>
+│   └── schema/
+│       └── schema.ts          <span class="text-gray-500"># Drizzle ORM table schemas</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BFF Deep Dive -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">BFF: Backend for Frontend Pattern</h2>
+        <p class="text-lg text-gray-600">Frontend-optimized API layer with separation of concerns</p>
+      </div>
+
+      <!-- When to Use BFF -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">When to Use BFF (Backend for Frontend)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-semibold text-green-900 mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Perfect For:
+            </h4>
+            <ul class="space-y-2 text-gray-700">
+              <li>• Existing backend API (.NET, Java, Python)</li>
+              <li>• Separate frontend/backend teams</li>
+              <li>• Backend serves multiple clients</li>
+              <li>• Need frontend-specific data transformations</li>
+              <li>• Want separation of concerns</li>
+              <li>• Enterprise or microservices architecture</li>
+              <li>• Building BFF (Backend for Frontend) layer</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Example Projects:
+            </h4>
+            <ul class="space-y-2 text-gray-700">
+              <li>• Enterprise portal with legacy .NET backend</li>
+              <li>• E-commerce frontend with Java/Spring backend</li>
+              <li>• Dashboard aggregating multiple microservices</li>
+              <li>• Mobile app BFF</li>
+              <li>• Partner portal with third-party APIs</li>
+              <li>• Multi-tenant SaaS platforms</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- BFF Benefits -->
+      <div class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-xl border-2 border-purple-200 p-8 mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">BFF Benefits: Separation of Concerns</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-lg p-6">
+            <h4 class="font-bold text-purple-900 mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Frontend Layer (BFF)
+            </h4>
+            <ul class="space-y-2 text-sm text-gray-700">
+              <li>• Data aggregation from multiple sources</li>
+              <li>• UI-specific data transformations</li>
+              <li>• Frontend-optimized response formats</li>
+              <li>• Client-specific caching strategies</li>
+              <li>• Error translation for user messages</li>
+              <li>• Authentication token forwarding</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-lg p-6">
+            <h4 class="font-bold text-blue-900 mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Backend Layer (Real API)
+            </h4>
+            <ul class="space-y-2 text-sm text-gray-700">
+              <li>• Core business logic</li>
+              <li>• Database operations</li>
+              <li>• Domain rules and validation</li>
+              <li>• Authentication & authorization</li>
+              <li>• Serves multiple clients (web, mobile, etc.)</li>
+              <li>• Technology-agnostic (any language)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-6 bg-white rounded-lg p-6">
+          <h4 class="font-bold text-green-900 mb-3">Key Advantages of Separation</h4>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-700">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span><strong>Team Independence:</strong> Frontend team can work without backend changes</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span><strong>Reusability:</strong> Backend serves web, mobile, and other clients</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span><strong>Flexibility:</strong> Change frontend without touching backend logic</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span><strong>Scalability:</strong> Scale frontend and backend independently</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BFF Service Layer -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">BFF (Backend for Frontend) Service Layer Implementation</h3>
+        <p class="text-gray-700 mb-6">Services wrap HTTP calls to the real backend and transform data for frontend consumption:</p>
+
+        <div class="code-block mb-6">
+          <div class="code-header">
+            <span class="text-gray-400 text-sm">packages/server/src/services/UserService.ts</span>
+          </div>
+          <pre class="p-4 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">export class</span> <span class="text-blue-400">UserService</span> {
+  <span class="text-purple-400">private</span> backendUrl: <span class="text-blue-400">string</span>;
+
+  <span class="text-blue-400">constructor</span>(backendUrl: <span class="text-blue-400">string</span>) {
+    <span class="text-purple-400">this</span>.backendUrl = backendUrl;
+  }
+
+  <span class="text-purple-400">async</span> <span class="text-blue-400">register</span>(data: RegisterDto, bearerToken?: <span class="text-blue-400">string</span>) {
+    <span class="text-gray-500">// Call real backend API with bearer token forwarding</span>
+    <span class="text-purple-400">const</span> response = <span class="text-purple-400">await</span> <span class="text-blue-400">fetch</span>(<span class="text-green-400">`</span><span class="text-yellow-400">${this.backendUrl}</span><span class="text-green-400">/api/users/register`</span>, {
+      method: <span class="text-green-400">'POST'</span>,
+      headers: {
+        <span class="text-green-400">'Content-Type'</span>: <span class="text-green-400">'application/json'</span>,
+        ...(bearerToken && { <span class="text-green-400">'Authorization'</span>: <span class="text-green-400">`Bearer </span><span class="text-yellow-400">${bearerToken}</span><span class="text-green-400">`</span> })
+      },
+      body: JSON.<span class="text-blue-400">stringify</span>(data)
+    });
+
+    <span class="text-purple-400">if</span> (!response.ok) {
+      <span class="text-purple-400">throw new</span> <span class="text-blue-400">Error</span>(<span class="text-green-400">'Backend registration failed'</span>);
+    }
+
+    <span class="text-purple-400">const</span> user = <span class="text-purple-400">await</span> response.<span class="text-blue-400">json</span>();
+
+    <span class="text-gray-500">// Transform backend data for frontend consumption</span>
+    <span class="text-purple-400">return</span> {
+      id: user.id,
+      email: user.email,
+      displayName: user.firstName + <span class="text-green-400">' '</span> + user.lastName, <span class="text-gray-500">// Computed</span>
+      initials: (user.firstName[<span class="text-yellow-400">0</span>] + user.lastName[<span class="text-yellow-400">0</span>]).<span class="text-blue-400">toUpperCase</span>(), <span class="text-gray-500">// UI-specific</span>
+      avatarColor: <span class="text-purple-400">this</span>.<span class="text-blue-400">generateAvatarColor</span>(user.id) <span class="text-gray-500">// UI-specific</span>
+    };
+  }
+
+  <span class="text-purple-400">private</span> <span class="text-blue-400">generateAvatarColor</span>(id: <span class="text-blue-400">number</span>): <span class="text-blue-400">string</span> {
+    <span class="text-purple-400">const</span> colors = [<span class="text-green-400">'#FF6B6B'</span>, <span class="text-green-400">'#4ECDC4'</span>, <span class="text-green-400">'#45B7D1'</span>, <span class="text-green-400">'#FFA07A'</span>];
+    <span class="text-purple-400">return</span> colors[id % colors.length];
+  }
+}</code></pre>
+        </div>
+
+        <div class="bg-purple-50 border-l-4 border-purple-600 p-4 rounded-r-lg">
+          <p class="text-sm text-purple-900">
+            <strong>Key Point:</strong> The service layer handles HTTP communication with the backend, forwards bearer tokens for authentication, and transforms raw backend data into UI-friendly formats with computed fields.
+          </p>
+        </div>
+      </div>
+
+      <!-- BFF Routes -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">BFF Routes: Thin Orchestration Layer</h3>
+        <p class="text-gray-700 mb-6">Routes become thin - they just orchestrate service calls:</p>
+
+        <div class="code-block mb-6">
+          <div class="code-header">
+            <span class="text-gray-400 text-sm">packages/server/src/routes/users.ts</span>
+          </div>
+          <pre class="p-4 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">import</span> { Hono } <span class="text-purple-400">from</span> <span class="text-green-400">'hono'</span>;
+<span class="text-purple-400">import</span> { UserService } <span class="text-purple-400">from</span> <span class="text-green-400">'../services/UserService'</span>;
+<span class="text-purple-400">import</span> { env } <span class="text-purple-400">from</span> <span class="text-green-400">'../config/env'</span>;
+
+<span class="text-purple-400">const</span> app = <span class="text-purple-400">new</span> <span class="text-blue-400">Hono</span>();
+<span class="text-purple-400">const</span> userService = <span class="text-purple-400">new</span> <span class="text-blue-400">UserService</span>(env.BACKEND_API_URL);
+
+app.<span class="text-blue-400">post</span>(<span class="text-green-400">'/register'</span>, <span class="text-purple-400">async</span> (c) => {
+  <span class="text-gray-500">// Extract data and bearer token from request</span>
+  <span class="text-purple-400">const</span> data = <span class="text-purple-400">await</span> c.req.<span class="text-blue-400">json</span>();
+  <span class="text-purple-400">const</span> bearerToken = c.req.<span class="text-blue-400">header</span>(<span class="text-green-400">'Authorization'</span>)?.<span class="text-blue-400">replace</span>(<span class="text-green-400">'Bearer '</span>, <span class="text-green-400">''</span>);
+
+  <span class="text-gray-500">// Just call the service - all logic is there</span>
+  <span class="text-purple-400">const</span> user = <span class="text-purple-400">await</span> userService.<span class="text-blue-400">register</span>(data, bearerToken);
+
+  <span class="text-purple-400">return</span> c.<span class="text-blue-400">json</span>({ user }, <span class="text-yellow-400">201</span>);
+});
+
+<span class="text-purple-400">export default</span> app;</code></pre>
+        </div>
+
+        <div class="bg-green-50 border-l-4 border-green-600 p-4 rounded-r-lg">
+          <p class="text-sm text-green-900">
+            <strong>Simplicity:</strong> Routes are incredibly simple - extract request data, call the service, return response. All complexity is encapsulated in the service layer.
+          </p>
+        </div>
+      </div>
+
+      <!-- BFF Capabilities -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">BFF Capabilities</h3>
+
+        <div class="space-y-6">
+          <!-- Data Aggregation -->
+          <div class="border border-gray-200 rounded-lg p-6">
+            <h4 class="text-lg font-bold text-gray-900 mb-3">1. Data Aggregation</h4>
+            <p class="text-gray-700 mb-4">Combine multiple backend calls into a single frontend-optimized response:</p>
+            <div class="code-block">
+              <pre class="p-3 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">async</span> <span class="text-blue-400">getUserDashboard</span>(userId: <span class="text-blue-400">number</span>, token: <span class="text-blue-400">string</span>) {
+  <span class="text-gray-500">// Fetch from multiple backend endpoints in parallel</span>
+  <span class="text-purple-400">const</span> [user, orders, billing] = <span class="text-purple-400">await</span> Promise.<span class="text-blue-400">all</span>([
+    <span class="text-purple-400">this</span>.userService.<span class="text-blue-400">getUser</span>(userId, token),
+    <span class="text-purple-400">this</span>.orderService.<span class="text-blue-400">getUserOrders</span>(userId, token),
+    <span class="text-purple-400">this</span>.billingService.<span class="text-blue-400">getBillingInfo</span>(userId, token)
+  ]);
+
+  <span class="text-gray-500">// Return aggregated data optimized for frontend</span>
+  <span class="text-purple-400">return</span> {
+    user,
+    recentOrders: orders.<span class="text-blue-400">slice</span>(<span class="text-yellow-400">0</span>, <span class="text-yellow-400">5</span>),
+    totalSpent: orders.<span class="text-blue-400">reduce</span>((sum, o) => sum + o.amount, <span class="text-yellow-400">0</span>),
+    paymentMethod: billing.defaultCard
+  };
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- Data Transformation -->
+          <div class="border border-gray-200 rounded-lg p-6">
+            <h4 class="text-lg font-bold text-gray-900 mb-3">2. Data Transformation</h4>
+            <p class="text-gray-700 mb-4">Transform verbose backend data into UI-friendly formats:</p>
+            <div class="code-block">
+              <pre class="p-3 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">async</span> <span class="text-blue-400">getProducts</span>(token: <span class="text-blue-400">string</span>) {
+  <span class="text-purple-400">const</span> backendProducts = <span class="text-purple-400">await</span> <span class="text-purple-400">this</span>.<span class="text-blue-400">fetchFromBackend</span>(<span class="text-green-400">'/products'</span>, token);
+
+  <span class="text-gray-500">// Transform to UI-friendly format with computed fields</span>
+  <span class="text-purple-400">return</span> backendProducts.<span class="text-blue-400">map</span>(p => ({
+    id: p.productId,
+    name: p.productName,
+    price: <span class="text-green-400">`$</span><span class="text-yellow-400">${(p.priceInCents / 100).toFixed(2)}</span><span class="text-green-400">`</span>,
+    inStock: p.inventoryCount > <span class="text-yellow-400">0</span>,
+    stockBadge: p.inventoryCount > <span class="text-yellow-400">10</span> ? <span class="text-green-400">'In Stock'</span> :
+                p.inventoryCount > <span class="text-yellow-400">0</span> ? <span class="text-green-400">'Low Stock'</span> : <span class="text-green-400">'Out of Stock'</span>,
+    imageUrl: p.images[<span class="text-yellow-400">0</span>]?.url || <span class="text-green-400">'/placeholder.png'</span>
+  }));
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- Bearer Token Forwarding -->
+          <div class="border border-gray-200 rounded-lg p-6">
+            <h4 class="text-lg font-bold text-gray-900 mb-3">3. Bearer Token Forwarding</h4>
+            <p class="text-gray-700 mb-4">Automatically forward authentication tokens to backend:</p>
+            <div class="code-block">
+              <pre class="p-3 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">private async</span> <span class="text-blue-400">fetchFromBackend</span>(endpoint: <span class="text-blue-400">string</span>, token: <span class="text-blue-400">string</span>) {
+  <span class="text-purple-400">return</span> <span class="text-blue-400">fetch</span>(<span class="text-green-400">`</span><span class="text-yellow-400">${this.backendUrl}${endpoint}</span><span class="text-green-400">`</span>, {
+    headers: {
+      <span class="text-green-400">'Authorization'</span>: <span class="text-green-400">`Bearer </span><span class="text-yellow-400">${token}</span><span class="text-green-400">`</span>, <span class="text-gray-500">// Token passed through</span>
+      <span class="text-green-400">'Content-Type'</span>: <span class="text-green-400">'application/json'</span>
+    }
+  });
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- Response Caching -->
+          <div class="border border-gray-200 rounded-lg p-6">
+            <h4 class="text-lg font-bold text-gray-900 mb-3">4. Response Caching</h4>
+            <p class="text-gray-700 mb-4">Cache expensive backend calls for improved performance:</p>
+            <div class="code-block">
+              <pre class="p-3 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-purple-400">async</span> <span class="text-blue-400">getProductCatalog</span>(token: <span class="text-blue-400">string</span>) {
+  <span class="text-purple-400">const</span> cacheKey = <span class="text-green-400">'product:catalog'</span>;
+  <span class="text-purple-400">const</span> cached = <span class="text-purple-400">await</span> <span class="text-blue-400">getCache</span>(cacheKey);
+  <span class="text-purple-400">if</span> (cached) <span class="text-purple-400">return</span> cached;
+
+  <span class="text-gray-500">// Cache miss - fetch from backend</span>
+  <span class="text-purple-400">const</span> products = <span class="text-purple-400">await</span> <span class="text-purple-400">this</span>.<span class="text-blue-400">fetchFromBackend</span>(<span class="text-green-400">'/products'</span>, token);
+  <span class="text-purple-400">await</span> <span class="text-blue-400">setCache</span>(cacheKey, products, <span class="text-yellow-400">300</span>); <span class="text-gray-500">// 5 min TTL</span>
+
+  <span class="text-purple-400">return</span> products;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BFF Project Structure -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">BFF Project Structure</h3>
+        <div class="code-block">
+          <pre class="p-4 text-sm overflow-x-auto"><code class="text-gray-300">packages/server/
+├── src/
+│   ├── config/
+│   │   ├── env.ts             <span class="text-gray-500"># BACKEND_API_URL configuration</span>
+│   │   └── cache.ts           <span class="text-gray-500"># Optional: cache backend responses</span>
+│   ├── middleware/
+│   │   └── auth.ts            <span class="text-gray-500"># Pass-through or lightweight validation</span>
+│   ├── services/              <span class="text-gray-500"># ⭐ Services wrap backend API calls</span>
+│   │   ├── BaseService.ts     <span class="text-gray-500"># HTTP client wrapper</span>
+│   │   ├── UserService.ts     <span class="text-gray-500"># User operations + transformations</span>
+│   │   ├── BillingService.ts  <span class="text-gray-500"># Billing operations + transformations</span>
+│   │   ├── ProductService.ts  <span class="text-gray-500"># Product operations + transformations</span>
+│   │   └── OrderService.ts    <span class="text-gray-500"># Order operations + transformations</span>
+│   ├── routes/
+│   │   ├── users.ts           <span class="text-gray-500"># Thin - calls UserService</span>
+│   │   ├── billing.ts         <span class="text-gray-500"># Thin - calls BillingService</span>
+│   │   └── products.ts        <span class="text-gray-500"># Thin - calls ProductService</span>
+│   └── types/
+│       └── backend-dtos.ts    <span class="text-gray-500"># DTOs for backend communication</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Side-by-Side Comparison</h2>
+        <p class="text-lg text-gray-600">Choose the right pattern for your project</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="border-b-2 border-gray-200">
+              <th class="text-left py-4 px-4 font-bold text-gray-900">Feature</th>
+              <th class="text-left py-4 px-4 font-bold text-blue-900 bg-blue-50">DAPI</th>
+              <th class="text-left py-4 px-4 font-bold text-purple-900 bg-purple-50">BFF</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Complexity</td>
+              <td class="py-4 px-4 text-gray-700">Low (single API)</td>
+              <td class="py-4 px-4 text-gray-700">Medium (API + Services)</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Development Speed</td>
+              <td class="py-4 px-4 text-gray-700">Fast</td>
+              <td class="py-4 px-4 text-gray-700">Moderate</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Best For</td>
+              <td class="py-4 px-4 text-gray-700">New apps, MVPs, small-medium</td>
+              <td class="py-4 px-4 text-gray-700">Existing backend, enterprise</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Database Access</td>
+              <td class="py-4 px-4 text-gray-700">Direct via Drizzle ORM</td>
+              <td class="py-4 px-4 text-gray-700">Via backend API (HTTP)</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Business Logic</td>
+              <td class="py-4 px-4 text-gray-700">In routes/controllers</td>
+              <td class="py-4 px-4 text-gray-700">In backend API</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Data Transformation</td>
+              <td class="py-4 px-4 text-gray-700">Minimal</td>
+              <td class="py-4 px-4 text-gray-700">Extensive (UI-optimized)</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Auth Pattern</td>
+              <td class="py-4 px-4 text-gray-700">JWT generation in API</td>
+              <td class="py-4 px-4 text-gray-700">Token pass-through to backend</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Team Structure</td>
+              <td class="py-4 px-4 text-gray-700">Full-stack or single team</td>
+              <td class="py-4 px-4 text-gray-700">Split frontend/backend teams</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Technology Lock-in</td>
+              <td class="py-4 px-4 text-gray-700">TypeScript/Bun/Node</td>
+              <td class="py-4 px-4 text-gray-700">Backend agnostic (any language)</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Performance</td>
+              <td class="py-4 px-4 text-gray-700">Fast (direct DB)</td>
+              <td class="py-4 px-4 text-gray-700">Slower (extra network hop)</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Scalability</td>
+              <td class="py-4 px-4 text-gray-700">Vertical</td>
+              <td class="py-4 px-4 text-gray-700">Horizontal (independent scaling)</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-semibold text-gray-700">Deployment</td>
+              <td class="py-4 px-4 text-gray-700">Monolithic or serverless</td>
+              <td class="py-4 px-4 text-gray-700">Separate frontend/backend</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decision Tree -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Decision Tree</h2>
+        <p class="text-lg text-gray-600">Use this checklist to choose the right pattern</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Choose DAPI -->
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-8">
+          <h3 class="text-2xl font-bold text-blue-900 mb-6">Choose DAPI if:</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-blue-600">
+              <span class="text-gray-800">Building a new application from scratch</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-blue-600">
+              <span class="text-gray-800">You own both frontend and backend</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-blue-600">
+              <span class="text-gray-800">Team uses TypeScript for everything</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-blue-600">
+              <span class="text-gray-800">Want fast development with minimal complexity</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-blue-600">
+              <span class="text-gray-800">Don't need to integrate with existing systems</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-blue-600">
+              <span class="text-gray-800">Building MVP, prototype, or small-medium app</span>
+            </li>
+          </ul>
+          <div class="mt-8 bg-white rounded-lg p-4">
+            <p class="text-sm text-gray-700"><strong>Examples:</strong> Todo apps, blogs, e-commerce sites, internal tools, CRM systems</p>
+          </div>
+        </div>
+
+        <!-- Choose BFF -->
+        <div class="bg-purple-50 border-2 border-purple-200 rounded-xl p-8">
+          <h3 class="text-2xl font-bold text-purple-900 mb-6">Choose BFF (Backend for Frontend) if:</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-purple-600">
+              <span class="text-gray-800">Have an existing backend API</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-purple-600">
+              <span class="text-gray-800">Backend is in a different language (.NET, Java, Python)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-purple-600">
+              <span class="text-gray-800">Backend team is separate from frontend team</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-purple-600">
+              <span class="text-gray-800">Need to aggregate data from multiple services</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-purple-600">
+              <span class="text-gray-800">Backend serves multiple clients (web, mobile)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-purple-600">
+              <span class="text-gray-800">Want frontend-specific data transformations</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <input type="checkbox" class="mt-1 w-5 h-5 text-purple-600">
+              <span class="text-gray-800">Building enterprise or large-scale applications</span>
+            </li>
+          </ul>
+          <div class="mt-8 bg-white rounded-lg p-4">
+            <p class="text-sm text-gray-700"><strong>Examples:</strong> Enterprise portals, multi-client systems, dashboards, mobile BFF, partner portals</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Environment Config -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Environment Configuration</h2>
+        <p class="text-lg text-gray-600">Configure your environment based on the chosen pattern</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- DAPI Config -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+          <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <span class="w-8 h-8 bg-blue-600 text-white rounded flex items-center justify-center text-sm font-bold">D</span>
+            DAPI Environment
+          </h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="text-gray-400 text-sm">.env</span>
+            </div>
+            <pre class="p-4 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-gray-500"># Database</span>
+<span class="text-yellow-400">DB_URL</span>=<span class="text-green-400">postgresql://user:pass@host/db</span>
+
+<span class="text-gray-500"># Auth</span>
+<span class="text-yellow-400">JWT_SECRET</span>=<span class="text-green-400">your-secret-key</span>
+
+<span class="text-gray-500"># Optional Services</span>
+<span class="text-yellow-400">REDIS_URL</span>=<span class="text-green-400">redis://localhost:6379</span>
+<span class="text-yellow-400">SMTP_HOST</span>=<span class="text-green-400">smtp.example.com</span>
+<span class="text-yellow-400">S3_BUCKET</span>=<span class="text-green-400">my-uploads</span></code></pre>
+          </div>
+        </div>
+
+        <!-- BFF Config -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+          <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <span class="w-8 h-8 bg-purple-600 text-white rounded flex items-center justify-center text-sm font-bold">B</span>
+            BFF Environment
+          </h3>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="text-gray-400 text-sm">.env</span>
+            </div>
+            <pre class="p-4 text-xs overflow-x-auto"><code class="text-gray-300"><span class="text-gray-500"># Backend API Configuration</span>
+<span class="text-yellow-400">BACKEND_API_URL</span>=<span class="text-green-400">https://api.yourbackend.com</span>
+<span class="text-yellow-400">BACKEND_API_TIMEOUT</span>=<span class="text-green-400">30000</span>
+
+<span class="text-gray-500"># Optional: Auth validation</span>
+<span class="text-yellow-400">JWT_SECRET</span>=<span class="text-green-400">your-secret-key</span>
+
+<span class="text-gray-500"># Optional: Cache backend responses</span>
+<span class="text-yellow-400">REDIS_URL</span>=<span class="text-green-400">redis://localhost:6379</span>
+<span class="text-yellow-400">CACHE_TTL</span>=<span class="text-green-400">300</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Getting Started CTA -->
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-6">Ready to Choose Your Architecture?</h2>
+      <p class="text-lg text-gray-600 mb-8">
+        Run the CLI and select your preferred pattern during project generation
+      </p>
+      <div class="code-block max-w-2xl mx-auto mb-8">
+        <pre class="p-4 text-gray-300"><code class="text-green-400 text-lg">bunx @noundryfx/ndts-cli init</code></pre>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/getting-started.html" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition inline-flex items-center justify-center gap-2">
+          Get Started
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </a>
+        <a href="/docs.html" class="bg-gray-100 text-gray-900 px-8 py-4 rounded-xl font-bold hover:bg-gray-200 transition">
+          Read Full Docs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div>
+          <div class="flex items-center gap-1 mb-4">
+              <img src="/assets/wh-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </div>
+          <p class="text-sm leading-relaxed">Open-source full-stack TypeScript framework for modern web applications</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Frameworks</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://noundry.com" target="_blank" class="hover:text-white transition">Noundry.com (C#/.NET)</a></li>
+            <li><a href="/" class="hover:text-white transition">Noundry.org (TypeScript)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Documentation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="/getting-started.html" class="hover:text-white transition">Quick Start</a></li>
+            <li><a href="/features.html" class="hover:text-white transition">Features</a></li>
+            <li><a href="/architecture.html" class="hover:text-white transition">Architecture</a></li>
+            <li><a href="/docs.html" class="hover:text-white transition">Guides</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Community</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/@noundryfx/ndts-cli" target="_blank" class="hover:text-white transition">NPM</a></li>
+            <li><a href="#" class="hover:text-white transition">Discord</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-4">Resources</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="https://bun.com" target="_blank" class="hover:text-white transition">Bun</a></li>
+            <li><a href="https://hono.dev" target="_blank" class="hover:text-white transition">Hono.js</a></li>
+            <li><a href="https://orm.drizzle.team" target="_blank" class="hover:text-white transition">Drizzle ORM</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+        <p>&copy; 2025 Noundry. Open source under MIT License.</p>
+        <div class="flex items-center gap-6">
+          <a href="https://github.com/noundry/ndts-cli" target="_blank" class="hover:text-white transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.npmjs.com/package/@noundry/ndts-cli" target="_blank" class="hover:text-white transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M0 0v24h24V0H0zm21.4 21.4H2.6V2.6h18.8v18.8z"/><path d="M5.1 5.1v13.8h4.6v-2.3h2.3V5.1H5.1zm4.6 9.2H7.4V7.4h2.3v6.9z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

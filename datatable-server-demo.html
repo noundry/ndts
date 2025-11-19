@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server-Side DataTable - Live Demo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script type="module" src="../ui-components/dist/index.js"></script>
+</head>
+<body class="bg-gray-50 p-4 md:p-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold mb-2">Server-Side DataTable Demo</h1>
+      <p class="text-gray-600">Live demonstration using JSONPlaceholder API</p>
+      <div class="flex gap-2 mt-4">
+        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">✅ No Alpine.js</span>
+        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full">✅ Pure TypeScript</span>
+        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-sm font-medium rounded-full">✅ Server-Side</span>
+      </div>
+    </div>
+
+    <!-- DataTable Container -->
+    <div id="users-table" class="mb-8"></div>
+
+    <!-- Posts Table -->
+    <div id="posts-table" class="mb-8"></div>
+
+    <!-- Info Cards -->
+    <div class="grid md:grid-cols-2 gap-6 mt-12">
+      <!-- Features -->
+      <div class="p-6 bg-white rounded-lg shadow-sm border border-gray-200">
+        <h2 class="text-xl font-bold mb-4">✨ Features Demonstrated</h2>
+        <ul class="space-y-2 text-gray-700">
+          <li>✅ <strong>Server-side pagination</strong> - Fetches only current page</li>
+          <li>✅ <strong>Server-side sorting</strong> - Click column headers</li>
+          <li>✅ <strong>Server-side search</strong> - Type to filter (debounced)</li>
+          <li>✅ <strong>URL state binding</strong> - Refresh page to see state preserved</li>
+          <li>✅ <strong>Custom parameters</strong> - JSONPlaceholder uses _page, _limit</li>
+          <li>✅ <strong>Loading states</strong> - Spinner during API calls</li>
+          <li>✅ <strong>Row click events</strong> - Click any row</li>
+          <li>✅ <strong>Page size selector</strong> - Change items per page</li>
+        </ul>
+      </div>
+
+      <!-- Network Activity -->
+      <div class="p-6 bg-white rounded-lg shadow-sm border border-gray-200">
+        <h2 class="text-xl font-bold mb-4">🌐 Network Activity</h2>
+        <p class="text-gray-600 mb-4">Open DevTools Network tab to see:</p>
+        <ul class="space-y-2 text-gray-700">
+          <li>• Query parameters sent to API</li>
+          <li>• Only 10 users fetched per page</li>
+          <li>• New request on sort/search/page change</li>
+          <li>• Debounced search (300ms delay)</li>
+        </ul>
+        <div class="mt-4 p-3 bg-gray-50 rounded">
+          <code class="text-xs text-gray-800">
+            GET /users?_page=1&_limit=10&_sort=name&_order=asc
+          </code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Code Example -->
+    <div class="mt-8 p-6 bg-white rounded-lg shadow-sm border border-gray-200">
+      <h2 class="text-xl font-bold mb-4">📝 Code Used for This Demo</h2>
+      <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>import { DataTable } from '@/ui-components';
+
+// Server-side DataTable for Users
+const usersTable = DataTable.create({
+  id: 'users-table',
+  title: 'Users (Server-Side)',
+
+  columns: [
+    { key: 'id', label: 'ID', sortable: true, width: '80px' },
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'email', label: 'Email', sortable: true },
+    { key: 'username', label: 'Username', sortable: true },
+    {
+      key: 'website',
+      label: 'Website',
+      render: (value) => `<a href="https://${value}" target="_blank"
+        class="text-blue-600 hover:underline">${value}</a>`
+    }
+  ],
+
+  // 🚀 Enable server-side mode
+  serverSide: true,
+  apiEndpoint: 'https://jsonplaceholder.typicode.com/users',
+
+  // JSONPlaceholder uses different param names
+  serverSideParams: {
+    page: '_page',
+    pageSize: '_limit',
+    search: 'q',
+    sortBy: '_sort',
+    sortOrder: '_order'
+  },
+
+  pagination: true,
+  pageSize: 10,
+  sortable: true,
+  searchable: true,
+  bindToUrl: true,
+
+  onRowClick: (row) => {
+    console.log('Clicked user:', row);
+    alert(`Clicked: ${row.name} (${row.email})`);
+  },
+
+  onDataLoad: (data) => {
+    console.log(`Loaded ${data.length} users from server`);
+  }
+});
+
+document.getElementById('users-table').appendChild(usersTable);</code></pre>
+    </div>
+  </div>
+
+  <script type="module">
+    // Import the DataTable component
+    import { DataTable } from '../ui-components/src/index.ts';
+
+    // ===========================================
+    // Demo 1: Users Table (Server-Side)
+    // ===========================================
+    const usersTable = DataTable.create({
+      id: 'users-table-demo',
+      title: 'Users (Server-Side Pagination)',
+
+      columns: [
+        { key: 'id', label: 'ID', sortable: true, width: '80px' },
+        { key: 'name', label: 'Name', sortable: true },
+        { key: 'email', label: 'Email', sortable: true },
+        { key: 'username', label: 'Username', sortable: true },
+        {
+          key: 'website',
+          label: 'Website',
+          render: (value) => {
+            return `<a href="https://${value}" target="_blank" class="text-blue-600 hover:underline">${value}</a>`;
+          }
+        }
+      ],
+
+      // Server-side mode enabled
+      serverSide: true,
+      apiEndpoint: 'https://jsonplaceholder.typicode.com/users',
+
+      // JSONPlaceholder uses _page, _limit instead of page, pageSize
+      serverSideParams: {
+        page: '_page',
+        pageSize: '_limit',
+        search: 'q',
+        sortBy: '_sort',
+        sortOrder: '_order'
+      },
+
+      pagination: true,
+      pageSize: 5,
+      sortable: true,
+      searchable: true,
+      bindToUrl: true,
+
+      onRowClick: (row) => {
+        console.log('Clicked user:', row);
+        alert(`Clicked: ${row.name}\nEmail: ${row.email}\nWebsite: ${row.website}`);
+      },
+
+      onDataLoad: (data) => {
+        console.log(`✅ Loaded ${data.length} users from server`);
+      },
+
+      onError: (error) => {
+        console.error('❌ Failed to load users:', error);
+      }
+    });
+
+    document.getElementById('users-table').appendChild(usersTable);
+
+    // ===========================================
+    // Demo 2: Posts Table (Server-Side)
+    // ===========================================
+    const postsTable = DataTable.create({
+      id: 'posts-table-demo',
+      title: 'Posts (Server-Side with Custom Rendering)',
+
+      columns: [
+        { key: 'id', label: 'ID', sortable: true, width: '60px' },
+        { key: 'userId', label: 'User', sortable: true, width: '80px' },
+        {
+          key: 'title',
+          label: 'Title',
+          sortable: true,
+          render: (value) => {
+            return `<strong class="text-gray-900">${value}</strong>`;
+          }
+        },
+        {
+          key: 'body',
+          label: 'Preview',
+          render: (value) => {
+            const preview = value.substring(0, 100);
+            return `<span class="text-gray-600 text-sm">${preview}...</span>`;
+          }
+        }
+      ],
+
+      serverSide: true,
+      apiEndpoint: 'https://jsonplaceholder.typicode.com/posts',
+
+      serverSideParams: {
+        page: '_page',
+        pageSize: '_limit',
+        search: 'q',
+        sortBy: '_sort',
+        sortOrder: '_order'
+      },
+
+      pagination: true,
+      pageSize: 10,
+      sortable: true,
+      searchable: true,
+      bindToUrl: false, // Don't bind this one to URL (users table already does)
+
+      onRowClick: (row) => {
+        console.log('Clicked post:', row);
+        alert(`Post #${row.id}\n\n${row.title}\n\n${row.body}`);
+      },
+
+      onDataLoad: (data) => {
+        console.log(`✅ Loaded ${data.length} posts from server`);
+      }
+    });
+
+    document.getElementById('posts-table').appendChild(postsTable);
+
+    // Log to console
+    console.log('🎉 Server-Side DataTable Demo Loaded!');
+    console.log('📊 Two tables with server-side pagination');
+    console.log('🔍 Try searching, sorting, and changing pages');
+    console.log('🌐 Check Network tab to see API calls');
+  </script>
+</body>
+</html>

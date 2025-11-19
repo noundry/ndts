@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BasecoatUI Demo - Noundry.org</title>
+  <meta name="description" content="shadcn/ui-style components with BasecoatUI for Noundry.ts">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #f9fafb;
+    }
+
+    code, pre {
+      font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+      letter-spacing: -0.01em;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* BasecoatUI (shadcn/ui) Component Styles */
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      font-weight: 500;
+      transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: #0f172a;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #1e293b;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #0f172a;
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f9fafb;
+    }
+
+    .btn-destructive {
+      background-color: #ef4444;
+      color: white;
+    }
+
+    .btn-destructive:hover {
+      background-color: #dc2626;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #0f172a;
+      border: 1px solid #d1d5db;
+    }
+
+    .btn-outline:hover {
+      background-color: #f9fafb;
+    }
+
+    /* Input */
+    .input {
+      display: flex;
+      height: 2.5rem;
+      width: 100%;
+      border-radius: 0.375rem;
+      border: 1px solid #e5e7eb;
+      background-color: white;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      transition: all 150ms;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: #0f172a;
+      ring: 1px;
+      ring-color: #0f172a;
+    }
+
+    /* Card */
+    .card {
+      border-radius: 0.5rem;
+      border: 1px solid #e5e7eb;
+      background-color: white;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+      padding: 1.5rem;
+      padding-bottom: 0;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.75rem;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-description {
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-footer {
+      padding: 1.5rem;
+      padding-top: 0;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-radius: 9999px;
+      padding: 0.125rem 0.625rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 600;
+      background-color: #0f172a;
+      color: white;
+    }
+
+    .badge-secondary {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .badge-destructive {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-outline {
+      background-color: transparent;
+      color: #0f172a;
+      border: 1px solid #e5e7eb;
+    }
+
+    /* Alert */
+    .alert {
+      position: relative;
+      display: flex;
+      gap: 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid #e5e7eb;
+      background-color: white;
+      padding: 1rem;
+    }
+
+    .alert-destructive {
+      border-color: #fecaca;
+      background-color: #fef2f2;
+      color: #7f1d1d;
+    }
+
+    /* Table */
+    .table-container {
+      border-radius: 0.5rem;
+      border: 1px solid #e5e7eb;
+      background-color: white;
+      overflow: hidden;
+    }
+
+    .table {
+      width: 100%;
+      font-size: 0.875rem;
+    }
+
+    .table thead {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .table th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 500;
+      color: #64748b;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .table td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .table tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    /* Select */
+    .select-trigger {
+      display: flex;
+      height: 2.5rem;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 0.375rem;
+      border: 1px solid #e5e7eb;
+      background-color: white;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .select-trigger:hover {
+      background-color: #f9fafb;
+    }
+
+    /* Demo Section */
+    .demo-section {
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .demo-section:last-child {
+      border-bottom: none;
+    }
+
+    .demo-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      background: white;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-description {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Modal/Dialog */
+    .dialog-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 50;
+    }
+
+    .dialog-content {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 50;
+      background-color: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      max-width: 32rem;
+      width: 90%;
+      padding: 1.5rem;
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      display: inline-flex;
+      height: 1.5rem;
+      width: 2.75rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      align-items: center;
+      border-radius: 9999px;
+      background-color: #e5e7eb;
+      transition: background-color 200ms;
+    }
+
+    .switch[data-state="checked"] {
+      background-color: #0f172a;
+    }
+
+    .switch-thumb {
+      display: block;
+      height: 1.25rem;
+      width: 1.25rem;
+      border-radius: 9999px;
+      background-color: white;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      transition: transform 200ms;
+      transform: translateX(0.125rem);
+    }
+
+    .switch[data-state="checked"] .switch-thumb {
+      transform: translateX(1.375rem);
+    }
+
+    /* Checkbox */
+    .checkbox {
+      height: 1rem;
+      width: 1rem;
+      flex-shrink: 0;
+      border-radius: 0.25rem;
+      border: 1px solid #e5e7eb;
+      background-color: white;
+      cursor: pointer;
+    }
+
+    .checkbox:checked {
+      background-color: #0f172a;
+      border-color: #0f172a;
+    }
+
+    /* Label */
+    .label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    /* Skeleton */
+    .skeleton {
+      border-radius: 0.375rem;
+      background-color: #f1f5f9;
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 backdrop-blur-sm bg-white/95" x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-18">
+        <div class="flex items-center">
+          <a href="/" class="flex items-center gap-0.5 py-3">
+            <img src="/assets/blk-noundryorg-sm.png" alt="Noundry Logo" class="h-10">
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="/features.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Features</a>
+          <a href="/getting-started.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Get Started</a>
+          <a href="/ui-components.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">UI Components</a>
+          <a href="/philosophy.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Philosophy</a>
+          <a href="/architecture.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Architecture</a>
+          <a href="/docs.html" class="text-gray-700 hover:text-blue-600 font-medium transition px-4 py-2 rounded-lg hover:bg-blue-50">Docs</a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden flex items-center">
+          <button @click="mobileOpen = !mobileOpen" class="text-gray-700">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path x-show="!mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <path x-show="mobileOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div x-show="mobileOpen" x-transition class="md:hidden pb-4">
+        <a href="/features.html" class="block py-2 text-gray-700 hover:text-blue-600">Features</a>
+        <a href="/getting-started.html" class="block py-2 text-gray-700 hover:text-blue-600">Get Started</a>
+        <a href="/ui-components.html" class="block py-2 text-gray-700 hover:text-blue-600">UI Components</a>
+        <a href="/philosophy.html" class="block py-2 text-gray-700 hover:text-blue-600">Philosophy</a>
+        <a href="/architecture.html" class="block py-2 text-gray-700 hover:text-blue-600">Architecture</a>
+        <a href="/docs.html" class="block py-2 text-gray-700 hover:text-blue-600">Docs</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-4xl md:text-5xl font-black mb-3">BasecoatUI Components</h1>
+          <p class="text-xl text-slate-300">shadcn/ui-style components built with Tailwind CSS</p>
+        </div>
+        <div class="hidden md:flex gap-2">
+          <a href="/ui-kitchen-sink.html" class="btn btn-secondary text-white border-white/20 hover:bg-white/10">Standard Styles</a>
+          <a href="/primitives.html" class="btn btn-secondary text-white border-white/20 hover:bg-white/10">Primitives</a>
+        </div>
+      </div>
+      <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          This demo showcases Noundry.ts components styled with BasecoatUI (shadcn/ui aesthetic). Compare with
+          <a href="/ui-kitchen-sink.html" class="underline hover:text-white">Standard Tailwind</a> or
+          <a href="/primitives.html" class="underline hover:text-white">Primitives</a> to see different styling approaches.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- Buttons Demo -->
+    <section class="demo-section">
+      <h2 class="section-title">Buttons</h2>
+      <p class="section-description">shadcn/ui-style button components with multiple variants</p>
+
+      <div class="demo-box">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-destructive">Destructive</button>
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-primary" disabled style="opacity: 0.5; cursor: not-allowed;">Disabled</button>
+      </div>
+
+      <div class="mt-4 demo-box">
+        <button class="btn btn-primary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          With Icon
+        </button>
+        <button class="btn btn-secondary">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          Complete
+        </button>
+      </div>
+    </section>
+
+    <!-- Inputs & Forms -->
+    <section class="demo-section">
+      <h2 class="section-title">Inputs & Forms</h2>
+      <p class="section-description">Form components styled like shadcn/ui</p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Input Fields</h3>
+            <p class="card-description">Standard input components</p>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label block mb-2">Email</label>
+              <input type="email" class="input" placeholder="name@example.com">
+            </div>
+            <div>
+              <label class="label block mb-2">Password</label>
+              <input type="password" class="input" placeholder="Enter your password">
+            </div>
+            <div>
+              <label class="label block mb-2">Disabled</label>
+              <input type="text" class="input" placeholder="Disabled input" disabled style="opacity: 0.5; cursor: not-allowed;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Checkboxes & Switches</h3>
+            <p class="card-description">Toggle components</p>
+          </div>
+          <div class="card-content space-y-4">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" id="cb1" class="checkbox">
+              <label for="cb1" class="label">Accept terms and conditions</label>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="checkbox" id="cb2" class="checkbox" checked>
+              <label for="cb2" class="label">Send me marketing emails</label>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <label class="label">Enable notifications</label>
+              <button class="switch" data-state="unchecked" onclick="this.dataset.state = this.dataset.state === 'checked' ? 'unchecked' : 'checked'">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Select Components -->
+    <section class="demo-section">
+      <h2 class="section-title">Select Components</h2>
+      <p class="section-description">Dropdown selection components with BasecoatUI styling</p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Select (Single) -->
+        <div class="card" x-data="selectDemo()">
+          <div class="card-header">
+            <h3 class="card-title">Select (Single)</h3>
+            <p class="card-description">Simple single-value dropdown</p>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label block mb-2">Select Status</label>
+              <div style="position: relative;">
+                <button @click="open = !open" class="select-trigger" type="button">
+                  <span x-text="selected ? selected.label : 'Select status...'" :class="{ 'text-slate-500': !selected }"></span>
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+
+                <div x-show="open" @click.away="open = false"
+                     style="position: absolute; top: 100%; left: 0; right: 0; margin-top: 0.25rem; background: white; border: 1px solid #e5e7eb; border-radius: 0.375rem; max-height: 16rem; overflow-y: auto; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); z-index: 10;">
+                  <template x-for="option in options" :key="option.value">
+                    <div @click.stop="selectOption(option)"
+                         class="px-3 py-2 cursor-pointer text-sm hover:bg-slate-100"
+                         :class="{ 'bg-slate-100': selected && selected.value === option.value }">
+                      <span x-text="option.label"></span>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <div x-show="selected" class="alert">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <div class="text-sm">
+                Selected: <strong x-text="selected ? selected.label : ''"></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SearchSelect (Premium) -->
+        <div class="card" x-data="searchSelectDemo()">
+          <div class="card-header">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="card-title">SearchSelect</h3>
+                <p class="card-description">Search and select from API data</p>
+              </div>
+              <span class="badge badge-secondary">Premium</span>
+            </div>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label block mb-2">Find User</label>
+              <div style="position: relative;" @click.away="open = false">
+                <input
+                  x-model="searchTerm"
+                  @input="filterOptions()"
+                  @focus="open = true"
+                  @click="open = true"
+                  type="text"
+                  class="input"
+                  :placeholder="selected ? selected.name : 'Search users...'"
+                >
+                <svg class="w-5 h-5 text-slate-400" style="position: absolute; right: 0.75rem; top: 0.625rem; pointer-events: none;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+
+                <div x-show="open"
+                     style="position: absolute; top: 100%; left: 0; right: 0; margin-top: 0.25rem; background: white; border: 1px solid #e5e7eb; border-radius: 0.375rem; max-height: 16rem; overflow-y: auto; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); z-index: 10;">
+                  <div x-show="loading" class="p-4 text-center text-sm text-slate-500">Loading...</div>
+                  <div x-show="!loading && filteredOptions.length === 0" class="p-4 text-center text-sm text-slate-500">No users found</div>
+                  <template x-for="user in filteredOptions" :key="user.id">
+                    <div @click.stop="selectOption(user)"
+                         class="px-3 py-2 cursor-pointer hover:bg-slate-100"
+                         :class="{ 'bg-slate-100': selected && selected.id === user.id }">
+                      <div class="font-medium text-sm" x-text="user.name"></div>
+                      <div class="text-xs text-slate-500" x-text="user.email"></div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <div x-show="selected" class="alert">
+              <div class="text-sm">
+                <div class="font-semibold" x-text="selected ? selected.name : ''"></div>
+                <div class="text-slate-600" x-text="selected ? selected.email : ''"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Date & DateRange Component -->
+    <section class="demo-section">
+      <h2 class="section-title">Date & DateRange Components</h2>
+      <p class="section-description">Date selection components styled like shadcn/ui</p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Date Picker -->
+        <div class="card" x-data="datePickerDemo()">
+          <div class="card-header">
+            <h3 class="card-title">Date Picker</h3>
+            <p class="card-description">Single date selection</p>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label block mb-2">Select Date</label>
+              <input
+                type="date"
+                x-model="selectedDate"
+                class="input"
+              >
+            </div>
+            <div class="alert">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+              <div class="text-sm">
+                <div class="font-semibold">Selected Date</div>
+                <div class="text-slate-600" x-text="selectedDate || 'No date selected'"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DateRange Picker -->
+        <div class="card" x-data="dateRangePickerDemo()">
+          <div class="card-header">
+            <h3 class="card-title">DateRange Picker</h3>
+            <p class="card-description">Select a date range with calendar</p>
+          </div>
+          <div class="card-content space-y-4">
+            <div>
+              <label class="label block mb-2">Select Date Range</label>
+              <div style="position: relative;" @click.away="isOpen = false">
+                <input
+                  x-ref="datePickerInput"
+                  type="text"
+                  @click="toggleDatePicker()"
+                  x-model="displayValue"
+                  x-on:keydown.escape="isOpen = false"
+                  class="input pr-10"
+                  placeholder="Select date range"
+                  readonly
+                />
+
+                <input type="hidden" name="start_date" x-model="startDate" />
+                <input type="hidden" name="end_date" x-model="endDate" />
+
+                <div
+                  @click="toggleDatePicker(); if(isOpen){ $refs.datePickerInput.focus() }"
+                  class="absolute top-0 right-0 px-3 py-2 cursor-pointer text-slate-400 hover:text-slate-500"
+                >
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+
+                <div
+                  x-show="isOpen"
+                  x-transition
+                  style="position: absolute; top: 100%; left: 0; max-width: 20rem; padding: 1rem; margin-top: 0.5rem; background: white; border: 1px solid #e5e7eb; border-radius: 0.5rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); z-index: 50; width: 20rem;"
+                >
+                  <!-- Quick select buttons -->
+                  <div class="flex flex-wrap gap-1 mb-3">
+                    <button @click="quickSelect('today')" class="px-2 py-1 text-xs bg-slate-100 rounded hover:bg-slate-200" type="button">Today</button>
+                    <button @click="quickSelect('yesterday')" class="px-2 py-1 text-xs bg-slate-100 rounded hover:bg-slate-200" type="button">Yesterday</button>
+                    <button @click="quickSelect('last7')" class="px-2 py-1 text-xs bg-slate-100 rounded hover:bg-slate-200" type="button">Last 7</button>
+                    <button @click="quickSelect('last30')" class="px-2 py-1 text-xs bg-slate-100 rounded hover:bg-slate-200" type="button">Last 30</button>
+                    <button @click="quickSelect('last90')" class="px-2 py-1 text-xs bg-slate-100 rounded hover:bg-slate-200" type="button">Last 90</button>
+                  </div>
+
+                  <!-- Calendar header -->
+                  <div class="flex items-center justify-between mb-2">
+                    <div>
+                      <span x-text="monthNames[month]" class="text-base font-semibold text-slate-900"></span>
+                      <span x-text="year" class="ml-1 text-base text-slate-600"></span>
+                    </div>
+                    <div>
+                      <button @click="previousMonth()" type="button" class="inline-flex p-1 rounded hover:bg-slate-100">
+                        <svg class="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                      </button>
+                      <button @click="nextMonth()" type="button" class="inline-flex p-1 rounded hover:bg-slate-100">
+                        <svg class="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Day names -->
+                  <div class="grid grid-cols-7 mb-2">
+                    <template x-for="(day, index) in days" :key="index">
+                      <div class="px-0.5">
+                        <div x-text="day" class="text-xs font-medium text-center text-slate-600"></div>
+                      </div>
+                    </template>
+                  </div>
+
+                  <!-- Calendar days -->
+                  <div class="grid grid-cols-7">
+                    <template x-for="blankDay in blankDays">
+                      <div class="p-1 text-sm text-center"></div>
+                    </template>
+                    <template x-for="(day, dayIndex) in daysInMonth" :key="dayIndex">
+                      <div class="px-0.5 mb-1">
+                        <div
+                          x-text="day"
+                          @click="dayClicked(day)"
+                          :class="{
+                            'bg-slate-200': isToday(day) && !isInSelectedRange(day),
+                            'text-slate-600 hover:bg-slate-100': !isToday(day) && !isInSelectedRange(day),
+                            'bg-slate-900 text-white hover:bg-slate-800': isStartDate(day) || isEndDate(day),
+                            'bg-slate-200/70': isInSelectedRange(day) && !isStartDate(day) && !isEndDate(day)
+                          }"
+                          class="flex items-center justify-center text-sm rounded-full cursor-pointer h-7 w-7"
+                        ></div>
+                      </div>
+                    </template>
+                  </div>
+
+                  <!-- Range selection info -->
+                  <div class="flex justify-between mt-2 items-center text-xs">
+                    <div class="text-slate-600" x-show="startDateValue && !endDateValue">Select end date</div>
+                    <div class="text-slate-600" x-show="!startDateValue">Select start date</div>
+                    <div x-show="startDateValue && endDateValue">
+                      <button @click="clearSelection()" class="px-2 py-1 text-xs text-white bg-slate-700 rounded hover:bg-slate-600" type="button">
+                        Clear
+                      </button>
+                    </div>
+                    <div class="text-slate-500" x-show="startDateValue && endDateValue">
+                      <span x-text="getDaysBetween() + ' days'"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="alert">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+              <div class="text-sm">
+                <div class="font-semibold mb-2">Selected Range</div>
+                <div class="space-y-1 text-slate-600">
+                  <div><strong>Start:</strong> <span x-text="formatDate(startDateValue) || 'Not selected'"></span></div>
+                  <div><strong>End:</strong> <span x-text="formatDate(endDateValue) || 'Not selected'"></span></div>
+                  <div x-show="startDateValue && endDateValue" class="pt-2 border-t border-slate-200 mt-2">
+                    <strong>Duration:</strong> <span x-text="getDaysBetween() + ' days'"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MultiSelect Component -->
+    <section class="demo-section">
+      <h2 class="section-title">MultiSelect Component</h2>
+      <p class="section-description">Select multiple items with tag display</p>
+
+      <div class="card" x-data="multiSelectDemo()">
+        <div class="card-header">
+          <h3 class="card-title">Select Multiple Users</h3>
+          <p class="card-description">Choose multiple users from the list</p>
+        </div>
+        <div class="card-content space-y-4">
+          <div style="position: relative;">
+            <button @click="open = !open" class="select-trigger" type="button" style="height: auto; min-height: 2.5rem;">
+              <div class="flex flex-wrap gap-1" x-show="selected.length > 0">
+                <template x-for="user in selected" :key="user.id">
+                  <span class="badge badge-secondary inline-flex items-center gap-1">
+                    <span x-text="user.name"></span>
+                    <button @click.stop="removeUser(user.id)" type="button" class="hover:text-red-600">&times;</button>
+                  </span>
+                </template>
+              </div>
+              <span x-show="selected.length === 0" class="text-slate-500">Select users...</span>
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+
+            <div x-show="open" @click.away="open = false"
+                 style="position: absolute; top: 100%; left: 0; right: 0; margin-top: 0.25rem; background: white; border: 1px solid #e5e7eb; border-radius: 0.375rem; max-height: 16rem; overflow-y: auto; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); z-index: 10;">
+              <div x-show="loading" class="p-4 text-center text-sm text-slate-500">Loading users...</div>
+              <template x-for="user in users" :key="user.id">
+                <div @click.stop="toggleUser(user)"
+                     class="px-3 py-2 cursor-pointer hover:bg-slate-100"
+                     :class="{ 'bg-slate-100': isSelected(user.id) }">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="font-medium text-sm" x-text="user.name"></div>
+                      <div class="text-xs text-slate-500" x-text="user.email"></div>
+                    </div>
+                    <svg x-show="isSelected(user.id)" class="w-4 h-4 text-slate-900" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <div class="text-sm text-slate-600">
+            Selected: <strong x-text="selected.length"></strong> users
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards & Badges -->
+    <section class="demo-section">
+      <h2 class="section-title">Cards & Badges</h2>
+      <p class="section-description">Container and label components</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card">
+          <div class="card-header">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="card-title">Card Title</h3>
+              <span class="badge badge-secondary">New</span>
+            </div>
+            <p class="card-description">Card description goes here</p>
+          </div>
+          <div class="card-content">
+            <p class="text-sm text-slate-600">This is a BasecoatUI styled card component with header, content, and footer sections.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary w-full">Action</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Badge Variants</h3>
+            <p class="card-description">Different badge styles</p>
+          </div>
+          <div class="card-content">
+            <div class="flex flex-wrap gap-2">
+              <span class="badge">Default</span>
+              <span class="badge badge-secondary">Secondary</span>
+              <span class="badge badge-destructive">Destructive</span>
+              <span class="badge badge-outline">Outline</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Loading State</h3>
+            <p class="card-description">Skeleton loaders</p>
+          </div>
+          <div class="card-content space-y-2">
+            <div class="skeleton h-4 w-full"></div>
+            <div class="skeleton h-4 w-3/4"></div>
+            <div class="skeleton h-4 w-1/2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alerts -->
+    <section class="demo-section">
+      <h2 class="section-title">Alerts</h2>
+      <p class="section-description">Notification and message components</p>
+
+      <div class="space-y-4">
+        <div class="alert">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div>
+            <h2 class="font-semibold mb-1">Heads up!</h2>
+            <section class="text-sm">You can add components to your app using the cli.</section>
+          </div>
+        </div>
+
+        <div class="alert alert-destructive">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+          <div>
+            <h2 class="font-semibold mb-1">Error</h2>
+            <section class="text-sm">Your session has expired. Please log in again.</section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DataTable -->
+    <section class="demo-section" x-data="dataTablePosts()">
+      <h2 class="section-title">Data Table</h2>
+      <p class="section-description">Sortable and paginated table with shadcn/ui styling</p>
+
+      <div class="table-container">
+        <!-- Header with search -->
+        <div class="p-4 border-b border-gray-200">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-slate-900">Posts</h3>
+            <div class="relative">
+              <input
+                type="text"
+                x-model="searchTerm"
+                @input="filterData()"
+                placeholder="Search..."
+                class="input w-64"
+              >
+              <svg class="absolute left-3 top-2.5 h-5 w-5 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Body</th>
+              <th>User</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template x-if="loading">
+              <tr>
+                <td colspan="4" class="text-center py-12">
+                  <div class="inline-block w-6 h-6 border-2 border-slate-200 border-t-slate-900 rounded-full animate-spin"></div>
+                </td>
+              </tr>
+            </template>
+            <template x-if="!loading && paginatedData.length === 0">
+              <tr>
+                <td colspan="4" class="text-center py-8 text-slate-500">No results found</td>
+              </tr>
+            </template>
+            <template x-for="post in paginatedData" :key="post.id">
+              <tr>
+                <td x-text="post.id"></td>
+                <td x-text="post.title" class="font-medium"></td>
+                <td x-text="post.body.substring(0, 50) + '...'" class="text-slate-600"></td>
+                <td><span class="badge badge-secondary" x-text="'User ' + post.userId"></span></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+
+        <!-- Pagination -->
+        <div class="p-4 border-t border-gray-200">
+          <div class="flex items-center justify-between">
+            <div class="text-sm text-slate-600">
+              Showing <span x-text="startIndex + 1"></span> to <span x-text="endIndex"></span> of <span x-text="filteredData.length"></span> results
+            </div>
+            <div class="flex gap-2">
+              <button @click="previousPage()" :disabled="currentPage === 1" class="btn btn-secondary" :class="{ 'opacity-50 cursor-not-allowed': currentPage === 1 }">
+                Previous
+              </button>
+              <button @click="nextPage()" :disabled="currentPage === totalPages" class="btn btn-secondary" :class="{ 'opacity-50 cursor-not-allowed': currentPage === totalPages }">
+                Next
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Demo -->
+    <section class="demo-section">
+      <h2 class="section-title">Dialog / Modal</h2>
+      <p class="section-description">Modal dialogs styled like shadcn/ui</p>
+
+      <div x-data="{ modalOpen: false }">
+        <button @click="modalOpen = true" class="btn btn-primary">Open Dialog</button>
+
+        <div x-show="modalOpen" x-transition>
+          <div @click="modalOpen = false" class="dialog-overlay"></div>
+          <div class="dialog-content">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-semibold">Are you absolutely sure?</h3>
+              <button @click="modalOpen = false" class="text-slate-400 hover:text-slate-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-sm text-slate-600 mb-6">
+              This action cannot be undone. This will permanently delete your account and remove your data from our servers.
+            </p>
+            <div class="flex gap-2 justify-end">
+              <button @click="modalOpen = false" class="btn btn-secondary">Cancel</button>
+              <button @click="modalOpen = false" class="btn btn-destructive">Continue</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Info -->
+    <section class="mt-12 p-8 bg-slate-50 border border-slate-200 rounded-lg">
+      <h3 class="text-xl font-bold mb-4">About BasecoatUI Styling</h3>
+      <div class="prose prose-sm max-w-none text-slate-600">
+        <p class="mb-4">
+          This demo showcases Noundry.ts components styled with <strong>BasecoatUI</strong> classes, which replicate the popular shadcn/ui aesthetic.
+          BasecoatUI provides beautifully designed components that work with any web stack—no React required.
+        </p>
+        <p class="mb-4">
+          <strong>Compare Styling Approaches:</strong>
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>BasecoatUI Demo (this page)</strong> - shadcn/ui-style components with clean, modern design</li>
+          <li><strong><a href="/ui-kitchen-sink.html" class="text-blue-600 hover:underline">Kitchen Sink</a></strong> - Standard Tailwind utility-first styling</li>
+          <li><strong><a href="/primitives.html" class="text-blue-600 hover:underline">Primitives</a></strong> - Basic BasecoatUI primitive components</li>
+          <li><strong><a href="/" class="text-blue-600 hover:underline">Noundry.org</a></strong> - Custom branded styling</li>
+        </ul>
+        <p class="mt-4">
+          Learn more at <a href="https://basecoatui.com" target="_blank" class="text-blue-600 hover:underline">basecoatui.com</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-12 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h4 class="text-white font-bold mb-4">Resources</h4>
+          <ul class="space-y-2">
+            <li><a href="/docs.html" class="hover:text-white transition">Documentation</a></li>
+            <li><a href="/getting-started.html" class="hover:text-white transition">Getting Started</a></li>
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Demos</h4>
+          <ul class="space-y-2">
+            <li><a href="/ui-basecoat-demo.html" class="hover:text-white transition">BasecoatUI Demo</a></li>
+            <li><a href="/styling-guide.html" class="hover:text-white transition">Styling Guide</a></li>
+            <li><a href="/ui-kitchen-sink.html" class="hover:text-white transition">Kitchen Sink</a></li>
+            <li><a href="/primitives.html" class="hover:text-white transition">Primitives</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Components</h4>
+          <ul class="space-y-2">
+            <li><a href="/ui-components.html" class="hover:text-white transition">UI Components</a></li>
+            <li><a href="https://basecoatui.com" target="_blank" class="hover:text-white transition">BasecoatUI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-4">Community</h4>
+          <ul class="space-y-2">
+            <li><a href="https://github.com/noundry/ndts" target="_blank" class="hover:text-white transition">GitHub</a></li>
+            <li><a href="https://bun.com" target="_blank" class="hover:text-white transition">Bun</a></li>
+            <li><a href="https://hono.dev" target="_blank" class="hover:text-white transition">Hono</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-8 text-center">
+        <p>&copy; 2025 Noundry.org. Open source under MIT License.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // DataTable Component (same as kitchen-sink)
+    function dataTablePosts() {
+      return {
+        loading: true,
+        posts: [],
+        filteredData: [],
+        paginatedData: [],
+        searchTerm: '',
+        currentPage: 1,
+        pageSize: 10,
+        totalPages: 0,
+        startIndex: 0,
+        endIndex: 0,
+
+        async init() {
+          try {
+            const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+            this.posts = await response.json();
+            this.filteredData = [...this.posts];
+            this.loading = false;
+            this.updatePagination();
+          } catch (error) {
+            console.error('Error loading posts:', error);
+            this.loading = false;
+          }
+        },
+
+        filterData() {
+          if (this.searchTerm) {
+            this.filteredData = this.posts.filter(post =>
+              post.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+              post.body.toLowerCase().includes(this.searchTerm.toLowerCase())
+            );
+          } else {
+            this.filteredData = [...this.posts];
+          }
+          this.currentPage = 1;
+          this.updatePagination();
+        },
+
+        updatePagination() {
+          this.totalPages = Math.ceil(this.filteredData.length / this.pageSize);
+          this.startIndex = (this.currentPage - 1) * this.pageSize;
+          this.endIndex = Math.min(this.startIndex + this.pageSize, this.filteredData.length);
+          this.paginatedData = this.filteredData.slice(this.startIndex, this.endIndex);
+        },
+
+        nextPage() {
+          if (this.currentPage < this.totalPages) {
+            this.currentPage++;
+            this.updatePagination();
+          }
+        },
+
+        previousPage() {
+          if (this.currentPage > 1) {
+            this.currentPage--;
+            this.updatePagination();
+          }
+        }
+      }
+    }
+
+    // Select Component
+    function selectDemo() {
+      return {
+        open: false,
+        selected: null,
+        options: [
+          { value: 'active', label: 'Active' },
+          { value: 'inactive', label: 'Inactive' },
+          { value: 'pending', label: 'Pending' },
+          { value: 'archived', label: 'Archived' }
+        ],
+
+        selectOption(option) {
+          this.selected = option;
+          this.open = false;
+        }
+      }
+    }
+
+    // SearchSelect Component
+    function searchSelectDemo() {
+      return {
+        open: false,
+        loading: true,
+        selected: null,
+        searchTerm: '',
+        allOptions: [],
+        filteredOptions: [],
+
+        async init() {
+          try {
+            const response = await fetch('https://jsonplaceholder.typicode.com/users');
+            this.allOptions = await response.json();
+            this.filteredOptions = this.allOptions;
+            this.loading = false;
+          } catch (error) {
+            console.error('Error loading users:', error);
+            this.loading = false;
+          }
+        },
+
+        filterOptions() {
+          const term = this.searchTerm.toLowerCase();
+          if (!term) {
+            this.filteredOptions = this.allOptions;
+          } else {
+            this.filteredOptions = this.allOptions.filter(user =>
+              user.name.toLowerCase().includes(term) ||
+              user.email.toLowerCase().includes(term)
+            );
+          }
+        },
+
+        selectOption(user) {
+          this.selected = user;
+          this.searchTerm = '';
+          this.open = false;
+          this.filteredOptions = this.allOptions;
+        }
+      }
+    }
+
+    // MultiSelect Component
+    function multiSelectDemo() {
+      return {
+        open: false,
+        loading: true,
+        users: [],
+        selected: [],
+
+        async init() {
+          try {
+            const response = await fetch('https://jsonplaceholder.typicode.com/users');
+            this.users = await response.json();
+            this.loading = false;
+          } catch (error) {
+            console.error('Error loading users:', error);
+            this.loading = false;
+          }
+        },
+
+        toggleUser(user) {
+          if (this.isSelected(user.id)) {
+            this.selected = this.selected.filter(u => u.id !== user.id);
+          } else {
+            this.selected.push(user);
+          }
+        },
+
+        removeUser(userId) {
+          this.selected = this.selected.filter(u => u.id !== userId);
+        },
+
+        isSelected(userId) {
+          return this.selected.some(u => u.id === userId);
+        }
+      }
+    }
+
+    // Date Picker Component
+    function datePickerDemo() {
+      return {
+        selectedDate: '',
+
+        init() {
+          // Set default date to today
+          const today = new Date();
+          this.selectedDate = today.toISOString().split('T')[0];
+        }
+      }
+    }
+
+    // DateRange Picker Component
+    function dateRangePickerDemo() {
+      return {
+        isOpen: false,
+        month: '',
+        year: '',
+        days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        blankDays: [],
+        daysInMonth: [],
+
+        startDateValue: '',
+        endDateValue: '',
+        displayValue: '',
+        selectionMode: 'start',
+        format: 'M d, Y',
+
+        get startDate() {
+          return this.startDateValue ? this.formatDateForSubmission(new Date(this.startDateValue)) : '';
+        },
+
+        get endDate() {
+          return this.endDateValue ? this.formatDateForSubmission(new Date(this.endDateValue)) : '';
+        },
+
+        init() {
+          let currentDate = new Date();
+          this.month = currentDate.getMonth();
+          this.year = currentDate.getFullYear();
+          this.calculateDays();
+        },
+
+        toggleDatePicker() {
+          this.isOpen = !this.isOpen;
+        },
+
+        dayClicked(day) {
+          let selectedDate = new Date(this.year, this.month, day);
+
+          if (this.selectionMode === 'start' || (this.startDateValue && this.endDateValue)) {
+            this.startDateValue = selectedDate;
+            this.endDateValue = '';
+            this.selectionMode = 'end';
+          } else {
+            let startDate = new Date(this.startDateValue);
+
+            if (selectedDate < startDate) {
+              this.endDateValue = this.startDateValue;
+              this.startDateValue = selectedDate;
+            } else {
+              this.endDateValue = selectedDate;
+            }
+
+            this.selectionMode = 'start';
+            this.updateDisplayValue();
+            this.isOpen = false;
+          }
+
+          this.updateDisplayValue();
+        },
+
+        quickSelect(range) {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+
+          let startDate, endDate;
+
+          switch(range) {
+            case 'today':
+              startDate = new Date(today);
+              endDate = new Date(today);
+              break;
+
+            case 'yesterday':
+              startDate = new Date(today);
+              startDate.setDate(startDate.getDate() - 1);
+              endDate = new Date(startDate);
+              break;
+
+            case 'last7':
+              endDate = new Date(today);
+              startDate = new Date(today);
+              startDate.setDate(startDate.getDate() - 6);
+              break;
+
+            case 'last30':
+              endDate = new Date(today);
+              startDate = new Date(today);
+              startDate.setDate(startDate.getDate() - 29);
+              break;
+
+            case 'last90':
+              endDate = new Date(today);
+              startDate = new Date(today);
+              startDate.setDate(startDate.getDate() - 89);
+              break;
+          }
+
+          this.startDateValue = startDate;
+          this.endDateValue = endDate;
+          this.updateDisplayValue();
+
+          this.month = startDate.getMonth();
+          this.year = startDate.getFullYear();
+          this.calculateDays();
+
+          this.isOpen = false;
+        },
+
+        getDaysBetween() {
+          if (!this.startDateValue || !this.endDateValue) return 0;
+
+          const start = new Date(this.startDateValue);
+          const end = new Date(this.endDateValue);
+          const diffTime = Math.abs(end - start);
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+          return diffDays + 1;
+        },
+
+        updateDisplayValue() {
+          if (this.startDateValue && this.endDateValue) {
+            let formattedStart = this.formatDate(new Date(this.startDateValue));
+            let formattedEnd = this.formatDate(new Date(this.endDateValue));
+            this.displayValue = `${formattedStart} - ${formattedEnd}`;
+          } else if (this.startDateValue) {
+            this.displayValue = this.formatDate(new Date(this.startDateValue));
+          } else {
+            this.displayValue = '';
+          }
+        },
+
+        clearSelection() {
+          this.startDateValue = '';
+          this.endDateValue = '';
+          this.displayValue = '';
+          this.selectionMode = 'start';
+        },
+
+        previousMonth() {
+          if (this.month === 0) {
+            this.year--;
+            this.month = 11;
+          } else {
+            this.month--;
+          }
+          this.calculateDays();
+        },
+
+        nextMonth() {
+          if (this.month === 11) {
+            this.month = 0;
+            this.year++;
+          } else {
+            this.month++;
+          }
+          this.calculateDays();
+        },
+
+        isStartDate(day) {
+          if (!this.startDateValue) return false;
+
+          const d = new Date(this.year, this.month, day);
+          const start = new Date(this.startDateValue);
+
+          return d.toDateString() === start.toDateString();
+        },
+
+        isEndDate(day) {
+          if (!this.endDateValue) return false;
+
+          const d = new Date(this.year, this.month, day);
+          const end = new Date(this.endDateValue);
+
+          return d.toDateString() === end.toDateString();
+        },
+
+        isInSelectedRange(day) {
+          if (!this.startDateValue || !this.endDateValue) return false;
+
+          const d = new Date(this.year, this.month, day);
+          const start = new Date(this.startDateValue);
+          const end = new Date(this.endDateValue);
+
+          return d >= start && d <= end;
+        },
+
+        isToday(day) {
+          const today = new Date();
+          const d = new Date(this.year, this.month, day);
+          return today.toDateString() === d.toDateString();
+        },
+
+        calculateDays() {
+          let daysInMonth = new Date(this.year, this.month + 1, 0).getDate();
+
+          let dayOfWeek = new Date(this.year, this.month).getDay();
+          let blankdaysArray = [];
+          for (var i = 1; i <= dayOfWeek; i++) {
+            blankdaysArray.push(i);
+          }
+
+          let daysArray = [];
+          for (var i = 1; i <= daysInMonth; i++) {
+            daysArray.push(i);
+          }
+
+          this.blankDays = blankdaysArray;
+          this.daysInMonth = daysArray;
+        },
+
+        formatDate(date) {
+          let formattedDay = this.days[date.getDay()];
+          let formattedDate = ('0' + date.getDate()).slice(-2);
+          let formattedMonth = this.monthNames[date.getMonth()];
+          let formattedMonthShortName = this.monthNames[date.getMonth()].substring(0, 3);
+          let formattedMonthInNumber = ('0' + (parseInt(date.getMonth()) + 1)).slice(-2);
+          let formattedYear = date.getFullYear();
+
+          if (this.format === 'M d, Y') {
+            return `${formattedMonthShortName} ${formattedDate}, ${formattedYear}`;
+          }
+          if (this.format === 'MM-DD-YYYY') {
+            return `${formattedMonthInNumber}-${formattedDate}-${formattedYear}`;
+          }
+          if (this.format === 'DD-MM-YYYY') {
+            return `${formattedDate}-${formattedMonthInNumber}-${formattedYear}`;
+          }
+          if (this.format === 'YYYY-MM-DD') {
+            return `${formattedYear}-${formattedMonthInNumber}-${formattedDate}`;
+          }
+          if (this.format === 'D d M, Y') {
+            return `${formattedDay} ${formattedDate} ${formattedMonthShortName} ${formattedYear}`;
+          }
+
+          return `${formattedMonth} ${formattedDate}, ${formattedYear}`;
+        },
+
+        formatDateForSubmission(date) {
+          let formattedDate = ('0' + date.getDate()).slice(-2);
+          let formattedMonth = ('0' + (parseInt(date.getMonth()) + 1)).slice(-2);
+          let formattedYear = date.getFullYear();
+
+          return `${formattedYear}-${formattedMonth}-${formattedDate}`;
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
